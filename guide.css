@@ -416,3 +416,11 @@ table.ratings td:first-child,table.mtx td:first-child,table.ratings th:first-chi
 .fx.math .katex .base{margin-block:.15em}
 span.ltr.math .katex{font-size:1.05em}
 @media (max-width:520px){.fx.math .katex{font-size:1.02em}}
+/* conv-layer calculator */
+.tool .ccgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:10px 0}
+.tool .ccgrid label{display:block;font-size:.92rem;font-weight:700}
+.tool .ccgrid input{display:block;margin-top:4px;width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--line);border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;font-weight:600;direction:ltr;text-align:center}
+.tool #ccPre{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tool #ccOut{display:block}
+.tool .ccfx{font-size:.95rem;overflow-wrap:anywhere;white-space:normal}
+@media (max-width:560px){.tool .ccgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
