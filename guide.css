@@ -424,3 +424,19 @@ span.ltr.math .katex{font-size:1.05em}
 .tool #ccOut{display:block}
 .tool .ccfx{font-size:.95rem;overflow-wrap:anywhere;white-space:normal}
 @media (max-width:560px){.tool .ccgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* deck pages: matrices side by side, cards */
+.mrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;direction:ltr;margin:14px 0}
+.mrow .op{font-size:1.5rem;font-weight:800;color:var(--ink)}
+.mfig{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.mfig figcaption{font-size:.85rem;color:var(--muted,#666);direction:rtl}
+table.mtx.sm{width:auto;border-collapse:separate;border-spacing:3px;margin:0}
+table.mtx.sm td{min-width:2.1em;height:2.1em;padding:2px 6px;text-align:center;border:1px solid var(--line);border-radius:5px;background:var(--surface);font-family:'JetBrains Mono',monospace;font-size:.92rem}
+table.mtx.sm td.hot{background:#f2b87a;border-color:#d98a3d;font-weight:800}
+table.mtx.sm td.res{background:#9cc8f2;border-color:#4b93d6;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}
+.cards .cd{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+.cards .cd h4{margin:0 0 6px;font-size:1rem}
+.cards .cd p{margin:0}
+@media (max-width:560px){table.mtx.sm{border-spacing:2px}table.mtx.sm td{min-width:1.55em;height:1.55em;padding:1px 3px;font-size:.78rem;border-radius:4px}.mrow{gap:8px}}
+.mfig table.mtx.sm td{padding:2px 6px}
+@media (max-width:560px){.mfig table.mtx.sm td{padding:1px 3px}}
