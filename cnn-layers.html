@@ -44,7 +44,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <header class="chap"><div class="chapmid"><div class="chapnum">פרק 11 · שכבות וארכיטקטורה · חלק 1 מתוך 2</div><div class="chaptitle">אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</div></div></header>
 <div class="wrap">
 <p class="hook">אילו שכבות באות מעבר לקונבולוציה: למה חייבים אי-ליניאריות, עוד סוגי <bdi dir="ltr">pooling</bdi>, נרמול באצווה, <span class="gt" tabindex="0" data-tip="באימון מאפס באקראי חלק מהנוירונים, כדי שהרשת לא תסתמך על נוירון אחד. עוזר נגד overfitting."><bdi dir="ltr">Dropout</bdi></span>, ואיך הרשת מגיעה מהמפות להחלטה.</p>
-  <nav class="subnav" aria-label="חלקי הפרק"><a href="cnn-layers.html" class="here">11.1 · אקטיבציה, BatchNorm וראש הסיווג</a><a href="cnn-arch-design.html">11.2 · מבנה כללי ועלות חישובית</a></nav>
 <div class="box def"><h4>הגדרות</h4><dl class="defs">
 <dt><bdi dir="ltr">ReLU</bdi></dt><dd><bdi dir="ltr">max</bdi>(0, <bdi dir="ltr">x</bdi>): מאפסת שליליים ומשאירה חיוביים. <span class="gt" tabindex="0" data-tip="קצב השינוי של פונקציה. כאן: כמה ה-Loss משתנה כשמזיזים פרמטר אחד מעט.">הנגזרת</span> 1 לחיוביים ו-0 לשליליים.</dd>
 <dt><bdi dir="ltr">Batch Normalization</bdi></dt><dd>נרמול של כל ערוץ לממוצע 0 וסטיית תקן 1 על פני <span class="gt" tabindex="0" data-tip="קבוצת דוגמאות שמעובדות יחד בצעד אימון אחד.">האצווה</span>, ואחר כך קנה מידה והזזה נלמדים (γ ו-β).</dd>

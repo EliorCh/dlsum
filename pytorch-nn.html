@@ -44,7 +44,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <header class="chap"><div class="chapmid"><div class="chapnum">פרק 7 · <bdi dir="ltr">PyTorch</bdi>: בניית רשת ואימון · חלק 1 מתוך 3</div><div class="chaptitle">בניית מודל: <bdi dir="ltr">nn.Module</bdi> ושכבות</div></div></header>
 <div class="wrap">
 <p class="hook">כדי לאמן רשת אמיתית צריך מודל שמורכב משכבות. בעמוד הזה: <bdi dir="ltr">nn.Module</bdi>, שכבה לינארית, פונקציות הפעלה, <bdi dir="ltr">nn.Sequential</bdi>, ושכבות לתמונות ו-<bdi dir="ltr"><span class="gt" tabindex="0" data-tip="באימון מאפס באקראי חלק מהנוירונים, כדי שהרשת לא תסתמך על נוירון אחד. עוזר נגד overfitting."><bdi dir="ltr">Dropout</bdi></span></bdi>.</p>
-  <nav class="subnav" aria-label="חלקי הפרק"><a href="pytorch-nn.html" class="here">7.1 · מודל ושכבות</a><a href="training.html">7.2 · <bdi dir="ltr">Loss</bdi>, אופטימייזר ולולאת אימון</a><a href="nets.html">7.3 · ארבע רשתות מלאות</a></nav>
 <div class="box def"><h4>הגדרות</h4><dl class="defs">
 <dt><bdi dir="ltr">nn.Module</bdi></dt><dd>מחלקת הבסיס של כל רשת. ב-<bdi dir="ltr">__init__</bdi> מגדירים שכבות, וב-<bdi dir="ltr">forward</bdi> את החישוב.</dd>
 <dt><bdi dir="ltr">nn.Linear</bdi></dt><dd>שכבה לינארית: הרבה <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירונים</span> במקביל, כל אחד עם משקולות והטיה משלו.</dd>
