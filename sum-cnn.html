@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה היה לנו: רשתות קונבולוציה · למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-cnn">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">9–14</bdi></div><div class="chaptitle">מה היה לנו: רשתות קונבולוציה</div></div></header>
+<div class="wrap">
+<p class="hook">כל הפרקים על <span class="gt" tabindex="0" data-tip="רשת קונבולוציה: סורקת את התמונה עם מסננים קטנים. מתאימה לתמונות."><bdi dir="ltr">CNN</bdi></span> בעמוד אחד: שורה תחתונה לכל חלק, הנוסחאות שחייבים לזכור, ומילון.</p>
+
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="cnn.html">9.1 · פילטר וקונבולוציה</a></td><td>פילטר קטן שזז על התמונה, כפל איבר-איבר וסכום. כך מזהים תבניות בכל מקום.</td></tr>
+<tr><td><a href="cnn-size.html">9.2 · גודל שכבה, <bdi dir="ltr">padding</bdi> וערוצים</a></td><td>נוסחת הגודל קובעת את מפת הפלט. עומק הפילטר שווה למספר ערוצי הקלט, ומספר הפילטרים למספר ערוצי הפלט.</td></tr>
+<tr><td><a href="cnn-pool.html">9.3 · <bdi dir="ltr">Pooling</bdi>, שיתוף משקלים ו-<bdi dir="ltr">LeNet-5</bdi></a></td><td><bdi dir="ltr">Pooling</bdi> מקטין בלי פרמטרים, שיתוף משקלים חוסך פרמטרים, ו-<bdi dir="ltr">LeNet-5</bdi> מחבר הכל.</td></tr>
+<tr><td><a href="cnn-hyper.html">10.1 · <bdi dir="ltr">Stride</bdi> ו-<bdi dir="ltr">padding</bdi> לעומק</a></td><td><bdi dir="ltr">stride</bdi> גדול מקטין, <bdi dir="ltr">padding</bdi> שומר גודל, ומעגלים למטה בנוסחה.</td></tr>
+<tr><td><a href="cnn-dilation.html">10.2 · <bdi dir="ltr">Dilation</bdi>, שדה קליטה וקונבולוציות מיוחדות</a></td><td><bdi dir="ltr">dilation</bdi> מרחיב בלי משקלים, 1×1 משנה ערוצים, <bdi dir="ltr">depthwise</bdi> חוסך, ומשוחלפת מגדילה.</td></tr>
+<tr><td><a href="cnn-params.html">10.3 · ספירת פרמטרים ושאלות</a></td><td>מספר הפרמטרים תלוי רק בגודל הפילטר ובמספר הערוצים. <bdi dir="ltr">stride</bdi> ו-<bdi dir="ltr">padding</bdi> לא משנים אותו.</td></tr>
+<tr><td><a href="cnn-layers.html">11.1 · אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</a></td><td><bdi dir="ltr">ReLU</bdi> לאי-ליניאריות, <bdi dir="ltr">BatchNorm</bdi> לייצוב, ובסוף <bdi dir="ltr">Flatten</bdi> או <bdi dir="ltr">GAP</bdi>, שכבות מלאות ו-<bdi dir="ltr">Softmax</bdi>.</td></tr>
+<tr><td><a href="cnn-arch-design.html">11.2 · מבנה כללי ועלות חישובית</a></td><td>בלוקים של <bdi dir="ltr">conv-ReLU-pool</bdi>, ערוצים גדלים ומפות קטנות. פרמטרים בסוף, חישובים בהתחלה.</td></tr>
+<tr><td><a href="cnn-train.html">12.1 · <bdi dir="ltr">Cross-entropy</bdi> ו-<bdi dir="ltr">backprop</bdi></a></td><td>ההפסד הוא מינוס הלוג של ההסתברות למחלקה הנכונה. הגרדיאנט של פילטר הוא סכום על כל המיקומים שבהם הופעל.</td></tr>
+<tr><td><a href="cnn-optim.html">12.2 · אופטימייזרים, אתחול ואבחון</a></td><td><bdi dir="ltr">Adam</bdi> או <bdi dir="ltr">SGD</bdi> עם מומנטום, אתחול <bdi dir="ltr">Kaiming, lr</bdi> שיורד, ואבחון לפי <bdi dir="ltr">Loss</bdi> של אימון מול ולידציה.</td></tr>
+<tr><td><a href="cnn-code.html">13.1 · קונבולוציה ב-<bdi dir="ltr">NumPy</bdi></a></td><td>לולאות להבנה, <bdi dir="ltr">im2col</bdi> למהירות, ו-<bdi dir="ltr">gradient check</bdi> לבדיקת ה-<bdi dir="ltr">backward</bdi>.</td></tr>
+<tr><td><a href="cnn-torch.html">13.2 · <bdi dir="ltr">CNN</bdi> ב-<bdi dir="ltr">PyTorch</bdi></a></td><td><bdi dir="ltr">nn.Conv2d</bdi> על (<bdi dir="ltr">B, C, H, W</bdi>), בדיקת צורות לפני אימון, ולמידת העברה עם שכבה אחרונה חדשה.</td></tr>
+<tr><td><a href="cnn-arch.html">14.1 · ארכיטקטורות מפורסמות</a></td><td><bdi dir="ltr">AlexNet</bdi> פתחה, <bdi dir="ltr">VGG</bdi> העמיקה, <bdi dir="ltr">Inception</bdi> הרחיבה, <bdi dir="ltr">ResNet</bdi> פתרה עומק עם חיבורי דילוג.</td></tr>
+<tr><td><a href="cnn-review.html">14.2 · דף נוסחאות ותרגילים</a></td><td>כל הנוסחאות במקום אחד, ותרגילים לפי סוג שאלה.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li>גודל פלט:<span class="fline mathl">out = ⌊(N + 2P − F) / S⌋ + 1</span></li>
+<li>פרמטרים בקונבולוציה, בלי תלות בגודל התמונה:<span class="fline mathl">C_out · (F · F · C_in + 1)</span></li>
+<li>עומק הפילטר שווה למספר ערוצי <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">הקלט</span>, ומספר הפילטרים למספר ערוצי הפלט.</li>
+<li><bdi dir="ltr">Pooling</bdi> בלי פרמטרים. <span class="gt" tabindex="0" data-tip="כל המיקומים בתמונה משתמשים באותו פילטר, כלומר באותם משקלים. כך יש הרבה פחות פרמטרים, וכל חלון הוא כמו דוגמת אימון נוספת.">שיתוף משקלים</span> הוא עיקר הכוח.</li>
+<li><span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">הגרדיאנט</span> של פילטר הוא סכום על כל המיקומים. ההפסד:<span class="fline mathl">L = −log p_y</span></li>
+<li>ב<span class="gt" tabindex="0" data-tip="מוסיפים את הקלט של בלוק לפלט שלו, y = F(x) + x, כדי שהגרדיאנט יעבור ישירות.">חיבור דילוג</span> הגרדיאנט עובר ישירות:<span class="fline mathl">y = F(x) + x</span></li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="cnn.html"><bdi dir="ltr">CNN</bdi></a></dt><dd>רשת קונבולוציה: סורקת את התמונה עם פילטרים קטנים. מתאימה לתמונות.</dd>
+<dt><a href="cnn.html">פילטר (<bdi dir="ltr">kernel</bdi>)</a></dt><dd>מטריצה קטנה של משקלים שמחפשת תבנית בכל מקום בתמונה.</dd>
+<dt><a href="cnn.html">קונבולוציה</a></dt><dd>מזיזים את הפילטר על התמונה, ובכל מקום מכפילים איבר-איבר וסוכמים למספר אחד.</dd>
+<dt><a href="cnn.html"><bdi dir="ltr">Feature map</bdi></a></dt><dd>הפלט של פילטר אחד: איפה בתמונה נמצאה התבנית שהוא מחפש.</dd>
+<dt><a href="cnn.html">קישוריות מקומית</a></dt><dd>כל נוירון בשכבת קונבולוציה מחובר רק לחלון קטן של הקלט, ולא לכל הפיקסלים.</dd>
+<dt><a href="cnn.html"><bdi dir="ltr">Sobel</bdi></a></dt><dd>זוג פילטרים 3×3 מעיבוד תמונה קלאסי שמזהים קצוות: אחד אנכיים ואחד אופקיים.</dd>
+<dt><a href="cnn-size.html"><bdi dir="ltr">Stride</bdi></a></dt><dd>בכמה פיקסלים זז הפילטר בכל צעד.</dd>
+<dt><a href="cnn-size.html"><bdi dir="ltr">Padding</bdi></a></dt><dd>ריפוד באפסים סביב התמונה, כדי שהקונבולוציה לא תקטין אותה.</dd>
+<dt><a href="cnn-size.html">ערוץ</a></dt><dd>שכבה אחת של הקלט, למשל אדום, ירוק או כחול בתמונה צבעונית.</dd>
+<dt><a href="cnn-size.html">פילטר תלת-ממדי</a></dt><dd>פילטר שהעומק שלו שווה למספר ערוצי הקלט. הוא נותן מפה אחת.</dd>
+<dt><a href="cnn-size.html"><bdi dir="ltr">Activation map</bdi></a></dt><dd>המפה אחרי שמפעילים פונקציית הפעלה, בדרך כלל <bdi dir="ltr">ReLU</bdi>.</dd>
+<dt><a href="cnn-pool.html"><bdi dir="ltr">Pooling</bdi></a></dt><dd>מקטין מפה: מכל חלון קטן שומר ערך אחד, למשל המקסימום.</dd>
+<dt><a href="cnn-pool.html">שיתוף משקלים</a></dt><dd>כל המיקומים בתמונה משתמשים באותו פילטר, ולכן יש הרבה פחות פרמטרים.</dd>
+<dt><a href="cnn-pool.html">שדה קליטה</a></dt><dd>האזור בתמונה המקורית שמשפיע על נוירון אחד. בשכבות עמוקות הוא גדל.</dd>
+<dt><a href="cnn-pool.html"><bdi dir="ltr">LeNet-5</bdi></a></dt><dd>רשת הקונבולוציה של <bdi dir="ltr">LeCun</bdi> מ-1998 לזיהוי ספרות: שתי שכבות קונבולוציה ושלוש שכבות מלאות, כ-61 אלף פרמטרים.</dd>
+<dt><a href="cnn-hyper.html">קונבולוציה חד-ממדית</a></dt><dd>אותו רעיון על וקטור: פילטר באורך קטן זז לאורך הקלט.</dd>
+<dt><a href="cnn-hyper.html"><bdi dir="ltr">Stride 2</bdi></a></dt><dd>הפילטר מדלג פיקסל בכל צעד, ולכן הפלט קטן בערך פי 2.</dd>
+<dt><a href="cnn-hyper.html"><bdi dir="ltr">Same padding</bdi></a></dt><dd>ריפוד שגורם לפלט להיות באותו גודל כמו הקלט כש-<bdi dir="ltr">stride</bdi> הוא 1.</dd>
+<dt><a href="cnn-hyper.html"><bdi dir="ltr">Valid padding</bdi></a></dt><dd>בלי ריפוד. הפילטר רק במקומות שהוא נכנס בהם במלואו.</dd>
+<dt><a href="cnn-dilation.html"><bdi dir="ltr">Dilation</bdi></a></dt><dd>פילטר עם רווחים בין התאים שלו, שרואה אזור גדול יותר באותו מספר משקלים.</dd>
+<dt><a href="cnn-dilation.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
+<dt><a href="cnn-dilation.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
+<dt><a href="cnn-dilation.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת בסגמנטציה ובמחוללים.</dd>
+<dt><a href="cnn-params.html">פרמטר</a></dt><dd>מספר שהרשת לומדת: משקל או הטיה.</dd>
+<dt><a href="cnn-params.html">היפר-פרמטר</a></dt><dd>מספר שבוחרים לפני האימון, כמו גודל פילטר, <bdi dir="ltr">stride</bdi> או מספר פילטרים.</dd>
+<dt><a href="cnn-layers.html"><bdi dir="ltr">ReLU</bdi></a></dt><dd><bdi dir="ltr">max</bdi>(0, <bdi dir="ltr">x</bdi>): מאפסת שליליים ומשאירה חיוביים. הנגזרת 1 לחיוביים ו-0 לשליליים.</dd>
+<dt><a href="cnn-layers.html"><bdi dir="ltr">Batch Normalization</bdi></a></dt><dd>נרמול של כל ערוץ לממוצע 0 וסטיית תקן 1 על פני האצווה, ואחר כך קנה מידה והזזה נלמדים (γ ו-β).</dd>
+<dt><a href="cnn-layers.html"><bdi dir="ltr">Global Average Pooling</bdi></a></dt><dd>ממוצע של כל מפה שלמה למספר אחד, כך שנפח <bdi dir="ltr">H</bdi>×<bdi dir="ltr">W</bdi>×<bdi dir="ltr">C</bdi> הופך לווקטור באורך <bdi dir="ltr">C</bdi>.</dd>
+<dt><a href="cnn-layers.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt><a href="cnn-arch-design.html"><bdi dir="ltr">Backbone</bdi></a></dt><dd>החלק הקונבולוציוני של הרשת, שמחלץ פיצ׳רים מהתמונה.</dd>
+<dt><a href="cnn-arch-design.html"><bdi dir="ltr">CIFAR-10</bdi></a></dt><dd>מאגר של 60,000 תמונות צבע בגודל 32×32 ב-10 מחלקות.</dd>
+<dt><a href="cnn-arch-design.html"><bdi dir="ltr">MAC</bdi></a></dt><dd>פעולה אחת של כפל וחיבור. מודדים בהן את עלות החישוב של שכבה.</dd>
+<dt><a href="cnn-train.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הפסד לסיווג: מינוס הלוגריתם של ההסתברות שהרשת נתנה למחלקה הנכונה.</dd>
+<dt><a href="cnn-train.html"><bdi dir="ltr">Mini-batch</bdi></a></dt><dd>קבוצה קטנה של דוגמאות. מעדכנים את המשקולות אחרי כל קבוצה.</dd>
+<dt><a href="cnn-train.html"><bdi dir="ltr">Backpropagation</bdi></a></dt><dd>חישוב הגרדיאנטים מהסוף להתחלה, בכלל השרשרת על גרף החישוב.</dd>
+<dt><a href="cnn-train.html">כלל השרשרת</a></dt><dd>הנגזרת של הרכבת פונקציות היא מכפלת הנגזרות שלהן.</dd>
+<dt><a href="cnn-optim.html">מומנטום</a></dt><dd>הצעד הנוכחי מושפע גם מהצעדים הקודמים, כמו כדור שמתגלגל.</dd>
+<dt><a href="cnn-optim.html"><bdi dir="ltr">Adam</bdi></a></dt><dd>אופטימייזר עם מומנטום וגודל צעד מותאם לכל משקל.</dd>
+<dt><a href="cnn-optim.html"><bdi dir="ltr">Warmup</bdi></a></dt><dd>מתחילים עם <bdi dir="ltr">learning rate</bdi> קטן ומעלים אותו בהדרגה.</dd>
+<dt><a href="cnn-optim.html"><bdi dir="ltr">Kaiming</bdi></a></dt><dd>שיטת אתחול משקלים שמתאימה לרשתות עם <bdi dir="ltr">ReLU</bdi>.</dd>
+<dt><a href="cnn-optim.html"><bdi dir="ltr">Data augmentation</bdi></a></dt><dd>יצירת וריאציות של התמונות (סיבוב, חיתוך, תאורה) כדי להגדיל את הדאטה.</dd>
+<dt><a href="cnn-optim.html"><bdi dir="ltr">Underfitting</bdi></a></dt><dd>המודל פשוט מדי, ולא לומד את התבנית אפילו על דאטה האימון.</dd>
+<dt><a href="cnn-code.html"><bdi dir="ltr">im2col</bdi></a></dt><dd>פריסת כל חלון לשורה במטריצה, כך שכל הקונבולוציה הופכת לכפל מטריצות אחד.</dd>
+<dt><a href="cnn-code.html"><bdi dir="ltr">Gradient check</bdi></a></dt><dd>בדיקה שה-<bdi dir="ltr">backward</bdi> נכון: משווים אותו לנגזרת מספרית שמחושבת בשינוי קטן של כל משקל.</dd>
+<dt><a href="cnn-code.html"><bdi dir="ltr">NumPy</bdi></a></dt><dd>ספריית <bdi dir="ltr">Python</bdi> לעבודה עם מערכים ומטריצות.</dd>
+<dt><a href="cnn-torch.html"><bdi dir="ltr">nn.Conv2d</bdi></a></dt><dd>שכבת קונבולוציה. הקלט בצורה <bdi dir="ltr">(B, C, H, W)</bdi>.</dd>
+<dt><a href="cnn-torch.html"><bdi dir="ltr">F.conv2d</bdi></a></dt><dd>קונבולוציה עם גרעין קבוע שאנחנו נותנים, בלי משקלים נלמדים.</dd>
+<dt><a href="cnn-torch.html">למידת העברה</a></dt><dd>לוקחים רשת שאומנה על מאגר גדול ומתאימים אותה למשימה חדשה, במקום לאמן מאפס.</dd>
+<dt><a href="cnn-torch.html"><bdi dir="ltr">Fine-tuning</bdi></a></dt><dd>ממשיכים לאמן רשת מאומנת מראש על הנתונים החדשים, בדרך כלל עם <bdi dir="ltr">learning rate</bdi> קטן.</dd>
+<dt><a href="cnn-arch.html"><bdi dir="ltr">AlexNet</bdi></a></dt><dd>הרשת שניצחה בתחרות <bdi dir="ltr">ImageNet</bdi> ב-2012 ופתחה את עידן הלמידה העמוקה.</dd>
+<dt><a href="cnn-arch.html"><bdi dir="ltr">Inception</bdi></a></dt><dd>מודול של <bdi dir="ltr">GoogLeNet</bdi> עם כמה ענפי קונבולוציה בגדלים שונים במקביל.</dd>
+<dt><a href="cnn-arch.html">חיבור דילוג</a></dt><dd>מוסיפים את הקלט של בלוק לפלט שלו, כדי שהגרדיאנט יעבור ישירות.</dd>
+<dt><a href="cnn-arch.html"><bdi dir="ltr">ViT</bdi></a></dt><dd><bdi dir="ltr">Vision Transformer</bdi>: חותך תמונה לריבועים ומעבד אותם כרצף, כמו מילים במשפט.</dd>
+<dt><a href="cnn-arch.html"><bdi dir="ltr">Grad-CAM</bdi></a></dt><dd>מפת חום שמראה אילו אזורים בתמונה השפיעו על ההחלטה.</dd>
+<dt><a href="cnn-review.html">גודל פלט</a></dt><dd>גודל מפת הפלט של שכבת קונבולוציה.<span class="fline mathl">out = ⌊(N + 2P − F) / S⌋ + 1</span></dd>
+<dt><a href="cnn-review.html">פרמטרים בקונבולוציה</a></dt><dd>מספר המשקלים וההטיות של שכבת קונבולוציה.<span class="fline mathl">C_out × (F · F · C_in + 1)</span></dd>
+</dl></div>
+</section>
+
+<div class="pager"><a class="prev" href="cnn-review.html"><span>הקודם</span>14.2 · דף נוסחאות ותרגילים</a><a class="next" href="practice.html"><span>הבא</span>חזרה ותרגול</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>

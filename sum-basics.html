@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה היה לנו: יסודות הלמידה · למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-basics">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">1–5</bdi></div><div class="chaptitle">מה היה לנו: יסודות הלמידה</div></div></header>
+<div class="wrap">
+<p class="hook">כל פרקי היסודות בעמוד אחד: שורה תחתונה לכל פרק, הכללים שחייבים לזכור, ומילון של כל ההגדרות.</p>
+
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="basics.html">1.1 · ארבעת הרכיבים ומושגים</a></td><td>כל תרגיל בנוי מדאטהסט, משפחת היפותזות, פונקציית טעות ואופטימיזציה.</td></tr>
+<tr><td><a href="method.html">1.2 · ארבע תצוגות ושיטת 7 הצעדים</a></td><td>ארבע תצוגות של אותו מודל, ושבעה צעדים קבועים מהייצוג ועד ההערכה.</td></tr>
+<tr><td><a href="neuron.html">2.1 · הפרספטרון</a></td><td>נוירון הוא סכום משוקלל ועוד הטיה, דרך פונקציית הפעלה. פרספטרון משתמש ב-<bdi dir="ltr">sign</bdi>.</td></tr>
+<tr><td><a href="network.html">2.2 · מרגרסיה לוגיסטית לרשת</a></td><td>סיגמואיד נותן הסתברות. כמה נוירונים מפרידים אזורים מורכבים, ובלי אקטיבציה הם קורסים לשכבה לינארית אחת.</td></tr>
+<tr><td><a href="data.html">3.1 · הכללה ורגולריזציה</a></td><td>מודלים פשוטים מדי לא לומדים, מסובכים מדי משננים. רגולריזציה ו-<bdi dir="ltr">validation</bdi> עוזרים לבחור.</td></tr>
+<tr><td><a href="representation.html">3.2 · ייצוג</a></td><td>טקסט ← טוקנים ← <bdi dir="ltr">embeddings</bdi>. הייצוג קובע מה המודל יכול ללמוד.</td></tr>
+<tr><td><a href="fastai.html">4.1 · צינור <bdi dir="ltr">fastai</bdi> מלא</a></td><td>בטבלה בודקים <bdi dir="ltr">train_loss, valid_loss</bdi> ו-<bdi dir="ltr">error_rate</bdi>. הסדר:<span class="fline mathl">DataBlock → Learner → fine_tune</span></td></tr>
+<tr><td><a href="datablock.html">4.2 · <bdi dir="ltr">DataBlock, Learners</bdi> ותרגיל 1</a></td><td><bdi dir="ltr">DataBlock</bdi> מגדיר קלט, תגית ופיצול. אפשר להחליף ארכיטקטורה, ויצירתיות בייצוג פותרת בעיות.</td></tr>
+<tr><td><a href="scratch.html">5.1 · רגרסיה ממאפס</a></td><td>נוירון לינארי, <bdi dir="ltr">MSE</bdi> ו-<bdi dir="ltr">gradient descent</bdi>. בלי נרמול צריך <bdi dir="ltr">lr</bdi> זעיר, וגרף ה-<bdi dir="ltr">Loss</bdi> מאבחן את <bdi dir="ltr">lr</bdi>.</td></tr>
+<tr><td><a href="cls.html">5.2 · סיווג בינארי</a></td><td>סיגמואיד נותן הסתברות. בודקים <bdi dir="ltr">accuracy</bdi> ומטריצת בלבול, ומאמתים גזירה מול <bdi dir="ltr">autograd</bdi>.</td></tr>
+<tr><td><a href="vectorize.html">5.3 · וקטוריזציה ו-<bdi dir="ltr">broadcasting</bdi></a></td><td>פעולות על מערך שלם במקום לולאות. <bdi dir="ltr">broadcasting</bdi> מיישר מימין, ונמנעים מווקטור בלי ממד שני.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li>כל תרגיל: דאטהסט, <span class="gt" tabindex="0" data-tip="כל הפונקציות שהמודל יכול לייצג: אותה נוסחה עם כל ערכי המשקולות האפשריים. האימון בוחר מתוכן פונקציה אחת.">משפחת היפותזות</span>, פונקציית טעות ואופטימיזציה.</li>
+<li>נוירון = סכום משוקלל ועוד הטיה, דרך <span class="gt" tabindex="0" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU.">פונקציית הפעלה</span>. בלי אקטיבציה, שכבות קורסות לשכבה לינארית אחת.</li>
+<li>צעד עדכון:<span class="fline mathl">w ← w − lr · ∂<span class="gt" tabindex="0" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין.">Loss</span>/∂<bdi dir="ltr">w</bdi></span></li>
+<li><bdi dir="ltr">Loss</bdi> מתפוצץ: <span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות."><bdi dir="ltr">lr</bdi></span> גדול מדי. תכונות בסדרי גודל שונים: לנרמל.</li>
+<li>אימון על <bdi dir="ltr">train</bdi>, בחירה על <span class="gt" tabindex="0" data-tip="חלק מהדאטה שלא מאמנים עליו. בודקים עליו את המודל בזמן הפיתוח."><bdi dir="ltr">validation</bdi></span>, ובדיקה אחת על <bdi dir="ltr">test</bdi>.</li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="basics.html">למידת מכונה</a></dt><dd>המחשב לומד חוקיות מתוך דוגמאות, במקום שאדם יכתוב לו את החוקים.</dd>
+<dt><a href="basics.html">דאטהסט</a></dt><dd>אוסף הדוגמאות שעליהן מאמנים ובודקים את המודל. לכל דוגמה קלט ותגית.</dd>
+<dt><a href="basics.html">משפחת היפותזות</a></dt><dd>כל הפונקציות שהמודל יכול לייצג: אותה נוסחה עם כל ערכי המשקולות האפשריים. האימון בוחר מתוכן אחת.</dd>
+<dt><a href="basics.html">פונקציית טעות</a></dt><dd>(<bdi dir="ltr">Loss</bdi>) מספר שמודד כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מקטין אותו.</dd>
+<dt><a href="basics.html">אופטימיזציה</a></dt><dd>חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.</dd>
+<dt><a href="method.html">ייצוג</a></dt><dd>הדרך שבה הופכים את הבעיה למספרים: מה בדיוק נכנס למודל ומה יוצא ממנו.</dd>
+<dt><a href="method.html"><bdi dir="ltr">shape</bdi></a></dt><dd>הממדים של מערך. למשל <bdi dir="ltr">(20640, 8)</bdi> הוא 20,640 שורות ו-8 עמודות.</dd>
+<dt><a href="method.html">גרדיאנט</a></dt><dd>וקטור הנגזרות החלקיות של ה-<bdi dir="ltr">Loss</bdi> לפי כל פרמטר. מראה לאן ה-<bdi dir="ltr">Loss</bdi> עולה הכי מהר.</dd>
+<dt><a href="method.html"><bdi dir="ltr">Gradient descent</bdi></a></dt><dd>בכל צעד מזיזים את המשקולות מעט נגד הגרדיאנט, כדי להקטין את ה-<bdi dir="ltr">Loss</bdi>.</dd>
+<dt><a href="method.html"><bdi dir="ltr">Learning rate</bdi></a></dt><dd>גודל הצעד בכל עדכון של המשקולות.</dd>
+<dt><a href="method.html"><bdi dir="ltr">Epoch</bdi></a></dt><dd>מעבר אחד על כל הדאטה בלולאת האימון.</dd>
+<dt><a href="neuron.html">נוירון</a></dt><dd>יחידת חישוב שמקבלת וקטור קלט, מכפילה כל קלט במשקולת, מחברת, מוסיפה הטיה, ומעבירה את הסכום דרך פונקציית הפעלה.</dd>
+<dt><a href="neuron.html">משקולות (<bdi dir="ltr">w</bdi>)</a></dt><dd>המספרים שקובעים כמה כל קלט משפיע על הפלט. אותם הנוירון לומד.</dd>
+<dt><a href="neuron.html">הטיה (<bdi dir="ltr">b</bdi>, <bdi dir="ltr">bias</bdi>)</a></dt><dd>מספר שמתווסף לסכום, ומזיז את קו ההחלטה כך שלא חייב לעבור בראשית.</dd>
+<dt><a href="neuron.html">פונקציית הפעלה</a></dt><dd>הפונקציה שהנוירון מפעיל על הסכום, למשל <bdi dir="ltr">sign</bdi>, סיגמואיד או <bdi dir="ltr">ReLU</bdi>.</dd>
+<dt><a href="neuron.html">פרספטרון</a></dt><dd>נוירון יחיד עם פונקציית <bdi dir="ltr">sign</bdi>, שמחזיר <bdi dir="ltr">+1</bdi> או <bdi dir="ltr">−1</bdi>. המודל של רוזנבלט מ-1957.</dd>
+<dt><a href="network.html">רגרסיה לוגיסטית</a></dt><dd>צירוף לינארי שעובר דרך סיגמואיד ומחזיר הסתברות בין 0 ל-1.</dd>
+<dt><a href="network.html">סיגמואיד</a></dt><dd>פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1.</dd>
+<dt><a href="network.html">קו ההפרדה</a></dt><dd>הקו שבו הצירוף הלינארי שווה 0. מצד אחד שלו ההסתברות גדולה מחצי, ומהצד השני קטנה.</dd>
+<dt><a href="network.html">רשת נוירונים</a></dt><dd>נוירונים מחוברים בשכבות: הפלט של שכבה אחת הוא הקלט של הבאה.</dd>
+<dt><a href="network.html">שכבה נסתרת</a></dt><dd>שכבה בין שכבת הקלט לשכבת הפלט.</dd>
+<dt><a href="network.html">ארכיטקטורה</a></dt><dd>צורת החיבור של השכבות, למשל <bdi dir="ltr">Feed-Forward</bdi> או <bdi dir="ltr">RNN</bdi>.</dd>
+<dt><a href="data.html">הכללה</a></dt><dd>היכולת של המודל לעבוד טוב על דוגמאות שלא ראה באימון.</dd>
+<dt><a href="data.html"><bdi dir="ltr">Underfitting</bdi></a></dt><dd>המודל פשוט מדי, ולא לומד את התבנית אפילו על דאטה האימון.</dd>
+<dt><a href="data.html"><bdi dir="ltr">Overfitting</bdi></a></dt><dd>המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.</dd>
+<dt><a href="data.html">רגולריזציה</a></dt><dd>עונש ב-<bdi dir="ltr">Loss</bdi> על פרמטרים גדולים, כדי למנוע <bdi dir="ltr">overfitting</bdi>.</dd>
+<dt><a href="data.html">ולידציה</a></dt><dd>חלק מהדאטה שלא מאמנים עליו. בודקים עליו את המודל בזמן הפיתוח.</dd>
+<dt><a href="data.html"><bdi dir="ltr">Test</bdi></a></dt><dd>דאטה שנשמר בצד לבדיקה הסופית של המודל.</dd>
+<dt><a href="representation.html">טוקן</a></dt><dd>יחידת טקסט קטנה: מילה, חלק ממילה או סימן פיסוק. כל טוקן מקבל מספר.</dd>
+<dt><a href="representation.html"><bdi dir="ltr">Tokenizer</bdi></a></dt><dd>הכלי שמפרק טקסט לטוקנים וממיר כל אחד למספר.</dd>
+<dt><a href="representation.html"><bdi dir="ltr">Embedding</bdi></a></dt><dd>וקטור מספרים שנלמד באימון ומייצג את המשמעות של טוקן.</dd>
+<dt><a href="representation.html"><bdi dir="ltr">Self-attention</bdi></a></dt><dd>מנגנון שבו כל טוקן „מסתכל” על כל שאר הטוקנים ושוקל כמה כל אחד חשוב לו.</dd>
+<dt><a href="fastai.html"><bdi dir="ltr">fastai</bdi></a></dt><dd>ספריית <bdi dir="ltr">Python</bdi> שעוטפת את <bdi dir="ltr">PyTorch</bdi> ומאפשרת לאמן מודל בכמה שורות.</dd>
+<dt><a href="fastai.html"><bdi dir="ltr">DataBlock</bdi></a></dt><dd>התבנית של <bdi dir="ltr">fastai</bdi> שמגדירה איך בונים את הדאטה: מה הקלט, מה התגית ואיך מפצלים.</dd>
+<dt><a href="fastai.html"><bdi dir="ltr">Learner</bdi></a></dt><dd>האובייקט שמחזיק את המודל, הדאטה ופונקציית הטעות, ומאמן אותם.</dd>
+<dt><a href="fastai.html"><bdi dir="ltr">fine_tune</bdi></a></dt><dd>אימון של רשת שאומנה מראש: קודם רק השכבות האחרונות, ואז כולה.</dd>
+<dt><a href="fastai.html"><bdi dir="ltr">error_rate</bdi></a></dt><dd>אחוז הטעויות על דאטה הוולידציה.</dd>
+<dt><a href="datablock.html"><bdi dir="ltr">Datasets</bdi></a></dt><dd>אוסף זוגות של קלט ותגית, אחרי הטרנספורמציות.</dd>
+<dt><a href="datablock.html"><bdi dir="ltr">DataLoaders</bdi></a></dt><dd>עוטף את הדאטה ומגיש אותו למודל באצוות.</dd>
+<dt><a href="datablock.html"><bdi dir="ltr">timm</bdi></a></dt><dd>ספרייה עם מאות ארכיטקטורות תמונה מאומנות מראש.</dd>
+<dt><a href="datablock.html">סגמנטציה</a></dt><dd>סיווג של כל פיקסל בתמונה, במקום תגית אחת לכל התמונה.</dd>
+<dt><a href="scratch.html">רגרסיה</a></dt><dd>בעיה שבה הפלט הוא מספר ממשי, למשל מחיר.</dd>
+<dt><a href="scratch.html"><bdi dir="ltr">MSE</bdi></a></dt><dd>ממוצע ריבועי ההפרשים בין הניבוי לתשובה הנכונה.</dd>
+<dt><a href="scratch.html">נגזרת</a></dt><dd>כמה ה-<bdi dir="ltr">Loss</bdi> משתנה כשמזיזים פרמטר אחד מעט.</dd>
+<dt><a href="scratch.html">נרמול</a></dt><dd>הבאת כל התכונות לסדר גודל דומה, כדי שאותו <bdi dir="ltr">learning rate</bdi> יתאים לכולן.</dd>
+<dt><a href="cls.html">סיווג בינארי</a></dt><dd>סיווג לשתי מחלקות בלבד, למשל 0 או 1.</dd>
+<dt><a href="cls.html"><bdi dir="ltr">Accuracy</bdi></a></dt><dd>אחוז הדוגמאות שהמודל סיווג נכון.</dd>
+<dt><a href="cls.html">מטריצת בלבול</a></dt><dd>טבלה שסופרת, לכל מחלקה אמיתית, כמה דוגמאות המודל סיווג לכל מחלקה.</dd>
+<dt><a href="cls.html"><bdi dir="ltr">Precision</bdi></a></dt><dd>מתוך כל מה שהמודל סימן כחיובי, כמה באמת חיובי.</dd>
+<dt><a href="cls.html"><bdi dir="ltr">Recall</bdi></a></dt><dd>מתוך כל החיוביים האמיתיים, כמה המודל מצא.</dd>
+<dt><a href="vectorize.html">וקטוריזציה</a></dt><dd>ביצוע פעולה על מערך שלם בבת אחת במקום לולאה על האיברים.</dd>
+<dt><a href="vectorize.html"><bdi dir="ltr">Broadcasting</bdi></a></dt><dd>פעולה בין מערכים בצורות שונות: המערך הקטן „נמתח” לצורה של הגדול בלי להעתיק זיכרון.</dd>
+<dt><a href="vectorize.html"><bdi dir="ltr">Transpose</bdi></a></dt><dd>החלפת שורות ועמודות של מטריצה.</dd>
+<dt><a href="vectorize.html"><bdi dir="ltr">SIMD</bdi></a></dt><dd>הוראת מעבד שמבצעת אותה פעולה על כמה מספרים במקביל.</dd>
+</dl></div>
+</section>
+
+<div class="pager"><a class="prev" href="vectorize.html"><span>הקודם</span>5.3 · וקטוריזציה ו-broadcasting</a><a class="next" href="pytorch.html"><span>הבא</span>6.1 · טנזורים</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>

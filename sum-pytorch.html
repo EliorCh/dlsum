@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מה היה לנו: PyTorch ומערכות המלצה · למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-pytorch">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים <bdi dir="ltr">6–8</bdi></div><div class="chaptitle">מה היה לנו: <bdi dir="ltr">PyTorch</bdi> ומערכות המלצה</div></div></header>
+<div class="wrap">
+<p class="hook">טנזורים, <bdi dir="ltr">autograd</bdi>, בניית רשת ו<span class="gt" tabindex="0" data-tip="המלצה לפי התנהגות של משתמשים אחרים: מי שהסכים איתך בעבר כנראה יסכים גם בעתיד.">סינון שיתופי</span> בעמוד אחד: שורה תחתונה לכל חלק, כללים, ומילון.</p>
+
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="pytorch.html">6.1 · טנזורים</a></td><td>טנזור הוא מערך עם <bdi dir="ltr">dtype</bdi>, צורה ומכשיר. <bdi dir="ltr">view</bdi> משתף זיכרון, וכפל מטריצות שונה מכפל איבר-איבר.</td></tr>
+<tr><td><a href="autograd.html">6.2 · <bdi dir="ltr">autograd</bdi></a></td><td><bdi dir="ltr">autograd</bdi> בונה גרף בזמן הריצה, <bdi dir="ltr">backward</bdi> עובר עליו לאחור, והגרדיאנטים מצטברים עד <bdi dir="ltr">zero_grad</bdi>.</td></tr>
+<tr><td><a href="pytorch-nn.html">7.1 · מודל ושכבות</a></td><td><bdi dir="ltr">nn.Module</bdi> עם <bdi dir="ltr">super</bdi>().__init__(), <bdi dir="ltr">Linear</bdi> שומר [<bdi dir="ltr">out, in</bdi>], <bdi dir="ltr">Softmax</bdi> רק בסוף, ו-<bdi dir="ltr">Dropout</bdi> רק באימון.</td></tr>
+<tr><td><a href="training.html">7.2 · <bdi dir="ltr">Loss</bdi>, אופטימייזר ולולאת אימון</a></td><td>בלי <bdi dir="ltr">Softmax</bdi> לפני <bdi dir="ltr">CrossEntropy</bdi>, ו-<bdi dir="ltr">eval</bdi> בהערכה. הסדר בכל צעד:<span class="fline mathl">zero_grad → forward → loss → backward → step</span></td></tr>
+<tr><td><a href="nets.html">7.3 · ארבע רשתות מלאות</a></td><td><bdi dir="ltr">Iris, housing, MLP</bdi> ו-<bdi dir="ltr">CNN</bdi> על <bdi dir="ltr">MNIST</bdi>. ה-<bdi dir="ltr">CNN</bdi> מנצח בזכות מבנה התמונה, לא בזכות יותר פרמטרים.</td></tr>
+<tr><td><a href="cf.html">8.1 · הבעיה: מטריצה עם חורים</a></td><td>מטריצת דירוגים דלילה, ותא ריק הוא לא אפס.</td></tr>
+<tr><td><a href="mf.html">8.2 · פירוק מטריצה</a></td><td>הדירוג הוא מכפלה של וקטור משתמש בווקטור פריט. לומדים אותם מהתאים הידועים, וחוסכים מקום.</td></tr>
+<tr><td><a href="biased.html">8.3 · הטיות, רגולריזציה ו-<bdi dir="ltr">nn.Embedding</bdi></a></td><td>ניבוי מממוצע, שתי הטיות ומכפלת וקטורים, עם רגולריזציה, ערבוב ועצירה מוקדמת על <bdi dir="ltr">validation</bdi>.</td></tr>
+<tr><td><a href="neighbors.html">8.4 · <bdi dir="ltr">CF</bdi> מבוסס שכנים ומדדי דמיון</a></td><td>שכנים דומים מנבאים לפי סטיות מהממוצע. <bdi dir="ltr">Pearson</bdi> או <bdi dir="ltr">adjusted cosine</bdi>, ו-<bdi dir="ltr">shrinkage</bdi> לשכנים עם מעט נתונים.</td></tr>
+<tr><td><a href="cf-more.html">8.5 · משוב מרומז, <bdi dir="ltr">Neural CF</bdi> והערכה</a></td><td>משוב מרומז ו-<bdi dir="ltr">BPR</bdi> לומדים סדר. <bdi dir="ltr">Neural CF</bdi> מחליף מכפלה ברשת, והערכה בודקת גם דיוק וגם סדר.</td></tr>
+</table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li><span class="gt" tabindex="0" data-tip="מבט בצורה אחרת על אותו זיכרון, בלי העתקה."><bdi dir="ltr">view</bdi></span> וחיתוך משתפים זיכרון. <bdi dir="ltr">@</bdi> הוא כפל מטריצות, ו-<bdi dir="ltr">*</bdi> כפל איבר-איבר.</li>
+<li>בכל צעד: <bdi dir="ltr">zero_grad, forward, loss, backward, step</bdi>.</li>
+<li>אין <span class="gt" tabindex="0" data-tip="הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1."><bdi dir="ltr">Softmax</bdi></span> לפני <bdi dir="ltr">CrossEntropyLoss</bdi>. בהערכה: <bdi dir="ltr">model.eval</bdi>() ו-<bdi dir="ltr">torch.no_grad</bdi>().</li>
+<li><span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">המשקולות</span> של <bdi dir="ltr">nn.Linear</bdi> בצורה [<bdi dir="ltr">out, in</bdi>].</li>
+<li><span class="gt" tabindex="0" data-tip="המלצה לפי התנהגות של משתמשים אחרים: מי שהסכים איתך בעבר כנראה יסכים גם בעתיד.">בסינון שיתופי</span> תא ריק הוא לא אפס. הניבוי:<span class="fline mathl">r̂ = μ + b_u + b_i + p_u · q_i</span></li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="pytorch.html">טנזור</a></dt><dd>מערך רב-ממדי של <bdi dir="ltr">PyTorch</bdi>, שיכול לרוץ על <bdi dir="ltr">GPU</bdi> ולעקוב אחרי נגזרות.</dd>
+<dt><a href="pytorch.html"><bdi dir="ltr">dtype</bdi></a></dt><dd>סוג המספרים בטנזור, למשל <bdi dir="ltr">float32</bdi> או <bdi dir="ltr">int64</bdi>.</dd>
+<dt><a href="pytorch.html"><bdi dir="ltr">view</bdi></a></dt><dd>מבט בצורה אחרת על אותו זיכרון, בלי העתקה.</dd>
+<dt><a href="pytorch.html"><bdi dir="ltr">Broadcasting</bdi></a></dt><dd>פעולה בין טנזורים בצורות שונות: הקטן „נמתח” לצורה של הגדול.</dd>
+<dt><a href="pytorch.html">אצווה</a></dt><dd>קבוצת דוגמאות שמעובדות יחד בצעד אחד. בדרך כלל הממד הראשון של הטנזור.</dd>
+<dt><a href="pytorch.html"><bdi dir="ltr">GPU</bdi></a></dt><dd>מעבד גרפי שמריץ אלפי חישובים פשוטים במקביל.</dd>
+<dt><a href="autograd.html"><bdi dir="ltr">autograd</bdi></a></dt><dd>המנגנון של <bdi dir="ltr">PyTorch</bdi> שמחשב נגזרות אוטומטית מתוך החישוב שבוצע.</dd>
+<dt><a href="autograd.html">גרף חישוב</a></dt><dd>גרף מכוון בלי מעגלים שנבנה בזמן הריצה: העלים הם המשתנים והצמתים הם הפעולות.</dd>
+<dt><a href="autograd.html"><bdi dir="ltr">requires_grad</bdi></a></dt><dd>דגל שאומר ל-<bdi dir="ltr">autograd</bdi> לעקוב אחרי הטנזור ולחשב לו גרדיאנט.</dd>
+<dt><a href="autograd.html"><bdi dir="ltr">backward()</bdi></a></dt><dd>עובר על הגרף מהסוף להתחלה בכלל השרשרת, ומצבר את הגרדיאנטים ב-<bdi dir="ltr">.grad</bdi>.</dd>
+<dt><a href="autograd.html">כלל השרשרת</a></dt><dd>הנגזרת של הרכבת פונקציות היא מכפלת הנגזרות שלהן.</dd>
+<dt><a href="autograd.html"><bdi dir="ltr">in-place</bdi></a></dt><dd>פעולה שמשנה את הטנזור עצמו. השם שלה נגמר ב-<bdi dir="ltr">_</bdi>, כמו <bdi dir="ltr">add_</bdi>.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Module</bdi></a></dt><dd>מחלקת הבסיס של כל רשת. ב-<bdi dir="ltr">__init__</bdi> מגדירים שכבות, וב-<bdi dir="ltr">forward</bdi> את החישוב.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Linear</bdi></a></dt><dd>שכבה לינארית: הרבה נוירונים במקביל, כל אחד עם משקולות והטיה משלו.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">ReLU</bdi></a></dt><dd>הפונקציה <bdi dir="ltr">max(0, z)</bdi>: מאפסת ערכים שליליים ומשאירה חיוביים.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">Softmax</bdi></a></dt><dd>הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Sequential</bdi></a></dt><dd>מחבר שכבות בשרשרת, כשהמידע רק זורם קדימה.</dd>
+<dt><a href="pytorch-nn.html"><bdi dir="ltr">Dropout</bdi></a></dt><dd>באימון מאפס באקראי חלק מהערכים, כדי שהרשת לא תסתמך על נוירון אחד.</dd>
+<dt><a href="training.html"><bdi dir="ltr">CrossEntropyLoss</bdi></a></dt><dd>פונקציית הטעות המקובלת לסיווג. מקבלת <bdi dir="ltr">logits</bdi> ומפעילה <bdi dir="ltr">Softmax</bdi> בפנים.</dd>
+<dt><a href="training.html"><bdi dir="ltr">Logits</bdi></a></dt><dd>הציונים הגולמיים של הרשת, לפני <bdi dir="ltr">Softmax</bdi> או סיגמואיד.</dd>
+<dt><a href="training.html">אופטימייזר</a></dt><dd>האובייקט שמעדכן את המשקולות לפי הגרדיאנטים, למשל <bdi dir="ltr">SGD</bdi> או <bdi dir="ltr">AdamW</bdi>.</dd>
+<dt><a href="training.html"><bdi dir="ltr">Scheduler</bdi></a></dt><dd>משנה את ה-<bdi dir="ltr">learning rate</bdi> במהלך האימון.</dd>
+<dt><a href="training.html"><bdi dir="ltr">DataLoader</bdi></a></dt><dd>מגיש למודל אצוות (<bdi dir="ltr">mini-batches</bdi>), ומערבב את הסדר בכל אפוק.</dd>
+<dt><a href="training.html"><bdi dir="ltr">Mini-batch</bdi></a></dt><dd>קבוצה קטנה של דוגמאות. מעדכנים את המשקולות אחרי כל קבוצה.</dd>
+<dt><a href="nets.html"><bdi dir="ltr">Iris</bdi></a></dt><dd>דאטהסט קלאסי: 150 פרחים, 4 מדידות לכל פרח ו-3 סוגים.</dd>
+<dt><a href="nets.html"><bdi dir="ltr">MNIST</bdi></a></dt><dd>דאטהסט של 70,000 ספרות בכתב יד, 28×28 פיקסלים בגווני אפור.</dd>
+<dt><a href="nets.html"><bdi dir="ltr">Full batch</bdi></a></dt><dd>מעבירים את כל דוגמאות האימון בכל צעד, בלי לחלק לאצוות.</dd>
+<dt><a href="nets.html"><bdi dir="ltr">Flatten</bdi></a></dt><dd>משטחת כל דוגמה לווקטור, למשל תמונה 28×28 ל-784 מספרים.</dd>
+<dt><a href="nets.html"><bdi dir="ltr">Data leakage</bdi></a></dt><dd>מידע מקבוצת הבדיקה שמגיע לאימון, למשל נרמול שחושב על כל הנתונים.</dd>
+<dt><a href="cf.html">מערכת המלצה</a></dt><dd>מערכת שמנבאת אילו פריטים משתמש יאהב, ומציגה לו את הטובים ביותר.</dd>
+<dt><a href="cf.html">סינון שיתופי</a></dt><dd>המלצה לפי התנהגות של משתמשים אחרים: מי שהסכים איתך בעבר כנראה יסכים גם בעתיד.</dd>
+<dt><a href="cf.html">מטריצת דירוגים</a></dt><dd>שורה לכל משתמש, עמודה לכל פריט, ובכל תא הדירוג. רוב התאים ריקים.</dd>
+<dt><a href="cf.html">משוב מפורש</a></dt><dd>דירוג או לייק שהמשתמש נתן במפורש.</dd>
+<dt><a href="cf.html">משוב מרומז</a></dt><dd>קליקים, צפיות וקניות: מראים עניין בלי דירוג מפורש.</dd>
+<dt><a href="mf.html">פירוק מטריצה</a></dt><dd>כתיבת מטריצה גדולה כמכפלה של שתי מטריצות צרות: שורה לכל משתמש ושורה לכל פריט.</dd>
+<dt><a href="mf.html">פקטורים חבויים</a></dt><dd>מספרים שהמודל לומד לכל משתמש ולכל פריט. הם מסבירים את הדירוגים, גם אם אין להם שם.</dd>
+<dt><a href="mf.html"><bdi dir="ltr">k</bdi></a></dt><dd>מספר הפקטורים. חייב להיות קטן ממש ממספר המשתמשים וממספר הפריטים.</dd>
+<dt><a href="mf.html"><bdi dir="ltr">LoRA</bdi></a></dt><dd>כוונון של מודל גדול על ידי לימוד תיקון שהוא מכפלה של שתי מטריצות צרות.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">μ</bdi></a></dt><dd>הממוצע הכללי של כל הדירוגים.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">b_u</bdi>, <bdi dir="ltr">b_i</bdi></a></dt><dd>הטיית המשתמש והטיית הפריט: כמה הם מעל או מתחת לממוצע.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">Baseline</bdi></a></dt><dd>ניבוי בלי הפקטורים: ממוצע כללי ועוד שתי ההטיות.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">λ</bdi></a></dt><dd>משקל הרגולריזציה. ככל שהוא גדול, הפקטורים קטנים יותר.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">ALS</bdi></a></dt><dd>מקבעים את פקטורי הפריטים ופותרים את פקטורי המשתמשים בנוסחה סגורה, ולהפך.</dd>
+<dt><a href="biased.html"><bdi dir="ltr">nn.Embedding</bdi></a></dt><dd>טבלה של <bdi dir="ltr">n</bdi> שורות באורך <bdi dir="ltr">k</bdi>: נותנים מספר שורה ומקבלים וקטור.</dd>
+<dt><a href="neighbors.html">משתמש-משתמש</a></dt><dd>מנבאים דירוג לפי סטיות הדירוג של משתמשים דומים לאותו פריט.</dd>
+<dt><a href="neighbors.html">פריט-פריט</a></dt><dd>מנבאים דירוג לפי הדירוגים של אותו משתמש לפריטים דומים.</dd>
+<dt><a href="neighbors.html"><bdi dir="ltr">Pearson</bdi></a></dt><dd>מתאם בין שני וקטורים אחרי שמחסירים מכל אחד את הממוצע שלו. ערך בין 1− ל-1.</dd>
+<dt><a href="neighbors.html"><bdi dir="ltr">Cosine</bdi></a></dt><dd>הקוסינוס של הזווית בין שני וקטורים: המכפלה הסקלרית חלקי מכפלת האורכים.</dd>
+<dt><a href="neighbors.html"><bdi dir="ltr">Adjusted cosine</bdi></a></dt><dd><bdi dir="ltr">cosine</bdi> בין פריטים, אחרי שמחסירים מכל דירוג את הממוצע של המשתמש שנתן אותו.</dd>
+<dt><a href="neighbors.html"><bdi dir="ltr">Shrinkage</bdi></a></dt><dd>הקטנת דמיון שמבוסס על מעט פריטים משותפים, כי הוא לא אמין.</dd>
+<dt><a href="cf-more.html"><bdi dir="ltr">BPR</bdi></a></dt><dd>לומד שפריט שהמשתמש בחר יקבל ציון גבוה מפריט שלא בחר. לומד סדר, לא ציון.</dd>
+<dt><a href="cf-more.html"><bdi dir="ltr">Negative sampling</bdi></a></dt><dd>בחירה אקראית של פריטים שהמשתמש לא נגע בהם, כדוגמאות שליליות לאימון.</dd>
+<dt><a href="cf-more.html"><bdi dir="ltr">Neural CF</bdi></a></dt><dd>סינון שיתופי עם רשת: מסלול של מכפלה ומסלול <bdi dir="ltr">MLP</bdi>, שמתאחדים לניבוי אחד.</dd>
+<dt><a href="cf-more.html"><bdi dir="ltr">RMSE</bdi></a></dt><dd>שורש ממוצע ריבועי הטעויות. באותן יחידות כמו הדירוג.</dd>
+<dt><a href="cf-more.html"><bdi dir="ltr">NDCG</bdi></a></dt><dd>מדד לאיכות הסדר: פגיעה בראש הרשימה שווה יותר מפגיעה בסופה. בין 0 ל-1.</dd>
+<dt><a href="cf-more.html">התחלה קרה</a></dt><dd>משתמש או פריט חדש שאין עליו נתונים, ולכן סינון שיתופי לא יכול להמליץ עליו.</dd>
+</dl></div>
+</section>
+
+<div class="pager"><a class="prev" href="cf-more.html"><span>הקודם</span>8.5 · משוב מרומז, Neural CF והערכה</a><a class="next" href="cnn.html"><span>הבא</span>9.1 · פילטר וקונבולוציה</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>
