@@ -52,9 +52,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <details class="ctx"><summary>📅 מהקורס: מצגת CNN</summary><p>כל הקוד כאן מועתק מהמצגת. את החלקים ב-NumPy הרצנו בעצמנו, והפלטים בהערות תואמים.</p></details>
 
 <section id="cnn-code">
-)</span>
 <h2 class="chapter">קוד: מ-<bdi dir="ltr">NumPy</bdi> ל-<bdi dir="ltr">PyTorch</bdi></h2>
-<div class="box tip"><h4>מהמצגת, עוד לפני ההרצאה</h4><p>כל הקוד כאן מועתק מהמצגת. את החלקים ב-<span class="gt" tabindex="0" data-tip="ספריית Python לעבודה עם מערכים ומטריצות.">NumPy</span> הרצנו בעצמנו, והפלטים בהערות תואמים. בקוד של <span class="gt" tabindex="0" data-tip="ספריית Python לרשתות נוירונים: טנזורים וגזירה אוטומטית.">PyTorch</span> בדקנו את הצורות ואת מספרי הפרמטרים לפי הנוסחאות מ<a href="cnn-hyper.html">חלק 2</a>. הקוד לא הוצג בכיתה עד 2.12, אבל הוא קרוב מאוד למה שצריך ב<a href="index.html">תרגיל 2</a>, שיהיה על <span class="gt" tabindex="0" data-tip="רשת קונבולוציה: סורקת את התמונה עם מסננים קטנים. מתאימה לתמונות.">CNN</span>.</p></div>
+<div class="box tip"><h4>המלצת המרצה: לעבור על הקוד לבד</h4><p>בסוף ההרצאה של 9.12 המרצה אמר: ״מה שיש מהשקף הזה ועד הסוף אני מאוד ממליץ לכם להסתכל״, כולל הקוד מאפס ב-<bdi dir="ltr">NumPy</bdi> והקוד ב-<bdi dir="ltr">PyTorch</bdi>. את <bdi dir="ltr">PyTorch</bdi> הוא אולי יציג בקצרה בהרצאה הבאה, ״ממש פקודות מאוד פשוטות״. כל הקוד כאן מועתק מהמצגת, ואת החלקים ב-<bdi dir="ltr">NumPy</bdi> הרצנו בעצמנו.</p></div>
 
 <h3 id="np-conv">קונבולוציה מאפס ב-<bdi dir="ltr">NumPy</bdi></h3>
 <p>זה מימוש ישיר של ההגדרה: מרפדים אם צריך, מחשבים את גודל הפלט, ועוברים בלולאה על כל המיקומים. בכל מיקום חותכים חלון (<bdi dir="ltr">patch</bdi>), מכפילים איבר-איבר בגרעין ומסכמים.</p>

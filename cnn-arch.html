@@ -51,12 +51,11 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><bdi dir="ltr">ViT</bdi></dt><dd><bdi dir="ltr">Vision</bdi> <span class="gt" tabindex="0" data-tip="ארכיטקטורה שמבוססת על self-attention. הבסיס של מודלי השפה הגדולים."><bdi dir="ltr">Transformer</bdi></span>: חותך תמונה לריבועים ומעבד אותם כרצף, כמו מילים במשפט.</dd>
 <dt><bdi dir="ltr">Grad-CAM</bdi></dt><dd>מפת חום שמראה אילו אזורים בתמונה השפיעו על ההחלטה.</dd>
 </dl><p style="margin:12px 0 0">בלוק <bdi dir="ltr">ResNet</bdi>:</p><span class="fline mathl">y = F(x) + x</span></div>
-<details class="ctx"><summary>📅 מהקורס: הרצאה 9.12 · מצגת CNN</summary><p>מהמצגת, עוד לפני ההרצאה: המרצה אמר שב-9.12 יעבור על ארכיטקטורות ידועות.</p></details>
+<details class="ctx"><summary>📅 מהקורס: הרצאה 9.12 · מצגת <bdi dir="ltr">CNN</bdi></summary><p>ב-9.12 הוצגו רק ציוני הדרך. הארכיטקטורות לעומק: מהמצגת.</p></details>
 
 <section id="cnn-arch">
-, <span class="ltr">163–177</span>)</span>
 <h2 class="chapter">ארכיטקטורות מפורסמות ויישומים</h2>
-<div class="box tip"><h4>מהמצגת, עוד לפני ההרצאה</h4><p>המרצה אמר שב-9.12 יעבור על <span class="gt" tabindex="0" data-tip="צורת החיבור של הנוירונים והשכבות ברשת.">ארכיטקטורות</span> ידועות: <span class="gt" tabindex="0" data-tip="הרשת שניצחה בתחרות ImageNet ב-2012 ופתחה את עידן הלמידה העמוקה.">AlexNet</span>, <bdi dir="ltr">VGG, GoogLeNet</bdi> ו-<span class="gt" tabindex="0" data-tip="רשת קונבולוציה של 18 שכבות שאומנה מראש על ImageNet.">ResNet</span>. החלק הזה מסכם את השקפים עליהן, ואת חלק 9 של המצגת: יישומים, פרשנות ודף הנוסחאות. נעדכן לפי ההרצאה.</p></div>
+<div class="box tip"><h4>מה נלמד בהרצאה 9.12</h4><p>ב-9.12 המרצה עבר רק על ציוני הדרך בהיסטוריה (<bdi dir="ltr">Neocognitron, LeNet, AlexNet, VGG</bdi> ו-<bdi dir="ltr">GoogLeNet, ResNet, ViT</bdi>) ועל ירידת השגיאה ב-<bdi dir="ltr">ImageNet</bdi>. את הארכיטקטורות עצמן לעומק הוא עוד לא הציג. השאר כאן מהמצגת.</p></div>
 
 <h3 id="history">ציוני דרך בהיסטוריה</h3>
 <div class="tbl"><table>
@@ -80,6 +79,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </table></div>
 <p>ב-<bdi dir="ltr">2015 ResNet</bdi> עברה את הביצועים המשוערים של בני אדם במשימה הזו, כ-<bdi dir="ltr">5.1%. top-5</bdi> אומר שהניבוי נחשב נכון אם התווית האמיתית נמצאת בין 5 הניבויים הגבוהים.</p>
 
+<div class="box lect"><h4>מהרצאה 9.12 על ההיסטוריה</h4><ul><li>ה-<bdi dir="ltr">Neocognitron</bdi> של 1980 עבד ״ממש כמו קונבולוציה לכל דבר״, אבל לא נחשב ל-<bdi dir="ltr">CNN</bdi> הראשונה, כי לא אימנו אותו עם <bdi dir="ltr">backprop. LeCun</bdi>, בין 1989 ל-1998, הוא שאימן את הפילטרים עם <bdi dir="ltr">backprop</bdi>: ״זה בעצם המהפכה״. <bdi dir="ltr">LeNet-5</bdi> זיהתה ספרות בדיוק של בערך 99%, ושימשה למיון דואר בארצות הברית.</li><li><bdi dir="ltr">AlexNet</bdi> הורידה את השגיאה ב-<bdi dir="ltr">ImageNet</bdi> בבת אחת בכ-10 נקודות אחוז, ולכן כולם עברו לרשתות. היא אומנה על שני <bdi dir="ltr">GPU</bdi>.</li><li><bdi dir="ltr">ResNet</bdi> של <bdi dir="ltr">Microsoft</bdi> הגיעה ב-2015 לשגיאה של 3.6%, פחות מבני אדם (כ-5.1%).</li></ul><p class="small">בהקלטה נאמר שאימנו את <bdi dir="ltr">AlexNet</bdi> ״חודש שלם״. במאמר המקורי כתוב חמישה עד שישה ימים על שני <bdi dir="ltr">GPU</bdi>. גם ״2005״ ל-<bdi dir="ltr">ResNet</bdi> הוא פליטה: <bdi dir="ltr">2015. ImageNet</bdi> כולו מכיל כ-14 מיליון תמונות, כפי שנאמר, אבל התחרות השתמשה בתת-אוסף של כ-1.2 מיליון תמונות ב-1000 מחלקות.</p></div>
 <h3 id="alexnet-vgg"><bdi dir="ltr">AlexNet</bdi> (2012) ו-<bdi dir="ltr">VGG</bdi> (2014)</h3>
 <div class="cards">
 <div class="cd"><h4>AlexNet</h4><p>5 שכבות קונבולוציה ו-3 שכבות <bdi dir="ltr">FC</bdi>, כ-61 מיליון פרמטרים. החידושים: <bdi dir="ltr">ReLU</bdi>, <span class="gt" tabindex="0" data-tip="באימון מאפס באקראי חלק מהנוירונים, כדי שהרשת לא תסתמך על נוירון אחד. עוזר נגד overfitting.">Dropout</span> ב-<bdi dir="ltr">FC</bdi>, <span class="gt" tabindex="0" data-tip="יצירת וריאציות של התמונות (סיבוב, חיתוך, תאורה) כדי להגדיל את הדאטה.">augmentation</span>, ואימון על <bdi dir="ltr">GPU</bdi>. השכבה הראשונה: <span class="ltr">11×11</span> עם <span class="gt" tabindex="0" data-tip="בכמה פיקסלים זז החלון בכל צעד.">stride</span> 4, שמקטינה את הקלט מ-227 ל-55.</p></div>

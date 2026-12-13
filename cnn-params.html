@@ -76,6 +76,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 </div></details></div>
 <p><strong>הגדרות נפוצות בפרקטיקה</strong> (שקף 64): מספר הפילטרים <bdi dir="ltr">K</bdi> הוא בדרך כלל חזקה של 2 (32, 64, 128, 512). צירופים נפוצים: <span class="ltr">F = 3, S = 1, P = 1</span>, או <span class="ltr">F = 5, S = 1, P = 2</span>, או <span class="ltr">F = 1, S = 1, P = 0</span>, או <span class="ltr">F = 5, S = 2</span> עם ריפוד שמתאים.</p>
 
+<div class="box lect"><h4>מהרצאה 9.12: ״כמה פשוטה הייתה״</h4><p>המרצה הצביע על כמה מעט פרמטרים יש בשכבה הראשונה של הרשתות המפורסמות: ב-<bdi dir="ltr">LeNet</bdi> רק 156, ״סופר מעט״, כשהיום מדברים על מערכות עם טריליוני פרמטרים.</p><p class="small">על <bdi dir="ltr">AlexNet</bdi> נשמע בהקלטה ״344 פרמטרים בשכבה הראשונה״, וגם השנה 2014. לפי הטבלה למעלה (שקף 27) המספר הוא 34,944, והשנה 2012. כנראה שגיאה בתמלול או פליטה.</p><p class="small">עוד פליטה מאותו קטע: על השכבה הראשונה עם 64 פילטרים בגודל 3×3×3 המרצה אמר ״27 כפול 64 זה פחות מאלף״. בפועל:</p>
+<div class="fx math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>27</mn><mo>⋅</mo><mn>64</mn><mo>=</mo><mn>1,728</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 27\cdot 64 = 1{,}728</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">27</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">64</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">728</span></span></span></span></div>
+<p class="small">ועם 64 ההטיות יוצא 1,792, כמו בטבלה. הנקודה שלו נכונה: זה מעט מאוד לעומת שכבת FC על אותה תמונה.</p></div>
 <h3 id="what-changes">מה כל פרמטר משנה</h3>
 <div class="tbl"><table>
 <tr><th>מגדילים את</th><th>פרמטרים נלמדים</th><th>גודל הפלט</th><th>שדה קליטה</th><th>חישוב</th></tr>
@@ -117,7 +120,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><bdi dir="ltr">stride</bdi> מקטין, <bdi dir="ltr">padding</bdi> שומר על הגודל, <bdi dir="ltr">dilation</bdi> מרחיב את שדה הקליטה בחינם.</li>
 <li>שלוש שכבות <span class="ltr">3×3</span> עדיפות על <span class="ltr">7×7</span> אחת: פחות פרמטרים ויותר אי-ליניאריות.</li>
 <li>קונבולוציית <span class="ltr">1×1</span> ו-<bdi dir="ltr">depthwise</bdi> חוסכות חישוב. הלאה: <a href="cnn-layers.html">השכבות שמסביב לקונבולוציה</a>.</li>
-</ul></div>
+</ul></div><p class="small">במדריך המלווה שצורף למצגת כתוב שבשאלה <bdi dir="ltr">Q1</bdi> הטבלה (<bdi dir="ltr">b</bdi>) היא <span class="ltr">[[12, 10], [7, 8]]</span>. זו טעות במדריך: בשקף 90 הטבלה היא <span class="ltr">[[12, 3], [7, 8]]</span>, כמו כאן. רק היא מתאימה ל-<bdi dir="ltr">Max Pooling</bdi>, כי המקסימום בריבוע הימני העליון הוא 3, לא 10.</p>
+
 </section>
 
 
