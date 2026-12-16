@@ -440,3 +440,13 @@ table.mtx.sm td.res{background:#9cc8f2;border-color:#4b93d6;font-weight:800}
 @media (max-width:560px){table.mtx.sm{border-spacing:2px}table.mtx.sm td{min-width:1.55em;height:1.55em;padding:1px 3px;font-size:.78rem;border-radius:4px}.mrow{gap:8px}}
 .mfig table.mtx.sm td{padding:2px 6px}
 @media (max-width:560px){.mfig table.mtx.sm td{padding:1px 3px}}
+/* inline line charts */
+figure.chartfig{margin:16px 0}
+.chart{width:100%;height:auto;display:block;max-width:640px;margin:0 auto}
+.chart .tick,.chart .alab{font:15px system-ui,sans-serif;fill:var(--muted)}
+.chart .dlab{font:600 15px system-ui,sans-serif;fill:var(--ink)}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .axis{stroke:#9a948c;stroke-width:1}
+.chart .hit{fill:transparent;cursor:crosshair}
+.chart .hit:hover{fill:rgba(28,25,23,.12)}
+@media (max-width:560px){.wrap table.unit td:first-child{white-space:normal}}

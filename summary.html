@@ -50,6 +50,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="sum-basics.html">יסודות</a></td><td>מודל הלמידה · מהנוירון לרשת · הכללה, דאטה וייצוג · <bdi dir="ltr">fastai</bdi> · אימון נוירון ממאפס</td></tr>
 <tr><td><a href="sum-pytorch.html"><bdi dir="ltr">PyTorch</bdi> והמלצות</a></td><td><bdi dir="ltr">PyTorch</bdi>: טנזורים ו-<bdi dir="ltr">autograd</bdi> · <bdi dir="ltr">PyTorch</bdi>: בניית רשת ואימון · סינון שיתופי</td></tr>
 <tr><td><a href="sum-cnn.html"><bdi dir="ltr">CNN</bdi></a></td><td>יסודות <bdi dir="ltr">CNN</bdi> · היפר-פרמטרים לעומק · שכבות וארכיטקטורה · איך <bdi dir="ltr">CNN</bdi> לומדת · קוד <bdi dir="ltr">CNN</bdi> · ארכיטקטורות ויישומים</td></tr>
+<tr><td><a href="sum-train.html">אימון רשתות</a></td><td>רגולריזציה, אופטימייזרים והיפר-פרמטרים</td></tr>
 </table></div>
 <h2 id="formulas">📐 כל הנוסחאות</h2>
 <div class="box def"><h4>לפי סדר הפרקים</h4><h3>1.2 · ארבע תצוגות ושיטת 7 הצעדים</h3><p style="margin:8px 0 0">צעד עדכון:</p><span class="fline mathl">w ← w − lr · ∂Loss/∂w</span>
@@ -64,13 +65,14 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3>11.1 · אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</h3><p style="margin:8px 0 0">נרמול באצווה:</p><span class="fline mathl">x̂ = (x − μ_B) / √(σ²_B + ε)</span><p style="margin:8px 0 0"><bdi dir="ltr">Softmax</bdi>:</p><span class="fline mathl">softmax(z)_i = e^(z_i) / Σ_j e^(z_j)</span>
 <h3>11.2 · מבנה כללי ועלות חישובית</h3><p style="margin:8px 0 0">עלות שכבת קונבולוציה:</p><span class="fline mathl">MACs = K · K · C_in · C_out · H′ · W′</span><span class="fline mathl">FLOPs ≈ 2 × MACs</span>
 <h3>12.1 · <bdi dir="ltr">Cross-entropy</bdi> ו-<bdi dir="ltr">backprop</bdi></h3><p style="margin:8px 0 0">ההפסד:</p><span class="fline mathl">L = −log p_y</span><p style="margin:8px 0 0">גרדיאנט לפי משקל בפילטר:</p><span class="fline mathl">∂L/∂w[m,n] = Σ_ij ∂L/∂y[i,j] · x[i+m, j+n]</span>
-<h3>14.1 · ארכיטקטורות מפורסמות</h3><p style="margin:8px 0 0">בלוק <bdi dir="ltr">ResNet</bdi>:</p><span class="fline mathl">y = F(x) + x</span></div>
+<h3>14.1 · ארכיטקטורות מפורסמות</h3><p style="margin:8px 0 0">בלוק <bdi dir="ltr">ResNet</bdi>:</p><span class="fline mathl">y = F(x) + x</span><h3>15.1 · הכללה ורגולריזציית משקלים</h3><p style="margin:8px 0 0"><bdi dir="ltr">Weight decay</bdi> ב-<bdi dir="ltr">SGD</bdi>:</p><span class="fline mathl">w ← (1 − ηλ)w − η∇L</span><h3>15.2 · <bdi dir="ltr">Dropout</bdi>, נרמול ואוגמנטציה</h3><p style="margin:8px 0 0"><bdi dir="ltr">Inverted Dropout</bdi> באימון:</p><span class="fline mathl">h_drop = (h ⊙ mask) / (1 − p)</span><p style="margin:8px 0 0"><bdi dir="ltr">Label smoothing</bdi>:</p><span class="fline mathl">y_smooth = (1 − ε)·y_onehot + ε/K</span><h3>15.3 · אופטימייזרים</h3><p style="margin:8px 0 0">מומנטום:</p><span class="fline mathl">v_t = βv_(t−1) + g_t,  θ ← θ − ηv_t</span><p style="margin:8px 0 0"><bdi dir="ltr">Adam</bdi>:</p><span class="fline mathl">θ ← θ − η · m̂ / (√v̂ + ε),  m̂ = m/(1 − β₁ᵗ),  v̂ = v/(1 − β₂ᵗ)</span><h3>15.4 · יציבות ולוחות זמנים ל-<bdi dir="ltr">LR</bdi></h3><p style="margin:8px 0 0"><bdi dir="ltr">Clipping</bdi> לפי נורמה:</p><span class="fline mathl">g ← g · c / ‖g‖  (if ‖g‖ &gt; c)</span><p style="margin:8px 0 0"><bdi dir="ltr">Cosine</bdi>:</p><span class="fline mathl">η_t = η_min + ½(η_max − η_min)(1 + cos(πt/T))</span><h3>15.5 · היפר-פרמטרים וחיפוש</h3><p style="margin:8px 0 0"><bdi dir="ltr">Kaiming</bdi>:</p><span class="fline mathl">σ = √(2 / n_in)</span><p style="margin:8px 0 0">באצ׳ גדול פי <bdi dir="ltr">k</bdi>:</p><span class="fline mathl">SGD: η·k    AdamW: η·√k</span><h3>15.6 · דיבאגינג, שחזוריות וצ׳קליסט</h3><p style="margin:8px 0 0"><bdi dir="ltr">loss</bdi> התחלתי:</p><span class="fline mathl">L(0) ≈ ln K</span></div>
 <h2 id="glossary">📚 מילון מונחים</h2>
-<div class="box def"><h4>160 מונחים, לפי סדר האלף-בית</h4><dl class="defs">
+<div class="box def"><h4>186 מונחים, לפי סדר האלף-בית</h4><dl class="defs">
 <dt><a href="biased.html"><bdi dir="ltr">λ</bdi></a></dt><dd>משקל <span class="gt" tabindex="0" data-tip="עונש ב-Loss על פרמטרים גדולים, כדי למנוע התאמת יתר.">הרגולריזציה</span>. ככל שהוא גדול, הפקטורים קטנים יותר.</dd>
 <dt><a href="biased.html"><bdi dir="ltr">μ</bdi></a></dt><dd>הממוצע הכללי של כל הדירוגים.</dd>
 <dt><a href="basics.html">אופטימיזציה</a></dt><dd>חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.</dd>
 <dt><a href="training.html">אופטימייזר</a></dt><dd>האובייקט שמעדכן את המשקולות לפי <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">הגרדיאנטים</span>, למשל <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="Stochastic Gradient Descent: צעד gradient descent לפי דוגמה אחת או אצווה קטנה, ולא לפי כל הדאטה."><bdi dir="ltr">SGD</bdi></span></bdi> או <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="אופטימייזר: גרדיאנט עם מומנטום, גודל צעד מותאם לכל פרמטר ו-weight decay."><bdi dir="ltr">AdamW</bdi></span></bdi>.</dd>
+<dt><a href="train-opt.html">אופטימייזר אדפטיבי</a></dt><dd>אופטימייזר שנותן לכל פרמטר קצב למידה משלו, לפי היסטוריית הגרדיאנטים שלו.</dd>
 <dt><a href="pytorch.html">אצווה</a></dt><dd>קבוצת דוגמאות שמעובדות יחד בצעד אחד. בדרך כלל הממד הראשון של ה<span class="gt" tabindex="0" data-tip="מערך רב-ממדי של PyTorch, שיכול לרוץ על GPU ולעקוב אחרי נגזרות.">טנזור</span>.</dd>
 <dt><a href="network.html">ארכיטקטורה</a></dt><dd>צורת החיבור של השכבות, למשל <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="רשת שבה המידע זורם רק קדימה, משכבת הקלט לשכבת הפלט."><bdi dir="ltr">Feed-Forward</bdi></span></bdi> או <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="רשת חוזרת: מעבדת רצף איבר אחרי איבר וזוכרת מצב בין איברים."><bdi dir="ltr">RNN</bdi></span></bdi>.</dd>
 <dt><a href="cnn-review.html">גודל פלט</a></dt><dd>גודל מפת הפלט של שכבת קונבולוציה.<span class="fline mathl">out = ⌊(N + 2P − F) / S⌋ + 1</span></dd>
@@ -101,6 +103,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="neighbors.html">משתמש-משתמש</a></dt><dd>מנבאים דירוג לפי סטיות הדירוג של משתמשים דומים לאותו פריט.</dd>
 <dt><a href="scratch.html">נגזרת</a></dt><dd>כמה ה-<bdi dir="ltr"><span class="gt" tabindex="0" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין."><bdi dir="ltr">Loss</bdi></span></bdi> משתנה כשמזיזים פרמטר אחד מעט.</dd>
 <dt><a href="neuron.html">נוירון</a></dt><dd>יחידת חישוב שמקבלת וקטור קלט, מכפילה כל קלט במשקולת, מחברת, מוסיפה הטיה, ומעבירה את הסכום דרך <span class="gt" tabindex="0" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU.">פונקציית הפעלה</span>.</dd>
+<dt><a href="train-opt.html">נקודת אוכף</a></dt><dd>נקודה שבה הגרדיאנט 0, אבל בכיוון אחד היא מינימום ובכיוון אחר מקסימום.</dd>
 <dt><a href="scratch.html">נרמול</a></dt><dd>הבאת כל התכונות לסדר גודל דומה, כדי שאותו <span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות."><bdi dir="ltr">learning rate</bdi></span> יתאים לכולן.</dd>
 <dt><a href="datablock.html">סגמנטציה</a></dt><dd><span class="gt" tabindex="0" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב.">סיווג</span> של כל פיקסל בתמונה, במקום תגית אחת לכל התמונה.</dd>
 <dt><a href="network.html">סיגמואיד</a></dt><dd>פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1.</dd>
@@ -112,6 +115,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cnn.html">פילטר (<bdi dir="ltr">kernel</bdi>)</a></dt><dd>מטריצה קטנה של <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">משקלים</span> שמחפשת תבנית בכל מקום בתמונה.</dd>
 <dt><a href="cnn-size.html">פילטר תלת-ממדי</a></dt><dd>פילטר שהעומק שלו שווה למספר ערוצי <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">הקלט</span>. הוא נותן מפה אחת.</dd>
 <dt><a href="mf.html">פירוק מטריצה</a></dt><dd>כתיבת מטריצה גדולה כמכפלה של שתי מטריצות צרות: שורה לכל משתמש ושורה לכל פריט.</dd>
+<dt><a href="train-reg.html">פער ההכללה</a></dt><dd>ההפרש בין ה-<bdi dir="ltr">loss</bdi> על ה-<bdi dir="ltr">validation</bdi> לבין ה-<bdi dir="ltr">loss</bdi> על האימון.</dd>
 <dt><a href="mf.html">פקטורים חבויים</a></dt><dd>מספרים שהמודל לומד לכל משתמש ולכל פריט. הם מסבירים את הדירוגים, גם אם אין להם שם.</dd>
 <dt><a href="neighbors.html">פריט-פריט</a></dt><dd>מנבאים דירוג לפי הדירוגים של אותו משתמש לפריטים דומים.</dd>
 <dt><a href="cnn-params.html">פרמטר</a></dt><dd>מספר שהרשת לומדת: משקל או <span class="gt" tabindex="0" data-tip="המספר b שמתווסף לסכום המשוקלל. מזיז את קו ההחלטה כך שלא חייב לעבור בראשית.">הטיה</span>.</dd>
@@ -130,6 +134,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cnn-pool.html">שדה קליטה</a></dt><dd>האזור בתמונה המקורית שמשפיע על <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירון</span> אחד. בשכבות עמוקות הוא גדל.</dd>
 <dt><a href="cnn-pool.html">שיתוף משקלים</a></dt><dd>כל המיקומים בתמונה משתמשים באותו פילטר, ולכן יש הרבה פחות פרמטרים.</dd>
 <dt><a href="network.html">שכבה נסתרת</a></dt><dd>שכבה בין שכבת <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">הקלט</span> לשכבת הפלט.</dd>
+<dt><a href="train-opt.html">תיקון הטיה</a></dt><dd>ב-<bdi dir="ltr">Adam</bdi>: חלוקה ב-<span class="ltr">(1 − βᵗ)</<bdi dir="ltr">span</bdi>>, שמתקנת את ההתחלה מאפס.</dd>
+<dt><a href="train-debug.html"><bdi dir="ltr">Ablation</bdi></a></dt><dd>ניסוי שבו משנים דבר אחד בלבד, כדי לדעת מה ההשפעה שלו.</dd>
 <dt><a href="cls.html"><bdi dir="ltr">Accuracy</bdi></a></dt><dd>אחוז הדוגמאות שהמודל <span class="gt" tabindex="0" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב.">סיווג</span> נכון.</dd>
 <dt><a href="cnn-size.html"><bdi dir="ltr">Activation map</bdi></a></dt><dd>המפה אחרי שמפעילים <span class="gt" tabindex="0" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU.">פונקציית הפעלה</span>, בדרך כלל <bdi dir="ltr">ReLU</bdi>.</dd>
 <dt><a href="cnn-optim.html"><bdi dir="ltr">Adam</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="האובייקט שמעדכן את המשקולות לפי הגרדיאנטים.">אופטימייזר</span> עם מומנטום וגודל צעד מותאם לכל משקל.</dd>
@@ -143,11 +149,13 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="autograd.html"><bdi dir="ltr">backward()</bdi></a></dt><dd>עובר על הגרף מהסוף להתחלה <span class="gt" tabindex="0" data-tip="הנגזרת של הרכבת פונקציות היא מכפלת הנגזרות שלהן.">בכלל השרשרת</span>, ומצבר את הגרדיאנטים ב-<bdi dir="ltr">.grad</bdi>.</dd>
 <dt><a href="biased.html"><bdi dir="ltr">Baseline</bdi></a></dt><dd>ניבוי בלי <span class="gt" tabindex="0" data-tip="מספרים שהמודל לומד לכל משתמש ולכל פריט. הם מסבירים את הדירוגים, גם אם אין להם שם.">הפקטורים</span>: ממוצע כללי ועוד שתי ההטיות.</dd>
 <dt><a href="cnn-layers.html"><bdi dir="ltr">Batch Normalization</bdi></a></dt><dd>נרמול של כל ערוץ לממוצע 0 וסטיית תקן 1 על פני <span class="gt" tabindex="0" data-tip="קבוצת דוגמאות שמעובדות יחד בצעד אימון אחד.">האצווה</span>, ואחר כך קנה מידה והזזה נלמדים (γ ו-β).</dd>
+<dt><a href="train-reg.html"><bdi dir="ltr">Bias</bdi> (הטיה)</a></dt><dd>טעות שנובעת ממודל פשוט מדי. גבוהה ב-<bdi dir="ltr">underfitting.</bdi></dd>
 <dt><a href="cf-more.html"><bdi dir="ltr">BPR</bdi></a></dt><dd>לומד שפריט שהמשתמש בחר יקבל ציון גבוה מפריט שלא בחר. לומד סדר, לא ציון.</dd>
 <dt><a href="vectorize.html"><bdi dir="ltr">Broadcasting</bdi></a></dt><dd>פעולה בין מערכים בצורות שונות: המערך הקטן „נמתח” לצורה של הגדול בלי להעתיק זיכרון.</dd>
 <dt><a href="cnn-arch-design.html"><bdi dir="ltr">CIFAR-10</bdi></a></dt><dd>מאגר של 60,000 תמונות צבע בגודל 32×32 ב-10 מחלקות.</dd>
 <dt><a href="cnn.html"><bdi dir="ltr">CNN</bdi></a></dt><dd>רשת קונבולוציה: סורקת את התמונה עם פילטרים קטנים. מתאימה לתמונות.</dd>
 <dt><a href="neighbors.html"><bdi dir="ltr">Cosine</bdi></a></dt><dd>הקוסינוס של הזווית בין שני וקטורים: המכפלה הסקלרית חלקי מכפלת האורכים.</dd>
+<dt><a href="train-sched.html"><bdi dir="ltr">Cosine annealing</bdi></a></dt><dd>מורידים את ה-<bdi dir="ltr">lr</bdi> בצורה חלקה, לפי חצי גל של קוסינוס.</dd>
 <dt><a href="cnn-train.html"><bdi dir="ltr">Cross-entropy</bdi></a></dt><dd>פונקציית הפסד <span class="gt" tabindex="0" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב.">לסיווג</span>: מינוס הלוגריתם של ההסתברות שהרשת נתנה למחלקה הנכונה.</dd>
 <dt><a href="training.html"><bdi dir="ltr">CrossEntropyLoss</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="מודדת כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מנסה להקטין אותה.">פונקציית הטעות</span> המקובלת לסיווג. מקבלת <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="הציונים הגולמיים של הרשת, לפני Softmax או סיגמואיד."><bdi dir="ltr">logits</bdi></span></bdi> ומפעילה <bdi dir="ltr"><span class="gt" tabindex="0" data-tip="הופכת וקטור ציונים להסתברויות חיוביות שסכומן 1."><bdi dir="ltr">Softmax</bdi></span></bdi> בפנים.</dd>
 <dt><a href="cnn-optim.html"><bdi dir="ltr">Data augmentation</bdi></a></dt><dd>יצירת וריאציות של התמונות (סיבוב, חיתוך, תאורה) כדי להגדיל את הדאטה.</dd>
@@ -159,7 +167,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cnn-dilation.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
 <dt><a href="cnn-dilation.html"><bdi dir="ltr">Dilation</bdi></a></dt><dd>פילטר עם רווחים בין התאים שלו, שרואה אזור גדול יותר באותו מספר <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">משקלים</span>.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">Dropout</bdi></a></dt><dd>באימון מאפס באקראי חלק מהערכים, כדי שהרשת לא תסתמך על <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירון</span> אחד.</dd>
+<dt><a href="train-norm.html"><bdi dir="ltr">DropPath</bdi></a></dt><dd>משמיטים בלוק <bdi dir="ltr">residual</bdi> שלם, באקראי, לכל דוגמה בבאצ׳.</dd>
 <dt><a href="pytorch.html"><bdi dir="ltr">dtype</bdi></a></dt><dd>סוג המספרים ב<span class="gt" tabindex="0" data-tip="מערך רב-ממדי של PyTorch, שיכול לרוץ על GPU ולעקוב אחרי נגזרות.">טנזור</span>, למשל <bdi dir="ltr">float32</bdi> או <bdi dir="ltr">int64</bdi>.</dd>
+<dt><a href="train-reg.html"><bdi dir="ltr">Early stopping</bdi></a></dt><dd>עוצרים את האימון כשה-<bdi dir="ltr">validation</bdi> מפסיק להשתפר, ושומרים את המשקלים הטובים ביותר.</dd>
+<dt><a href="train-opt.html"><bdi dir="ltr">EMA</bdi></a></dt><dd>ממוצע נע אקספוננציאלי: ערכים ישנים ״נשכחים״ בהדרגה.</dd>
 <dt><a href="representation.html"><bdi dir="ltr">Embedding</bdi></a></dt><dd>וקטור מספרים שנלמד באימון ומייצג את המשמעות של <span class="gt" tabindex="0" data-tip="יחידת טקסט קטנה: מילה, חלק ממילה או סימן פיסוק. כל טוקן מקבל מספר.">טוקן</span>.</dd>
 <dt><a href="method.html"><bdi dir="ltr">Epoch</bdi></a></dt><dd>מעבר אחד על כל הדאטה בלולאת האימון.</dd>
 <dt><a href="fastai.html"><bdi dir="ltr">error_rate</bdi></a></dt><dd>אחוז הטעויות על דאטה הו<span class="gt" tabindex="0" data-tip="חלק מהדאטה שלא מאמנים עליו. בודקים עליו את המודל בזמן הפיתוח.">ולידציה</span>.</dd>
@@ -173,21 +184,30 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cnn-layers.html"><bdi dir="ltr">Global Average Pooling</bdi></a></dt><dd>ממוצע של כל מפה שלמה למספר אחד, כך שנפח <bdi dir="ltr">H</bdi>×<bdi dir="ltr">W</bdi>×<bdi dir="ltr">C</bdi> הופך לווקטור באורך <bdi dir="ltr">C</bdi>.</dd>
 <dt><a href="pytorch.html"><bdi dir="ltr">GPU</bdi></a></dt><dd>מעבד גרפי שמריץ אלפי חישובים פשוטים במקביל.</dd>
 <dt><a href="cnn-arch.html"><bdi dir="ltr">Grad-CAM</bdi></a></dt><dd>מפת חום שמראה אילו אזורים בתמונה השפיעו על ההחלטה.</dd>
+<dt><a href="train-hp.html"><bdi dir="ltr">Gradient accumulation</bdi></a></dt><dd>צוברים גרדיאנטים של כמה מיני-באצ׳ים לפני צעד עדכון אחד, כדי לדמות באצ׳ גדול.</dd>
 <dt><a href="cnn-code.html"><bdi dir="ltr">Gradient check</bdi></a></dt><dd>בדיקה שה-<bdi dir="ltr">backward</bdi> נכון: משווים אותו <span class="gt" tabindex="0" data-tip="קצב השינוי של פונקציה. כאן: כמה ה-Loss משתנה כשמזיזים פרמטר אחד מעט.">לנגזרת</span> מספרית שמחושבת בשינוי קטן של כל משקל.</dd>
+<dt><a href="train-sched.html"><bdi dir="ltr">Gradient clipping</bdi></a></dt><dd>אם הנורמה של הגרדיאנט גדולה מסף, מקטינים את כולו באותו יחס.</dd>
 <dt><a href="method.html"><bdi dir="ltr">Gradient descent</bdi></a></dt><dd>בכל צעד מזיזים את <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">המשקולות</span> מעט נגד הגרדיאנט, כדי להקטין את ה-<bdi dir="ltr"><span class="gt" tabindex="0" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין."><bdi dir="ltr">Loss</bdi></span></bdi>.</dd>
 <dt><a href="cnn-code.html"><bdi dir="ltr">im2col</bdi></a></dt><dd>פריסת כל חלון לשורה במטריצה, כך שכל הקונבולוציה הופכת לכפל מטריצות אחד.</dd>
 <dt><a href="autograd.html"><bdi dir="ltr">in-place</bdi></a></dt><dd>פעולה שמשנה את ה<span class="gt" tabindex="0" data-tip="מערך רב-ממדי של PyTorch, שיכול לרוץ על GPU ולעקוב אחרי נגזרות.">טנזור</span> עצמו. השם שלה נגמר ב-<bdi dir="ltr">_</bdi>, כמו <bdi dir="ltr">add_</bdi>.</dd>
 <dt><a href="cnn-arch.html"><bdi dir="ltr">Inception</bdi></a></dt><dd>מודול של <bdi dir="ltr">GoogLeNet</bdi> עם כמה ענפי קונבולוציה בגדלים שונים במקביל.</dd>
+<dt><a href="train-norm.html"><bdi dir="ltr">Inverted Dropout</bdi></a></dt><dd>באימון מאפסים נוירונים בהסתברות <bdi dir="ltr">p</bdi> ומחלקים את השורדים ב-<span class="ltr">(1 − p)</<bdi dir="ltr">span</bdi>>, כך שבהערכה לא צריך לשנות כלום.</dd>
 <dt><a href="nets.html"><bdi dir="ltr">Iris</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="אוסף הדוגמאות שעליהן מאמנים ובודקים את המודל.">דאטהסט</span> קלאסי: 150 פרחים, 4 מדידות לכל פרח ו-3 סוגים.</dd>
 <dt><a href="mf.html"><bdi dir="ltr">k</bdi></a></dt><dd>מספר <span class="gt" tabindex="0" data-tip="מספרים שהמודל לומד לכל משתמש ולכל פריט. הם מסבירים את הדירוגים, גם אם אין להם שם.">הפקטורים</span>. חייב להיות קטן ממש ממספר המשתמשים וממספר הפריטים.</dd>
 <dt><a href="cnn-optim.html"><bdi dir="ltr">Kaiming</bdi></a></dt><dd>שיטת אתחול <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">משקלים</span> שמתאימה לרשתות עם <bdi dir="ltr">ReLU</bdi>.</dd>
+<dt><a href="train-norm.html"><bdi dir="ltr">Label smoothing</bdi></a></dt><dd>מחליפים את תווית ה-<bdi dir="ltr">one-hot</bdi> בתווית רכה, כדי שהמודל לא יהיה בטוח מדי.</dd>
+<dt><a href="train-norm.html"><bdi dir="ltr">LayerNorm</bdi></a></dt><dd>נרמול של כל דוגמה בנפרד לאורך הערוצים, בלי תלות בבאצ׳.</dd>
 <dt><a href="fastai.html"><bdi dir="ltr">Learner</bdi></a></dt><dd>האובייקט שמחזיק את המודל, הדאטה ו<span class="gt" tabindex="0" data-tip="מודדת כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מנסה להקטין אותה.">פונקציית הטעות</span>, ומאמן אותם.</dd>
 <dt><a href="method.html"><bdi dir="ltr">Learning rate</bdi></a></dt><dd>גודל הצעד בכל עדכון של <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">המשקולות</span>.</dd>
 <dt><a href="cnn-pool.html"><bdi dir="ltr">LeNet-5</bdi></a></dt><dd>רשת הקונבולוציה של <bdi dir="ltr">LeCun</bdi> מ-1998 לזיהוי ספרות: שתי שכבות קונבולוציה ושלוש שכבות מלאות, כ-61 אלף פרמטרים.</dd>
 <dt><a href="training.html"><bdi dir="ltr">Logits</bdi></a></dt><dd>הציונים הגולמיים של הרשת, לפני <bdi dir="ltr">Softmax</bdi> או <span class="gt" tabindex="0" data-tip="הפונקציה σ(z) = 1/(1+e⁻ᶻ). דוחסת כל מספר לטווח שבין 0 ל-1.">סיגמואיד</span>.</dd>
 <dt><a href="mf.html"><bdi dir="ltr">LoRA</bdi></a></dt><dd>כוונון של מודל גדול על ידי לימוד תיקון שהוא מכפלה של שתי מטריצות צרות.</dd>
+<dt><a href="train-hp.html"><bdi dir="ltr">LR range test</bdi></a></dt><dd>אפוק קצר שבו מגדילים את ה-<bdi dir="ltr">lr</bdi> בהדרגה, ומסתכלים איפה ה-<bdi dir="ltr">loss</bdi> יורד הכי מהר.</dd>
+<dt><a href="train-sched.html"><bdi dir="ltr">LR scheduler</bdi></a></dt><dd>כלל שמשנה את קצב הלמידה במהלך האימון.</dd>
 <dt><a href="cnn-arch-design.html"><bdi dir="ltr">MAC</bdi></a></dt><dd>פעולה אחת של כפל וחיבור. מודדים בהן את עלות החישוב של שכבה.</dd>
 <dt><a href="training.html"><bdi dir="ltr">Mini-batch</bdi></a></dt><dd>קבוצה קטנה של דוגמאות. מעדכנים את <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">המשקולות</span> אחרי כל קבוצה.</dd>
+<dt><a href="train-sched.html"><bdi dir="ltr">Mixed precision</bdi> (<bdi dir="ltr">AMP</bdi>)</a></dt><dd>מחשבים ב-16 ביט כדי לחסוך זמן וזיכרון, ושומרים עותק ראשי של המשקלים ב-32 ביט.</dd>
+<dt><a href="train-norm.html"><bdi dir="ltr">Mixup</bdi></a></dt><dd>מערבבים שתי תמונות ואת התוויות שלהן באותו יחס.</dd>
 <dt><a href="nets.html"><bdi dir="ltr">MNIST</bdi></a></dt><dd><span class="gt" tabindex="0" data-tip="אוסף הדוגמאות שעליהן מאמנים ובודקים את המודל.">דאטהסט</span> של 70,000 ספרות בכתב יד, 28×28 פיקסלים בגווני אפור.</dd>
 <dt><a href="scratch.html"><bdi dir="ltr">MSE</bdi></a></dt><dd>ממוצע ריבועי ההפרשים בין הניבוי לתשובה הנכונה.</dd>
 <dt><a href="cf-more.html"><bdi dir="ltr">NDCG</bdi></a></dt><dd>מדד לאיכות הסדר: פגיעה בראש הרשימה שווה יותר מפגיעה בסופה. בין 0 ל-1.</dd>
@@ -199,17 +219,22 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Module</bdi></a></dt><dd>מחלקת הבסיס של כל רשת. ב-<bdi dir="ltr">__init__</bdi> מגדירים שכבות, וב-<bdi dir="ltr">forward</bdi> את החישוב.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Sequential</bdi></a></dt><dd>מחבר שכבות בשרשרת, כשהמידע רק זורם קדימה.</dd>
 <dt><a href="cnn-code.html"><bdi dir="ltr">NumPy</bdi></a></dt><dd>ספריית <bdi dir="ltr">Python</bdi> לעבודה עם מערכים ומטריצות.</dd>
+<dt><a href="train-debug.html"><bdi dir="ltr">Overfit a single batch</bdi></a></dt><dd>מאמנים על באצ׳ קטן אחד בלי רגולריזציה, ומוודאים שהמודל מגיע ל-<bdi dir="ltr">loss</bdi> של בערך 0.</dd>
 <dt><a href="data.html"><bdi dir="ltr">Overfitting</bdi></a></dt><dd>המודל משנן את דוגמאות האימון, כולל <span class="gt" tabindex="0" data-tip="סטייה אקראית בדאטה שאינה חלק מהתבנית שרוצים ללמוד.">הרעש</span>, ונכשל על דוגמאות חדשות.</dd>
 <dt><a href="cnn-size.html"><bdi dir="ltr">Padding</bdi></a></dt><dd>ריפוד באפסים סביב התמונה, כדי שהקונבולוציה לא תקטין אותה.</dd>
 <dt><a href="neighbors.html"><bdi dir="ltr">Pearson</bdi></a></dt><dd>מתאם בין שני וקטורים אחרי שמחסירים מכל אחד את הממוצע שלו. ערך בין 1− ל-1.</dd>
 <dt><a href="cnn-pool.html"><bdi dir="ltr">Pooling</bdi></a></dt><dd>מקטין מפה: מכל חלון קטן שומר ערך אחד, למשל המקסימום.</dd>
 <dt><a href="cls.html"><bdi dir="ltr">Precision</bdi></a></dt><dd>מתוך כל מה שהמודל סימן כחיובי, כמה באמת חיובי.</dd>
+<dt><a href="train-hp.html"><bdi dir="ltr">Pruning</bdi></a></dt><dd>עצירה מוקדמת של ניסוי שכבר בהתחלה נראה גרוע.</dd>
+<dt><a href="train-hp.html"><bdi dir="ltr">Random search</bdi></a></dt><dd>בוחרים צירופים אקראיים של היפר-פרמטרים במקום רשת קבועה.</dd>
 <dt><a href="cls.html"><bdi dir="ltr">Recall</bdi></a></dt><dd>מתוך כל החיוביים האמיתיים, כמה המודל מצא.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">ReLU</bdi></a></dt><dd>הפונקציה <bdi dir="ltr">max(0, z)</bdi>: מאפסת ערכים שליליים ומשאירה חיוביים.</dd>
 <dt><a href="autograd.html"><bdi dir="ltr">requires_grad</bdi></a></dt><dd>דגל שאומר ל-<bdi dir="ltr"><span class="gt" tabindex="0" data-tip="המנגנון של PyTorch שמחשב נגזרות אוטומטית מתוך החישוב שבוצע."><bdi dir="ltr">autograd</bdi></span></bdi> לעקוב אחרי הטנזור ולחשב לו <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">גרדיאנט</span>.</dd>
 <dt><a href="cf-more.html"><bdi dir="ltr">RMSE</bdi></a></dt><dd>שורש ממוצע ריבועי הטעויות. באותן יחידות כמו הדירוג.</dd>
 <dt><a href="cnn-hyper.html"><bdi dir="ltr">Same padding</bdi></a></dt><dd>ריפוד שגורם לפלט להיות באותו גודל כמו הקלט כש-<span class="gt" tabindex="0" data-tip="בכמה פיקסלים זז החלון בכל צעד."><bdi dir="ltr">stride</bdi></span> הוא 1.</dd>
+<dt><a href="train-debug.html"><bdi dir="ltr">Sanity check</bdi></a></dt><dd>בדיקה זולה שמוודאת שהקוד עושה מה שחושבים, לפני אימון ארוך.</dd>
 <dt><a href="training.html"><bdi dir="ltr">Scheduler</bdi></a></dt><dd>משנה את ה-<bdi dir="ltr"><span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות."><bdi dir="ltr">learning rate</bdi></span></bdi> במהלך האימון.</dd>
+<dt><a href="train-debug.html"><bdi dir="ltr">Seed</bdi></a></dt><dd>ערך התחלתי של מחולל המספרים האקראיים. אותו <bdi dir="ltr">seed</bdi> נותן את אותם מספרים.</dd>
 <dt><a href="representation.html"><bdi dir="ltr">Self-attention</bdi></a></dt><dd>מנגנון שבו כל טוקן „מסתכל” על כל שאר <span class="gt" tabindex="0" data-tip="יחידת טקסט קטנה: מילה, חלק ממילה או סימן פיסוק. כל טוקן מקבל מספר.">הטוקנים</span> ושוקל כמה כל אחד חשוב לו.</dd>
 <dt><a href="method.html"><bdi dir="ltr">shape</bdi></a></dt><dd>הממדים של מערך. למשל <bdi dir="ltr">(20640, 8)</bdi> הוא 20,640 שורות ו-8 עמודות.</dd>
 <dt><a href="neighbors.html"><bdi dir="ltr">Shrinkage</bdi></a></dt><dd>הקטנת דמיון שמבוסס על מעט פריטים משותפים, כי הוא לא אמין.</dd>
@@ -224,13 +249,15 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="vectorize.html"><bdi dir="ltr">Transpose</bdi></a></dt><dd>החלפת שורות ועמודות של מטריצה.</dd>
 <dt><a href="data.html"><bdi dir="ltr">Underfitting</bdi></a></dt><dd>המודל פשוט מדי, ולא לומד את התבנית אפילו על דאטה האימון.</dd>
 <dt><a href="cnn-hyper.html"><bdi dir="ltr">Valid padding</bdi></a></dt><dd>בלי ריפוד. הפילטר רק במקומות שהוא נכנס בהם במלואו.</dd>
+<dt><a href="train-reg.html"><bdi dir="ltr">Variance</bdi> (שונות)</a></dt><dd>טעות שנובעת מרגישות יתר לדאטה הספציפי. גבוהה ב-<bdi dir="ltr">overfitting.</bdi></dd>
 <dt><a href="pytorch.html"><bdi dir="ltr">view</bdi></a></dt><dd>מבט בצורה אחרת על אותו זיכרון, בלי העתקה.</dd>
 <dt><a href="cnn-arch.html"><bdi dir="ltr">ViT</bdi></a></dt><dd><bdi dir="ltr">Vision</bdi> <span class="gt" tabindex="0" data-tip="ארכיטקטורה שמבוססת על self-attention. הבסיס של מודלי השפה הגדולים."><bdi dir="ltr">Transformer</bdi></span>: חותך תמונה לריבועים ומעבד אותם כרצף, כמו מילים במשפט.</dd>
 <dt><a href="cnn-optim.html"><bdi dir="ltr">Warmup</bdi></a></dt><dd>מתחילים עם <span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות."><bdi dir="ltr">learning rate</bdi></span> קטן ומעלים אותו בהדרגה.</dd>
+<dt><a href="train-reg.html"><bdi dir="ltr">Weight decay</bdi></a></dt><dd>כיווץ של כל המשקלים בכל צעד, פי <span class="ltr">(1 − ηλ)</<bdi dir="ltr">span</bdi>>.</dd>
 </dl></div>
 </section>
 
-<div class="pager"><a class="prev" href="sum-cnn.html"><span>הקודם</span>📌 סיכום: CNN</a><a class="next" href="practice.html"><span>הבא</span>חזרה ותרגול</a></div>
+<div class="pager"><a class="prev" href="sum-train.html"><span>הקודם</span>📌 סיכום: אימון רשתות</a><a class="next" href="practice.html"><span>הבא</span>חזרה ותרגול</a></div>
 </div>
 </main>
 </div>

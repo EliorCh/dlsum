@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📌 סיכום: אימון רשתות — סיכום למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-train">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרק 15</div><div class="chaptitle">מה היה לנו: רגולריזציה, אופטימייזרים והיפר-פרמטרים</div></div></header>
+<div class="wrap">
+<p class="hook">כל הפרק על אימון רשתות בעמוד אחד: שורה תחתונה לכל חלק, הנוסחאות שחייבים לזכור, ומילון.</p>
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="train-reg.html">15.1 · הכללה ורגולריזציית משקלים</a></td><td>המטרה היא <span class="gt" tabindex="0" data-tip="היכולת של המודל לעבוד טוב על דוגמאות שלא ראה באימון.">הכללה</span>. <bdi dir="ltr">L2</bdi> מכווץ, <bdi dir="ltr">L1</bdi> מאפס, ו-<span class="gt" tabindex="0" data-tip="אופטימייזר: גרדיאנט עם מומנטום, גודל צעד מותאם לכל פרמטר ו-weight decay.">AdamW</span> מפריד את ה-<span class="gt" tabindex="0" data-tip="הקטנה קבועה של המשקולות בכל צעד, כדי לצמצם overfitting.">weight decay</span> מהעדכון האדפטיבי.</td></tr><tr><td><a href="train-norm.html"><bdi dir="ltr">15.2 · Dropout</bdi>, נרמול ואוגמנטציה</a></td><td><span class="gt" tabindex="0" data-tip="באימון מאפס באקראי חלק מהנוירונים, כדי שהרשת לא תסתמך על נוירון אחד. עוזר נגד overfitting.">Dropout</span> מכבה <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירונים</span> ומחלק ב-(1 − <bdi dir="ltr">p</bdi>). שכבות נרמול שונות רק בצירים. <span class="gt" tabindex="0" data-tip="יצירת וריאציות של התמונות (סיבוב, חיתוך, תאורה) כדי להגדיל את הדאטה.">augmentation</span> ותוויות רכות מגדילים את מגוון הדאטה.</td></tr><tr><td><a href="train-opt.html">15.3 · אופטימייזרים</a></td><td><span class="gt" tabindex="0" data-tip="תנופה: הצעד הנוכחי מושפע גם מהצעדים הקודמים, כמו כדור שמתגלגל.">מומנטום</span> מאיץ ומבטל זיגזג, <bdi dir="ltr">RMSProp</bdi> מאזן בין פרמטרים, ו-<span class="gt" tabindex="0" data-tip="אופטימייזר שזוכר גרדיאנטים קודמים (מומנטום) ומתאים גודל צעד לכל משקל.">Adam</span> משלב את שניהם עם <span data-nogloss>תיקון הטיה</span>.</td></tr><tr><td><a href="train-sched.html">15.4 · יציבות ולוחות זמנים ל-<bdi dir="ltr">LR</bdi></a></td><td><bdi dir="ltr">clipping</bdi> לפי נורמה, <span class="gt" tabindex="0" data-tip="מתחילים את האימון עם learning rate קטן ומעלים אותו בהדרגה.">warmup</span> ואחריו <span class="gt" tabindex="0" data-tip="הקוסינוס של הזווית בין שני וקטורים: המכפלה הסקלרית חלקי מכפלת האורכים.">cosine</span>, ו-<bdi dir="ltr">step</bdi>() של ה-<bdi dir="ltr">scheduler</bdi> בכל באצ׳.</td></tr><tr><td><a href="train-hp.html">15.5 · היפר-פרמטרים וחיפוש</a></td><td>ה-<span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות.">lr</span> הוא הכי חשוב, בסקאלה לוגריתמית. <span class="gt" tabindex="0" data-tip="שיטת אתחול משקולות שמתאימה לרשתות עם ReLU.">Kaiming</span> לרשתות <span class="gt" tabindex="0" data-tip="הפונקציה max(0, z): מאפסת ערכים שליליים ומשאירה חיוביים כמו שהם.">ReLU</span>, ו-<bdi dir="ltr">Random</bdi> או <bdi dir="ltr">Bayesian</bdi> במקום <bdi dir="ltr">Grid</bdi>.</td></tr><tr><td><a href="train-debug.html">15.6 · דיבאגינג, שחזוריות וצ׳קליסט</a></td><td><bdi dir="ltr">loss</bdi> התחלתי של <bdi dir="ltr">ln K, overfit</bdi> על באצ׳ אחד, ושינוי אחד בכל ניסוי.</td></tr></table></div>
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li><bdi dir="ltr">weight decay</bdi> ב-<span class="gt" tabindex="0" data-tip="Stochastic Gradient Descent: צעד gradient descent לפי דוגמה אחת או אצווה קטנה, ולא לפי כל הדאטה.">SGD</span>, שקול ל-<bdi dir="ltr">L2</bdi>:<span class="fline mathl">w ← (1 − ηλ)w − η∇L</span></li>
+<li><bdi dir="ltr">Inverted Dropout</bdi> באימון, ובהערכה בלי שינוי:<span class="fline mathl">h_drop = (h ⊙ mask) / (1 − p)</span></li>
+<li>מומנטום, שמאיץ פי <span class="ltr">1/(1 − β)</span> בכיוון עקבי:<span class="fline mathl">v_t = βv_(t−1) + g_t,  θ ← θ − ηv_t</span></li>
+<li><bdi dir="ltr">Adam</bdi>, עם <span data-nogloss>תיקון הטיה</span> <span class="ltr">m̂ = m/(1 − β₁ᵗ)</span> ו-<span class="ltr">v̂ = v/(1 − β₂ᵗ)</span>:<span class="fline mathl">θ ← θ − η · m̂ / (√v̂ + ε)</span></li>
+<li><bdi dir="ltr">Clipping</bdi> לפי נורמה:<span class="fline mathl">g ← g · c / ‖g‖  (if ‖g‖ &gt; c)</span></li>
+<li>באצ׳ גדול פי <bdi dir="ltr">k</bdi>: ב-<bdi dir="ltr">SGD lr</bdi> פי <bdi dir="ltr">k</bdi>, ב-<bdi dir="ltr">AdamW</bdi> פי √<bdi dir="ltr">k</bdi>. אתחול <span class="gt" tabindex="0" data-tip="אתחול He: שונות 2/fan_in. מתאים לרשתות עם ReLU.">Kaiming</span>:<span class="fline mathl">σ = √(2 / n_in)</span></li>
+<li><bdi dir="ltr">loss</bdi> התחלתי <span class="gt" tabindex="0" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב.">בסיווג</span> של <bdi dir="ltr">K</bdi> מחלקות:<span class="fline mathl">L(0) ≈ ln K</span></li>
+</ul></div>
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="train-reg.html">הכללה</a></dt><dd>כמה טוב המודל עובד על דאטה חדש, שלא ראה באימון.</dd>
+<dt><a href="train-reg.html"><span data-nogloss><bdi dir="ltr">Bias</bdi> (הטיה)</span></a></dt><dd>טעות שנובעת ממודל פשוט מדי. גבוהה ב-<span class="gt" tabindex="0" data-tip="המודל פשוט מדי, ולא מצליח ללמוד את התבנית אפילו על דאטה האימון.">underfitting</span>.</dd>
+<dt><a href="train-reg.html"><bdi dir="ltr">Variance</bdi> (שונות)</a></dt><dd>טעות שנובעת מרגישות יתר לדאטה הספציפי. גבוהה ב-<span class="gt" tabindex="0" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.">overfitting</span>.</dd>
+<dt><a href="train-reg.html">פער ההכללה</a></dt><dd>ההפרש בין ה-<bdi dir="ltr">loss</bdi> על ה-<span class="gt" tabindex="0" data-tip="חלק מהדאטה שלא מאמנים עליו. בודקים עליו את המודל בזמן הפיתוח.">validation</span> לבין ה-<bdi dir="ltr">loss</bdi> על האימון.</dd>
+<dt><a href="train-reg.html">Weight decay</a></dt><dd>כיווץ של כל <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">המשקלים</span> בכל צעד, פי <span class="ltr">(1 − ηλ)</span>.</dd>
+<dt><a href="train-reg.html">Early stopping</a></dt><dd>עוצרים את האימון כשה-<bdi dir="ltr">validation</bdi> מפסיק להשתפר, ושומרים את המשקלים הטובים ביותר.</dd>
+<dt><a href="train-norm.html">Inverted Dropout</a></dt><dd>באימון מאפסים נוירונים בהסתברות <bdi dir="ltr">p</bdi> ומחלקים את השורדים ב-<span class="ltr">(1 − p)</span>, כך שבהערכה לא צריך לשנות כלום.</dd>
+<dt><a href="train-norm.html">DropPath</a></dt><dd>משמיטים בלוק <span class="gt" tabindex="0" data-tip="חיבור שמוסיף את הקלט של שכבה לפלט שלה, כדי שמידע לא ילך לאיבוד בין שכבות.">residual</span> שלם, באקראי, לכל דוגמה בבאצ׳.</dd>
+<dt><a href="train-norm.html">LayerNorm</a></dt><dd>נרמול של כל דוגמה בנפרד לאורך הערוצים, בלי תלות בבאצ׳.</dd>
+<dt><a href="train-norm.html">Mixup</a></dt><dd>מערבבים שתי תמונות ואת התוויות שלהן באותו יחס.</dd>
+<dt><a href="train-norm.html">Label smoothing</a></dt><dd>מחליפים את תווית ה-<span class="gt" tabindex="0" data-tip="וקטור של אפסים עם 1 יחיד במקום שמתאים למילה.">one-hot</span> בתווית רכה, כדי שהמודל לא יהיה בטוח מדי.</dd>
+<dt><a href="train-opt.html">נקודת אוכף</a></dt><dd>נקודה שבה <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">הגרדיאנט</span> 0, אבל בכיוון אחד היא מינימום ובכיוון אחר מקסימום.</dd>
+<dt><a href="train-opt.html">מומנטום</a></dt><dd>הצעד הנוכחי מושפע גם מהצעדים הקודמים, כמו כדור כבד שמתגלגל.</dd>
+<dt><a href="train-opt.html">אופטימייזר אדפטיבי</a></dt><dd><span class="gt" tabindex="0" data-tip="האובייקט שמעדכן את המשקולות לפי הגרדיאנטים.">אופטימייזר</span> שנותן לכל פרמטר קצב למידה משלו, לפי היסטוריית הגרדיאנטים שלו.</dd>
+<dt><a href="train-opt.html">EMA</a></dt><dd>ממוצע נע אקספוננציאלי: ערכים ישנים ״נשכחים״ בהדרגה.</dd>
+<dt><a href="train-opt.html"><span data-nogloss>תיקון הטיה</span></a></dt><dd>ב-<bdi dir="ltr">Adam</bdi>: חלוקה ב-<span class="ltr">(1 − βᵗ)</span>, שמתקנת את ההתחלה מאפס.</dd>
+<dt><a href="train-sched.html">Gradient clipping</a></dt><dd>אם הנורמה של הגרדיאנט גדולה מסף, מקטינים את כולו באותו יחס.</dd>
+<dt><a href="train-sched.html">Mixed precision (AMP)</a></dt><dd>מחשבים ב-16 ביט כדי לחסוך זמן וזיכרון, ושומרים עותק ראשי של המשקלים ב-32 ביט.</dd>
+<dt><a href="train-sched.html">LR scheduler</a></dt><dd>כלל שמשנה את קצב הלמידה במהלך האימון.</dd>
+<dt><a href="train-sched.html">Warmup</a></dt><dd>מתחילים מ-<bdi dir="ltr">lr</bdi> קטן ומעלים אותו בהדרגה בצעדים הראשונים.</dd>
+<dt><a href="train-sched.html">Cosine annealing</a></dt><dd>מורידים את ה-<bdi dir="ltr">lr</bdi> בצורה חלקה, לפי חצי גל של קוסינוס.</dd>
+<dt><a href="train-hp.html">היפר-פרמטר</a></dt><dd>הגדרה שקובעים לפני האימון ולא נלמדת בו: <bdi dir="ltr">lr</bdi>, גודל באצ׳, <bdi dir="ltr">weight decay</bdi>, מספר שכבות.</dd>
+<dt><a href="train-hp.html">LR range test</a></dt><dd><span class="gt" tabindex="0" data-tip="מעבר אחד על כל הדאטה בלולאת האימון.">אפוק</span> קצר שבו מגדילים את ה-<bdi dir="ltr">lr</bdi> בהדרגה, ומסתכלים איפה ה-<bdi dir="ltr">loss</bdi> יורד הכי מהר.</dd>
+<dt><a href="train-hp.html">Gradient accumulation</a></dt><dd>צוברים גרדיאנטים של כמה מיני-באצ׳ים לפני צעד עדכון אחד, כדי לדמות באצ׳ גדול.</dd>
+<dt><a href="train-hp.html">Random search</a></dt><dd>בוחרים צירופים אקראיים של היפר-פרמטרים במקום רשת קבועה.</dd>
+<dt><a href="train-hp.html">Pruning</a></dt><dd>עצירה מוקדמת של ניסוי שכבר בהתחלה נראה גרוע.</dd>
+<dt><a href="train-debug.html">Sanity check</a></dt><dd>בדיקה זולה שמוודאת שהקוד עושה מה שחושבים, לפני אימון ארוך.</dd>
+<dt><a href="train-debug.html">Overfit a single batch</a></dt><dd>מאמנים על באצ׳ קטן אחד בלי <span class="gt" tabindex="0" data-tip="עונש ב-Loss על פרמטרים גדולים, כדי למנוע התאמת יתר.">רגולריזציה</span>, ומוודאים שהמודל מגיע ל-<bdi dir="ltr">loss</bdi> של בערך 0.</dd>
+<dt><a href="train-debug.html">Ablation</a></dt><dd>ניסוי שבו משנים דבר אחד בלבד, כדי לדעת מה ההשפעה שלו.</dd>
+<dt><a href="train-debug.html">Seed</a></dt><dd>ערך התחלתי של מחולל המספרים האקראיים. אותו <span class="gt" tabindex="0" data-tip="קובע את נקודת ההתחלה של המספרים האקראיים, כדי שכל הרצה תיתן אותן תוצאות.">seed</span> נותן את אותם מספרים.</dd>
+</dl></div>
+</section>
+
+<div class="pager"><a class="prev" href="train-debug.html"><span>הקודם</span>15.6 · דיבאגינג, שחזוריות וצ׳קליסט</a><a class="next" href="summary.html"><span>הבא</span>📚 סיכום כללי: נוסחאות ומילון</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>
