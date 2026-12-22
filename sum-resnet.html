@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>📌 סיכום: ResNet — סיכום למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-resnet">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרק 16</div><div class="chaptitle">מה היה לנו: <bdi dir="ltr">ResNet</bdi> ו-<bdi dir="ltr">Super-Resolution</bdi></div></div></header>
+<div class="wrap">
+<p class="hook">כל פרק <span class="gt" tabindex="0" data-tip="רשת קונבולוציה של 18 שכבות שאומנה מראש על ImageNet.">ResNet</span> בעמוד אחד: שורה תחתונה לכל חלק, הנוסחאות שחייבים לזכור, מפת ההחלטות בין <span class="gt" tabindex="0" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב.">סיווג</span> לשחזור תמונה, שאלות הדיון מהמצגת עם תשובות, ואיפה כל חלק של מטלה 2 נלמד.</p>
+<section id="unit">
+<h2 id="map">🗺️ מפת היחידה</h2>
+<div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
+<tr><td><a href="rn-sr.html"><bdi dir="ltr">16.1 · Super-Resolution</bdi> ולמידת שארית</a></td><td>בהקטנה פי 4 חסרים <bdi dir="ltr">93.75%</bdi> מהפיקסלים. <bdi dir="ltr">Bicubic</bdi> נותן את התדרים הנמוכים, והרשת לומדת רק את השארית, שכמעט כולה אפס.</td></tr>
+<tr><td><a href="rn-degrade.html">16.2 · בעיית ההתדרדרות</a></td><td>מעבר ל-20 שכבות גם שגיאת האימון עולה, ולכן זה לא <span class="gt" tabindex="0" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.">overfitting</span>. 20 שכבות ועוד 36 שכבות זהות נותנות <bdi dir="ltr">8.2%</bdi>, אבל <span class="gt" tabindex="0" data-tip="Stochastic Gradient Descent: צעד gradient descent לפי דוגמה אחת או אצווה קטנה, ולא לפי כל הדאטה.">SGD</span> נתקע על <bdi dir="ltr">15.2%</bdi>.</td></tr>
+<tr><td><a href="rn-block.html">16.3 · בלוק ה-<bdi dir="ltr">Residual</bdi></a></td><td><span class="ltr">y = F(x) + x</span>, בלי פרמטרים נוספים. לדחוף <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">משקלים</span> לאפס קל יותר מללמוד זהות. הממדים חייבים להתאים.</td></tr>
+<tr><td><a href="rn-math.html">16.4 · למה זה עובד: המתמטיקה</a></td><td>האיבר ״1״ <span class="gt" tabindex="0" data-tip="קצב השינוי של פונקציה. כאן: כמה ה-Loss משתנה כשמזיזים פרמטר אחד מעט.">בנגזרת</span> הוא כביש מהיר <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">לגרדיאנט</span>. המשטח חלק, והרשת היא אנסמבל של <span class="ltr">2ⁿ</span> מסלולים, רובם קצרים.</td></tr>
+<tr><td><a href="rn-arch.html"><bdi dir="ltr">16.5 · Shortcut, Bottleneck</bdi> ו-<bdi dir="ltr">ResNet-50</bdi></a></td><td>זהות, ו-<span class="ltr">1×1</span> רק בין שלבים. <bdi dir="ltr">Bottleneck</bdi> חוסך פי 16.9 מול <bdi dir="ltr">Basic</bdi>. <bdi dir="ltr">ResNet-50</bdi>: <span class="ltr">1 + 3·16 + 1</span> שכבות, ו-<bdi dir="ltr">GAP</bdi> במקום <bdi dir="ltr">FC</bdi> ענקי.</td></tr>
+<tr><td><a href="rn-variants.html">16.6 · גרסאות מודרניות</a></td><td><bdi dir="ltr">Pre-Activation</bdi> מנקה את המסלול. <bdi dir="ltr">WRN, ResNeXt</bdi> ו-<bdi dir="ltr">SE</bdi> משדרגים את <span class="ltr">F(x)</span>. <bdi dir="ltr">Residual</bdi> הוא הבסיס של <span class="gt" tabindex="0" data-tip="רשת שמכווצת את התמונה ואז מגדילה אותה בחזרה. משמשת לסגמנטציה, כלומר סיווג של כל פיקסל.">U-Net</span> ו-<bdi dir="ltr">Transformers</bdi>.</td></tr>
+<tr><td><a href="rn-srnets.html">16.7 · רשתות <bdi dir="ltr">SR</bdi>: מ-<bdi dir="ltr">SRCNN</bdi> ל-<bdi dir="ltr">EDSR</bdi></a></td><td>הגדלה בסוף חוסכת פי <bdi dir="ltr">r</bdi>². <bdi dir="ltr">PixelShuffle</bdi> בלי לוח שחמט. <bdi dir="ltr">EDSR</bdi> בלי <bdi dir="ltr">BN</bdi>, עם <bdi dir="ltr">scaling</bdi> של 0.1 ו-<code class="nw">bias=True</code>.</td></tr>
+<tr><td><a href="rn-loss.html">16.8 · מדדים והפסד</a></td><td><bdi dir="ltr">PSNR</bdi> לכל תמונה ואז ממוצע. <bdi dir="ltr">L1</bdi> עדיף על <span class="gt" tabindex="0" data-tip="Mean Squared Error: ממוצע ריבועי ההפרשים בין הניבוי לתשובה הנכונה.">MSE</span>. הפסד פיקסלים מחזיר ממוצע מטושטש, ו-<bdi dir="ltr">Perceptual Loss</bdi> מחדד במחיר <bdi dir="ltr">PSNR</bdi>.</td></tr>
+<tr><td><a href="rn-code.html"><bdi dir="ltr">16.9 · ResNet</bdi> ו-<bdi dir="ltr">SR</bdi> בקוד</a></td><td>כל הבלוקים ב-<span class="gt" tabindex="0" data-tip="ספריית Python לרשתות נוירונים: טנזורים וגזירה אוטומטית.">PyTorch</span>, כולל תיקון לבאג ב-<code class="nw">PreActBlock</code>. <code class="nw">MiniEDSR</code> עם 779,011 פרמטרים.</td></tr>
+</table></div>
+
+<h2 id="rules">מה חייבים לזכור</h2>
+<div class="box summary"><h4>הכללים של היחידה</h4><ul>
+<li>בלוק <span class="gt" tabindex="0" data-tip="חיבור שמוסיף את הקלט של שכבה לפלט שלה, כדי שמידע לא ילך לאיבוד בין שכבות.">residual</span>, והשארית שהשכבות לומדות:<span class="fline mathl">y = F(x) + x,   F(x) = H(x) − x</span></li>
+<li>שארית ב-<bdi dir="ltr">SR</bdi>, עם ממוצע קרוב לאפס ושונות קטנה:<span class="fline mathl">I_HR = I_Bicubic + R(I_LR)</span></li>
+<li>פריסה לעומק (בגרסת <bdi dir="ltr">Pre-Activation</bdi>):<span class="fline mathl">x_L = x_l + Σ_(i=l)^(L−1) F(x_i)</span></li>
+<li>הכביש המהיר לגרדיאנט:<span class="fline mathl">∂L/∂x_l = ∂L/∂x_L · (1 + ∂/∂x_l Σ F(x_i))</span></li>
+<li>רשת רגילה: מכפלה שדועכת, למשל <span class="ltr">0.5³⁰ ≈ 10⁻⁹</span>. מסלולים ב-<bdi dir="ltr">n</bdi> בלוקים:<span class="fline mathl">2ⁿ,  אורך טיפוסי ≈ <bdi dir="ltr">n/2</bdi></span></li>
+<li><bdi dir="ltr">Bottleneck</bdi> על 256 ערוצים מול <bdi dir="ltr">Basic</bdi>:<span class="fline mathl">16,384 + 36,864 + 16,384 = 69,632  vs  1,179,648</span></li>
+<li><bdi dir="ltr">PixelShuffle</bdi>, בלי פרמטרים:<span class="fline mathl">(C·r², H, W) → (C, r·H, r·W)</span></li>
+<li><bdi dir="ltr">Residual scaling</bdi> ב-<bdi dir="ltr">EDSR</bdi>:<span class="fline mathl">y = x + 0.1 · F(x)</span></li>
+<li><bdi dir="ltr">PSNR</bdi>, עם <span class="ltr">MAX = 1</span> לתמונות בטווח <span class="ltr">[0, 1]</span>:<span class="fline mathl">PSNR = 10 · log₁₀(MAX² / MSE)</span></li>
+<li>ההפסד המשולב בחלק 4 של המטלה:<span class="fline mathl">L_total = L_L1 + λ · L_Perceptual,   λ ∈ [0.01, 0.1]</span></li>
+</ul></div>
+
+<h2 id="decide">סיווג מול שחזור תמונה (שקף 96)</h2>
+<div class="tbl"><table>
+<tr><th>החלטה</th><th>סיווג וזיהוי</th><th>שחזור תמונה (<bdi dir="ltr">SR</bdi>)</th></tr>
+<tr><td>נרמול</td><td><bdi dir="ltr">BatchNorm2d</bdi>: מייצב ונותן אדישות לתאורה</td><td>להסיר את <bdi dir="ltr">BN</bdi>: שומר על הקונטרסט וחוסך <bdi dir="ltr">40%</bdi> זיכרון</td></tr>
+<tr><td>רזולוציה</td><td>הקטנה הדרגתית (<span class="ltr">stride 2</span>) ו-<bdi dir="ltr">Projection Shortcuts</bdi></td><td>עבודה קבועה במרחב ה-<bdi dir="ltr">LR</bdi>, ו-<bdi dir="ltr">PixelShuffle</bdi> בסוף</td></tr>
+<tr><td>בלוק</td><td><bdi dir="ltr">Bottleneck</bdi> <span class="ltr">(1×1 → 3×3 → 1×1)</span> לעומק</td><td>בלוק <bdi dir="ltr">EDSR</bdi>: בלי <span class="gt" tabindex="0" data-tip="הפונקציה max(0, z): מאפסת ערכים שליליים ומשאירה חיוביים כמו שהם.">ReLU</span> בסוף, עם <bdi dir="ltr">scaling</bdi> של 0.1</td></tr>
+<tr><td>הפסד</td><td><bdi dir="ltr">Cross-Entropy</bdi>, עם <bdi dir="ltr">Label Smoothing</bdi></td><td><bdi dir="ltr">L1</bdi> למקסימום <bdi dir="ltr">PSNR</bdi>, או <bdi dir="ltr">L1</bdi> ועוד <bdi dir="ltr">VGG</bdi> לחדות</td></tr>
+<tr><td>דוגמאות</td><td><bdi dir="ltr">ResNet-50, ResNeXt-50, ConvNeXt</bdi></td><td><bdi dir="ltr">EDSR, RCAN, SwinIR</bdi></td></tr>
+</table></div>
+
+<h2 id="timeline">ציר הזמן (שקף 95)</h2>
+<div class="tbl"><table>
+<tr><th>שנה</th><th>מודל</th><th>מה הביא</th></tr>
+<tr><td>2012</td><td><span class="gt" tabindex="0" data-tip="הרשת שניצחה בתחרות ImageNet ב-2012 ופתחה את עידן הלמידה העמוקה.">AlexNet</span></td><td><span class="gt" tabindex="0" data-tip="רשת קונבולוציה: סורקת את התמונה עם מסננים קטנים. מתאימה לתמונות.">CNN</span> עמוקה ראשונה על <span class="gt" tabindex="0" data-tip="מעבד גרפי: מריץ אלפי חישובים במקביל, ולכן מאיץ אימון של רשתות.">GPU</span> (8 שכבות)</td></tr>
+<tr><td>2014</td><td>VGGNet, SRCNN</td><td>ערימת <span class="ltr">3×3</span> עמוקה. <bdi dir="ltr">CNN</bdi> ראשונה ל-<bdi dir="ltr">SR</bdi>. וגם: קיר העומק</td></tr>
+<tr><td>2015</td><td><span class="gt" tabindex="0" data-tip="רשת קונבולוציה של 18 שכבות שאומנה מראש על ImageNet.">ResNet</span></td><td>בלוק <bdi dir="ltr">residual</bdi> ודילוג זהות: מעל 100 שכבות</td></tr>
+<tr><td>2016</td><td>Pre-Act ResNet, VDSR</td><td>מסלול זהות נקי (1,001 שכבות). <bdi dir="ltr">Global Residual</bdi> ב-<bdi dir="ltr">SR</bdi></td></tr>
+<tr><td>2017</td><td>SRResNet, EDSR, ResNeXt</td><td>עבודה ב-<bdi dir="ltr">LR, PixelShuffle</bdi>, הסרת <bdi dir="ltr">BN</bdi> ו-<bdi dir="ltr">scaling</bdi></td></tr>
+<tr><td>2018</td><td>RCAN, SE-ResNet</td><td><bdi dir="ltr">Residual-in-Residual</bdi> וקשב ערוצים: מעל 400 שכבות</td></tr>
+<tr><td>2021+</td><td><bdi dir="ltr">SwinIR, ConvNeXt</bdi>, דיפוזיה</td><td><bdi dir="ltr">Residual</bdi> יחד עם <span class="gt" tabindex="0" data-tip="ארכיטקטורה שמבוססת על self-attention. הבסיס של מודלי השפה הגדולים.">Transformers</span> ודיפוזיה</td></tr>
+</table></div>
+
+<h2 id="discuss">שאלות הדיון מהמצגת, עם תשובות (שקפים <span class="ltr">97–98</span>)</h2>
+<p>המצגת מביאה שמונה שאלות לדיון בזוגות, בלי תשובות. התשובות כאן שלנו, ומבוססות על החומר שבפרק.</p>
+<div class="ex"><div class="q"><b>שאלה 1: משקלים שהתאפסו</b>אימנתם <bdi dir="ltr">ResNet-50</bdi> וגיליתם שהמשקלים של 5 בלוקים התאפסו כמעט לגמרי. המודל ״מבוזבז״, או שזה סימן <span class="gt" tabindex="0" data-tip="צורת החיבור של הנוירונים והשכבות ברשת.">שהארכיטקטורה</span> בריאה?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>זה סימן בריא. כשהמשקלים בענף מתאפסים, <span class="ltr">F(x) ≈ 0</span>, והבלוק הופך לזהות: <span class="ltr">y = 0 + x = x</span>. הרשת ״החליטה״ שהבלוקים האלה מיותרים, ומעבירה דרכם את המידע בלי לפגוע בו. ברשת רגילה זה בדיוק מה שהיה בלתי אפשרי (<a href="rn-degrade.html#identity-paradox">16.2</a>). <bdi dir="ltr">Weight Decay</bdi> דוחף לשם באופן טבעי (<a href="rn-block.html#zero-vs-identity">16.3</a>). זה כן אומר שאפשר כנראה לחסוך את הבלוקים האלה בגרסה קטנה יותר של המודל.</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 2: למה שתי שכבות</b>למה בלוק <bdi dir="ltr">residual</bdi> חייב לכלול לפחות שתי שכבות עם <span class="gt" tabindex="0" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU.">אקטיבציה</span> ביניהן, ולא שכבה אחת <span class="ltr">y = Wx + x</span>?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>כי <span class="ltr">Wx + x = (W + I)x</span>, וזו סתם שכבה ליניארית עם מטריצה <span class="ltr">W′ = W + I</span>. החיבור ״נבלע״ במשקלים, ולבלוק אין שום יתרון <span class="gt" tabindex="0" data-tip="הדרך שבה הופכים את הבעיה למספרים: מה בדיוק נכנס למודל ומה יוצא ממנו.">ייצוגי</span>. רק עם לא-ליניאריות בין שתי שכבות, <span class="ltr">W₂·σ(W₁x) + x</span>, אי אפשר לכתוב אותו כמטריצה אחת (התרגיל ב<a href="rn-block.html#block">16.3</a>).</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 3: גרדיאנט מתפוצץ</b>האם ב-<bdi dir="ltr">ResNet</bdi> יכול לקרות <bdi dir="ltr">Exploding Gradients</bdi> אם משתמשים ב-256 ערוצים, בלי <span class="gt" tabindex="0" data-tip="מנרמל כל ערוץ לפי הממוצע וסטיית התקן באצווה. מייצב ומאיץ את האימון.">BatchNorm</span> ובלי <bdi dir="ltr">Residual Scaling</bdi>? למה?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>כן. הייצוג העמוק הוא סכום של כל <span class="gt" tabindex="0" data-tip="ההפרשים בין התשובה האמיתית לניבוי, בכל נקודה.">השאריות</span>, <span class="ltr">x_L = x_0 + Σ F_i</span>. אם הן בלתי תלויות, השונות שלו גדלה ליניארית עם מספר הבלוקים: <span class="ltr">32σ²</span> אחרי 32 בלוקים. בלי <bdi dir="ltr">BN</bdi> אין מה שמחזיר אותה לגודל סביר, ועם הרבה ערוצים כל <bdi dir="ltr">F</bdi> גדול יותר. האקטיבציות והגרדיאנטים גדלים, והאימון מתבדר. זה בדיוק מה שקרה ב-<bdi dir="ltr">EDSR</bdi> עם 256 ערוצים. <bdi dir="ltr">scaling</bdi> של 0.1 מקטין את השונות ל-<span class="ltr">0.32σ²</span> (<a href="rn-srnets.html#res-scaling">16.7</a>). <bdi dir="ltr">Gradient Clipping</bdi> הוא פתרון נוסף.</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 4: שרשור או חיבור</b>מתי תעדיפו לשרשר פיצ׳רים כמו ב-<bdi dir="ltr">DenseNet</bdi>, ומתי לחבר כמו ב-<bdi dir="ltr">ResNet</bdi>?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p><strong>שרשור</strong> כשרוצים שימוש חוזר מקסימלי בפיצ׳רים ומעט פרמטרים, וכשיש זיכרון: כל שכבה רואה את כל הפיצ׳רים הקודמים <strong>בנפרד</strong>, בלי שהם התערבבו בסכום. זה טוב גם כשמספר הערוצים לא תואם, כי שרשור לא דורש ממדים זהים בערוצים. <strong>חיבור</strong> כשהזיכרון מוגבל, כשהרשת עמוקה מאוד, או כשרוצים כביש מהיר לגרדיאנט עם מספר ערוצים קבוע. בשרשור הערוצים מצטברים (64 ועוד 32 לכל שכבה, <a href="rn-variants.html#densenet">16.6</a>), וזה יקר.</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 5: רפואה מול בידור</b>בדימות רפואי (<bdi dir="ltr">MRI</bdi>), למה מסוכן להשתמש במודל <bdi dir="ltr">SRGAN</bdi> או <bdi dir="ltr">Perceptual Loss</bdi> קיצוני, ולמה רופאים מעדיפים מודל <bdi dir="ltr">L1</bdi> או <bdi dir="ltr">MSE</bdi> שמרני?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>הבעיה <bdi dir="ltr">ill-posed</bdi>: למידע שחסר בתמונת ה-<bdi dir="ltr">LR</bdi> יש הרבה השלמות סבירות. מודל <bdi dir="ltr">Perceptual</bdi> בוחר אחת מהן ומצייר אותה בחדות. זה נראה מציאותי, אבל המודל <strong>המציא</strong> את הפרטים. ברפואה פרט מומצא יכול להיראות כמו רקמה בריאה או כמו גידול שלא קיים. מודל <bdi dir="ltr">L1</bdi> או <bdi dir="ltr">MSE</bdi> מחזיר ממוצע מטושטש: פחות יפה, אבל הוא לא טוען לפרטים שאין לו בסיס להם, והרופא רואה שהאזור לא ברור (<a href="rn-loss.html#paradox">16.8</a>).</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 6: פער תחומים</b>מה יקרה אם נפעיל מודל <bdi dir="ltr">EDSR</bdi> שאומן על תמונות נקיות שהוקטנו ב-<bdi dir="ltr">Bicubic</bdi>, על תמונה שצולמה בלילה, עם <span class="gt" tabindex="0" data-tip="סטייה אקראית בדאטה שאינה חלק מהתבנית שרוצים ללמוד.">רעש</span> חיישן ודחיסת <bdi dir="ltr">JPEG</bdi>?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>המודל למד שארית שמתאימה למודל פגיעה אחד: <span class="ltr">I_LR = (I_HR * k)↓_s + n</span> עם טשטוש <bdi dir="ltr">Bicubic</bdi> ורעש קטן (<a href="rn-sr.html#sisr">16.1</a>). הרעש בלילה וארטיפקטים של <bdi dir="ltr">JPEG</bdi> נראים לו כמו ״פרטים״ בתדר גבוה, ולכן הוא עלול <strong>לחדד</strong> אותם: הרעש מוגבר, וקצוות הבלוקים של <bdi dir="ltr">JPEG</bdi> נהיים בולטים. זה <bdi dir="ltr">Domain Shift</bdi>. הפתרון: לאמן עם מודל פגיעה מציאותי יותר (רעש, דחיסה, טשטושים שונים), או לכוונן על דוגמאות מהתחום. זה גם אחד הבונוסים במטלה.</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 7: שני סוגי קישורים</b>ב-<bdi dir="ltr">SRResNet</bdi> יש <bdi dir="ltr">Local Skips</bdi> בתוך הבלוקים וגם <bdi dir="ltr">Global Skip</bdi> מעל כל הגוף. מה התפקיד של כל אחד?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p><strong>המקומיים</strong> הם מה שמאפשר לאמן גוף עמוק: כביש מהיר לגרדיאנט, וכל בלוק לומד תיקון קטן (<a href="rn-math.html">16.4</a>). <strong>הגלובלי</strong> מעביר את המידע הגולמי, התדרים הנמוכים, ישר מתחילת הרשת אל ההגדלה. כך הגוף לא צריך ״להעביר הלאה״ את המבנה הבסיסי, ומתמקד רק בתדרים הגבוהים, כמו ש-<bdi dir="ltr">Bicubic</bdi> משחרר את הרשת מלצבוע את השמיים (<a href="rn-srnets.html#srresnet">16.7</a>).</p></div></details></div>
+<div class="ex"><div class="q"><b>שאלה 8: הגדלה מדורגת</b>למה בהגדלה פי 4 עדיף להפעיל פעמיים <code class="nw">PixelShuffle(2)</code> ולא פעם אחת <code class="nw">PixelShuffle(4)</code>?</div>
+<details class="sol"><summary>תשובה</summary><div class="ans"><p>שתי סיבות. <strong>פרמטרים:</strong> קפיצה אחת צריכה קונבולוציה ל-<span class="ltr">64·16</span> ערוצים, 590,848 פרמטרים. שתי קפיצות צריכות פעמיים <span class="ltr">64·4</span>, ובסך הכול 295,424, חצי. <strong>קושי:</strong> כל שלב ממציא רק פי 4 פיקסלים, ובאמצע יש קונבולוציה ואי-ליניאריות ברזולוציית הביניים, שיכולות לתקן ולחדד לפני השלב הבא (<a href="rn-srnets.html#pixelshuffle">16.7</a>).</p></div></details></div>
+
+<h2 id="hw2">מטלה 2: איפה כל חלק נלמד</h2>
+<p>מטלת בית 2, ״מ-<bdi dir="ltr">CNN</bdi> קלאסית ל-<bdi dir="ltr">ResNet</bdi> במשימת שחזור תמונה״, להגשה עד <strong>2.1.2027</strong>. ביחידים מגישים את חלקים <span class="ltr">1–3</span>, ובזוגות גם את חלק 4. המאגר הוא <bdi dir="ltr">STL-10</bdi> (<span class="ltr">96×96</span>), עם הקטנה ב-<bdi dir="ltr">Bicubic</bdi> (פי 2 מומלץ) ורעש גאוסי עם <span class="ltr">σ ∈ [0, 0.03]</span>. העמוד הזה מראה רק איפה כל נושא מוסבר, ולא פותר את המטלה.</p>
+<div class="tbl"><table>
+<tr><th>חלק במטלה</th><th>מה צריך</th><th>איפה זה באתר</th></tr>
+<tr><td>2: מדדים</td><td><bdi dir="ltr">PSNR</bdi> עצמאי עם <span class="ltr">MAX = 1.0</span>, ו-<bdi dir="ltr">SSIM</bdi> מספרייה</td><td><a href="rn-loss.html#metrics">16.8</a>, <a href="rn-code.html#psnr-code">16.9</a></td></tr>
+<tr><td><bdi dir="ltr">1: Baseline</bdi> והתדרדרות</td><td><bdi dir="ltr">Bicubic</bdi> כקו בסיס. <span class="ltr">PlainCNN</span> של 4 שכבות מול 16. נורמת גרדיאנט בשכבה 1, בסקאלה לוגריתמית. למה זה לא <bdi dir="ltr">overfitting</bdi></td><td><a href="rn-degrade.html">16.2</a>, <a href="rn-math.html#empirical">16.4</a></td></tr>
+<tr><td><bdi dir="ltr">2: ResNet-SR</bdi> ומפת השארית</td><td>8 בלוקים, <bdi dir="ltr">Local</bdi> ו-<bdi dir="ltr">Global Skip</bdi>, 5 פאנלים, ממוצע וסטיית תקן של השארית</td><td><a href="rn-sr.html#residual-idea">16.1</a>, <a href="rn-block.html">16.3</a>, <a href="rn-code.html#miniedsr">16.9</a></td></tr>
+<tr><td>3א: <bdi dir="ltr">BN</bdi> מול <bdi dir="ltr">EDSR</bdi></td><td><span class="ltr">SRResNet-BN</span> מול <span class="ltr">EDSR-NoBN</span> עם <bdi dir="ltr">scaling</bdi> של 0.1. ושאלת האתגר: בלי <bdi dir="ltr">scaling</bdi></td><td><a href="rn-srnets.html#edsr">16.7</a></td></tr>
+<tr><td>3ב: הגדלה</td><td><code class="nw">ConvTranspose2d</code> מול <bdi dir="ltr">PixelShuffle</bdi>, זום פי 4 על לוח שחמט</td><td><a href="rn-srnets.html#checkerboard">16.7</a></td></tr>
+<tr><td>4: פרדוקס <bdi dir="ltr">PSNR</bdi></td><td><bdi dir="ltr">L1</bdi> מול <bdi dir="ltr">L1</bdi> ועוד <bdi dir="ltr">VGG</bdi> (<span class="ltr">relu3_3</span>, קפוא), ו-<bdi dir="ltr">Regression to the Mean</bdi></td><td><a href="rn-loss.html#paradox">16.8</a>, <a href="rn-code.html#vgg-code">16.9</a></td></tr>
+<tr><td>בדיקות <code class="nw">assert</code></td><td>ממדי פלט, אין <bdi dir="ltr">NaN, VGG</bdi> קפוא</td><td><a href="rn-code.html#debug">16.9</a></td></tr>
+</table></div>
+<p class="small">בדרישות המטלה: ״המימוש, הניסויים והניתוח בדוח חייבים להיות עבודה עצמאית״, ואם נעזרתם ב-<bdi dir="ltr">AI</bdi> ״עליכם להבין כל שורה בקוד״.</p>
+
+<h2 id="gloss">📚 מילון המושגים של היחידה</h2>
+<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<dt><a href="rn-sr.html"><bdi dir="ltr">Super-Resolution (SISR)</bdi></a></dt><dd>שחזור תמונה ברזולוציה גבוהה (<bdi dir="ltr">HR</bdi>) מתוך תמונה <strong>אחת</strong> ברזולוציה נמוכה (<bdi dir="ltr">LR</bdi>).</dd>
+<dt><a href="rn-sr.html"><bdi dir="ltr">Bicubic</bdi></a></dt><dd>הגדלה קלאסית שמחשבת כל פיקסל חדש מ-16 שכנים (<span class="ltr">4×4</span>). שומרת על הצבעים והמבנה הגס, אבל מטשטשת קצוות.</dd>
+<dt><a href="rn-sr.html">שארית (<bdi dir="ltr">Residual</bdi>)</a></dt><dd>ההפרש בין התמונה החדה לבין הגדלת ה-<bdi dir="ltr">Bicubic</bdi>. כמעט כולה אפס, חוץ מהקצוות והפרטים הקטנים.</dd>
+<dt><a href="rn-sr.html">בעיה לא מוצגת היטב (<bdi dir="ltr">Ill-posed</bdi>)</a></dt><dd>בעיה שאין לה פתרון יחיד: הרבה תמונות <bdi dir="ltr">HR</bdi> שונות נותנות בדיוק אותה תמונת <bdi dir="ltr">LR</bdi>.</dd>
+<dt><a href="rn-degrade.html">בעיית ההתדרדרות (<bdi dir="ltr">Degradation</bdi>)</a></dt><dd>רשת עמוקה יותר מגיעה לשגיאה גבוהה יותר <strong>גם על סט האימון</strong>. זה כשל של <span class="gt" tabindex="0" data-tip="חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.">האופטימיזציה</span>, ולא של <span class="gt" tabindex="0" data-tip="היכולת של המודל לעבוד טוב על דוגמאות שלא ראה באימון.">ההכללה</span>.</dd>
+<dt><a href="rn-degrade.html"><bdi dir="ltr">Overfitting</bdi></a></dt><dd>שגיאת אימון נמוכה מאוד ושגיאת בדיקה גבוהה: המודל שינן את דוגמאות האימון.</dd>
+<dt><a href="rn-degrade.html">מיפוי זהות (<bdi dir="ltr">Identity</bdi>)</a></dt><dd>שכבה שמוציאה בדיוק את מה שנכנס: <span class="ltr">H(z) = z</span>.</dd>
+<dt><a href="rn-degrade.html"><bdi dir="ltr">CIFAR-10</bdi></a></dt><dd>מאגר תמונות קטנות (<span class="ltr">32×32</span>) ב-10 קטגוריות. זול לחישוב, ולכן משמש לניסויים מהירים.</dd>
+<dt><a href="rn-block.html">בלוק <bdi dir="ltr">Residual</bdi></a></dt><dd>כמה שכבות (בדרך כלל שתי קונבולוציות <span class="ltr">3×3</span>) שהקלט שלהן מתווסף לפלט שלהן: <span class="ltr">y = F(x) + x</span>.</dd>
+<dt><a href="rn-block.html">קישור דילוג (<bdi dir="ltr">Skip Connection</bdi>)</a></dt><dd>המסלול שבו <bdi dir="ltr">x</bdi> ״מדלג״ מעל השכבות ומגיע ישר לחיבור. נקרא גם <bdi dir="ltr">Identity Shortcut</bdi>.</dd>
+<dt><a href="rn-block.html">פונקציית השארית <span class="ltr">F(x)</span></a></dt><dd>מה שהשכבות בתוך הבלוק מחשבות: ההפרש בין הפלט הרצוי לקלט.</dd>
+<dt><a href="rn-math.html">יעקוביאן</a></dt><dd>מטריצת הנגזרות של פלט שכבה לפי הקלט שלה, <span class="ltr">∂hᵢ₊₁/∂hᵢ</span>. <span class="gt" tabindex="0" data-tip="הנגזרת של הרכבת פונקציות היא מכפלת הנגזרות שלהן.">בכלל השרשרת</span> מכפילים אותן.</dd>
+<dt><a href="rn-math.html"><bdi dir="ltr">Gradient Highway</bdi></a></dt><dd>האיבר ״1״ בנגזרת של <bdi dir="ltr">ResNet</bdi>, שמעביר את הגרדיאנט מהסוף לכל שכבה מוקדמת בלי לעבור דרך משקלים.</dd>
+<dt><a href="rn-math.html">משטח ההפסד</a></dt><dd>גרף ה-<bdi dir="ltr">loss</bdi> כפונקציה של המשקלים. ככל שהוא חלק יותר, קל יותר ל-<bdi dir="ltr">SGD</bdi> להגיע למינימום.</dd>
+<dt><a href="rn-math.html">אורך מסלול אפקטיבי</a></dt><dd>מספר הבלוקים שמסלול טיפוסי מהקלט לפלט באמת עובר בהם, כשבכל בלוק אפשר לעבור דרך <bdi dir="ltr">F</bdi> או לדלג.</dd>
+<dt><a href="rn-arch.html"><bdi dir="ltr">Projection Shortcut</bdi></a></dt><dd>קונבולוציה <span class="ltr">1×1</span> (לפעמים עם <span class="ltr">stride = 2</span>) על מסלול הדילוג, שמתאימה את <bdi dir="ltr">x</bdi> לממדים של <span class="ltr">F(x)</span>.</dd>
+<dt><a href="rn-arch.html"><bdi dir="ltr">Basic Block</bdi></a></dt><dd>שתי קונבולוציות <span class="ltr">3×3</span>. משמש ב-<bdi dir="ltr">ResNet-18/34</bdi> וברשתות <bdi dir="ltr">SR</bdi>.</dd>
+<dt><a href="rn-arch.html"><bdi dir="ltr">Bottleneck Block</bdi></a></dt><dd>שלוש קונבולוציות: <span class="ltr">1×1</span> שמצמצמת ערוצים פי 4, <span class="ltr">3×3</span> על המעט ערוצים, ו-<span class="ltr">1×1</span> שמרחיבה בחזרה. משמש ב-<bdi dir="ltr">ResNet-50/101/152</bdi>.</dd>
+<dt><a href="rn-arch.html"><bdi dir="ltr">Stage</bdi></a></dt><dd>קבוצת בלוקים באותה רזולוציה. בין שלבים הרזולוציה יורדת פי 2 ומספר הערוצים מוכפל.</dd>
+<dt><a href="rn-variants.html"><bdi dir="ltr">Pre-Activation</bdi></a></dt><dd>בלוק שבו <bdi dir="ltr">BN</bdi> ו-<bdi dir="ltr">ReLU</bdi> באים <strong>לפני</strong> כל קונבולוציה, ואין <bdi dir="ltr">ReLU</bdi> אחרי החיבור. מסלול הדילוג נשאר נקי לגמרי.</dd>
+<dt><a href="rn-variants.html"><bdi dir="ltr">Cardinality</bdi></a></dt><dd>מספר הענפים המקבילים הזהים בבלוק (ב-<bdi dir="ltr">ResNeXt</bdi>). ממומש כ-<bdi dir="ltr">grouped convolution</bdi>.</dd>
+<dt><a href="rn-variants.html">קשב ערוצים (<bdi dir="ltr">Channel Attention</bdi>)</a></dt><dd>משקל נלמד בין 0 ל-1 לכל ערוץ, שמחושב מכל התמונה ומדגיש את הערוצים החשובים.</dd>
+<dt><a href="rn-variants.html"><bdi dir="ltr">Stochastic Depth</bdi></a></dt><dd>באימון מדלגים באקראי על בלוקים שלמים. נקרא היום <bdi dir="ltr">DropPath</bdi>.</dd>
+<dt><a href="rn-srnets.html"><bdi dir="ltr">Early / Late Upsampling</bdi></a></dt><dd>האם מגדילים את התמונה לפני הרשת (כל השכבות עובדות ברזולוציה גבוהה) או בסופה (השכבות עובדות במרחב ה-<bdi dir="ltr">LR</bdi> הקטן).</dd>
+<dt><a href="rn-srnets.html"><bdi dir="ltr">PixelShuffle</bdi></a></dt><dd>פעולה בלי פרמטרים שמסדרת מחדש טנסור <span class="ltr">(C·r², H, W)</span> לטנסור <span class="ltr">(C, r·H, r·W)</span>. כל <bdi dir="ltr">r</bdi>² ערוצים הופכים לבלוק <span class="ltr">r×r</span> של פיקסלים.</dd>
+<dt><a href="rn-srnets.html"><bdi dir="ltr">Checkerboard Artifacts</bdi></a></dt><dd>דפוס ״לוח שחמט״ שקונבולוציה משוחלפת יוצרת כשגודל הגרעין לא מתחלק ב-<span class="gt" tabindex="0" data-tip="בכמה פיקסלים זז החלון בכל צעד.">stride</span>.</dd>
+<dt><a href="rn-srnets.html"><bdi dir="ltr">Residual Scaling</bdi></a></dt><dd>כפל השארית בקבוע קטן, בדרך כלל 0.1, לפני החיבור: <span class="ltr">y = x + 0.1·F(x)</span>.</dd>
+<dt><a href="rn-loss.html">PSNR</a></dt><dd><bdi dir="ltr">Peak Signal-to-Noise Ratio</bdi>: יחס בין הערך המקסימלי לשגיאה הריבועית הממוצעת, בדציבלים (<bdi dir="ltr">dB</bdi>). גבוה יותר = קרוב יותר פיקסל-פיקסל.</dd>
+<dt><a href="rn-loss.html">SSIM</a></dt><dd><bdi dir="ltr">Structural Similarity</bdi>: דמיון מבני (בהירות, קונטרסט ומבנה) בחלונות מקומיים, בטווח <span class="ltr">[0, 1]</span>. מתואם יותר עם העין האנושית.</dd>
+<dt><a href="rn-loss.html"><bdi dir="ltr">Perceptual Loss</bdi></a></dt><dd>מרחק בין מפות פיצ׳רים של רשת <bdi dir="ltr">VGG</bdi> קפואה, במקום בין פיקסלים.</dd>
+<dt><a href="rn-loss.html"><bdi dir="ltr">Regression to the Mean</bdi></a></dt><dd>כשיש כמה תשובות סבירות, הפסד פיקסלים דוחף את המודל לממוצע שלהן, והממוצע מטושטש.</dd>
+<dt><a href="rn-code.html"><code class="nw">nn.Sequential()</code> ריק</a></dt><dd>מודול שמחזיר את הקלט כמו שהוא. משמש כמסלול דילוג של זהות.</dd>
+<dt><a href="rn-code.html"><code class="nw">register_buffer</code></a></dt><dd>טנסור ששייך למודל ועובר איתו ל-<bdi dir="ltr">GPU</bdi>, אבל הוא לא פרמטר נלמד.</dd>
+<dt><a href="rn-code.html"><code class="nw">inplace=True</code></a></dt><dd>פעולה שדורסת את הטנסור עצמו במקום ליצור חדש. חוסכת זיכרון, אבל מסוכנת אם צריך את הערך המקורי אחר כך.</dd>
+</dl></div>
+</section>
+
+<div class="pager"><a class="prev" href="rn-code.html"><span>הקודם</span>16.9 · <bdi dir="ltr">ResNet</bdi> ו-<bdi dir="ltr">SR</bdi> בקוד</a><a class="next" href="summary.html"><span>הבא</span>📚 סיכום כללי: נוסחאות ומילון</a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>

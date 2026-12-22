@@ -451,3 +451,4 @@ figure.chartfig{margin:16px 0}
 .chart .hit:hover{fill:rgba(28,25,23,.12)}
 @media (max-width:560px){.wrap table.unit td:first-child{white-space:normal}}
 @media (max-width:600px){.wrap .tbl.nums table{width:100%}.wrap .tbl.nums td,.wrap .tbl.nums th{white-space:nowrap;padding:6px 3px;font-size:11.5px}.wrap .tbl.nums th{white-space:normal}}
+@media (max-width:600px){.wrap table.unit td:first-child{width:42%;word-break:normal;overflow-wrap:normal;hyphens:none}}

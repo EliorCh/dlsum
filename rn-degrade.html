@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>16.2 · בעיית ההתדרדרות — סיכום למידה עמוקה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="katex/katex.min.css">
+<style>.katex{direction: ltr !important}</style>
+<link rel="stylesheet" href="guide.css?v=c6ea4edd">
+<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<style id="learn-template">:root{--defc:var(--hyp)}
+.hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
+.box.def{border-inline-start-color:var(--hyp)}
+.box.def h4{color:var(--hyp)} .box.def h4::before{content:"📘 "}
+.box.summary{border-inline-start-color:var(--dat)}
+.box.summary h4{color:var(--dat)} .box.summary h4::before{content:"📌 "}
+dl.defs{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+dl.defs dt{font-weight:800;color:var(--defc);white-space:nowrap}
+dl.defs dd{margin:0;min-width:0}
+@media (max-width:640px){dl.defs{grid-template-columns:1fr}dl.defs dt{white-space:normal}dl.defs dd{margin-bottom:6px}}
+details.ctx{margin:10px 0 18px;border:1px dashed var(--line);border-radius:10px;padding:8px 14px;color:var(--muted);font-size:.95em}
+details.ctx summary{cursor:pointer;font-weight:700;list-style:none}
+details.ctx summary::-webkit-details-marker{display:none}
+details.ctx summary::before{content:"◂ ";display:inline-block;transition:transform .15s}
+details.ctx[open] summary::before{transform:rotate(-90deg)}
+details.ctx[open]{color:inherit}
+details.ctx p{margin:.5em 0}
+.box.summary li{margin:.3em 0}
+.subnav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.subnav a{font-size:14px;padding:3px 10px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--muted);background:var(--surface)}
+.subnav a.here{color:#fff;background:var(--defc);border-color:var(--defc)}
+.fline.mathl{display:block;direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"JetBrains Mono",monospace;margin:10px 0;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table.unit td:first-child{white-space:nowrap;font-weight:700}
+</style>
+</head>
+<body class="chapter pg-resnet">
+<div class="layout">
+<main>
+<header class="chap"><div class="chapmid"><div class="chapnum">פרק <bdi dir="ltr">16 · ResNet</bdi> ו-<bdi dir="ltr">Super-Resolution</bdi> · חלק 2 מתוך 9</div><div class="chaptitle">בעיית ההתדרדרות: למה עמוק יותר נכשל</div></div></header>
+<div class="wrap">
+<p class="hook">בין 2012 ל-2014 כל רשת עמוקה יותר ניצחה את הקודמת. אז למה לא לקחת 50 או 100 שכבות? ב-2015 גילו שמעבר לעומק מסוים הרשת נהיית <strong>גרועה יותר</strong>, ולא בגלל <span class="gt" tabindex="0" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.">overfitting</span>. לתופעה הזו קוראים בעיית ההתדרדרות, והיא הסיבה שהמציאו את <span class="gt" tabindex="0" data-tip="רשת קונבולוציה של 18 שכבות שאומנה מראש על ImageNet.">ResNet</span>.</p>
+<div class="box def"><h4>הגדרות</h4><dl class="defs">
+<dt>בעיית ההתדרדרות (<bdi dir="ltr">Degradation</bdi>)</dt><dd>רשת עמוקה יותר מגיעה לשגיאה גבוהה יותר <strong>גם על סט האימון</strong>. זה כשל של <span class="gt" tabindex="0" data-tip="חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.">האופטימיזציה</span>, ולא של <span class="gt" tabindex="0" data-tip="היכולת של המודל לעבוד טוב על דוגמאות שלא ראה באימון.">ההכללה</span>.</dd>
+<dt><bdi dir="ltr">Overfitting</bdi></dt><dd>שגיאת אימון נמוכה מאוד ושגיאת בדיקה גבוהה: המודל שינן את דוגמאות האימון.</dd>
+<dt>מיפוי זהות (<bdi dir="ltr">Identity</bdi>)</dt><dd>שכבה שמוציאה בדיוק את מה שנכנס: <span class="ltr">H(z) = z</span>.</dd>
+<dt><bdi dir="ltr">CIFAR-10</bdi></dt><dd>מאגר תמונות קטנות (<span class="ltr">32×32</span>) ב-10 קטגוריות. זול לחישוב, ולכן משמש לניסויים מהירים.</dd>
+</dl></div>
+<details class="ctx"><summary>📅 מהקורס: הרצאה 16.12 · שקפים 14–19</summary><p>החלק הזה הוצג בכיתה במלואו. המרצה התעכב על ההבחנה בין התדרדרות ל-<bdi dir="ltr">overfitting</bdi>, ועל ניסוי שכבות הזהות.</p></details>
+
+<section id="rn-degrade-top">
+<h3 id="race">המרוץ לעומק (<span class="ltr">2012–2015</span>)</h3>
+<div class="tbl"><table>
+<tr><th>שנה</th><th>רשת</th><th>עומק</th><th>מה הוכיחה</th></tr>
+<tr><td>2012</td><td><bdi dir="ltr">AlexNet</bdi></td><td>8 שכבות</td><td><span class="gt" tabindex="0" data-tip="רשת קונבולוציה: סורקת את התמונה עם מסננים קטנים. מתאימה לתמונות.">CNN</span> על <span class="gt" tabindex="0" data-tip="מעבד גרפי: מריץ אלפי חישובים במקביל, ולכן מאיץ אימון של רשתות.">GPU</span> מנצחת ב-<bdi dir="ltr">ImageNet</bdi> (שגיאת <bdi dir="ltr">top-5</bdi> של <bdi dir="ltr">16.4%</bdi>)</td></tr>
+<tr><td>2014</td><td><bdi dir="ltr">VGGNet</bdi></td><td><span class="ltr">16–19</span> שכבות</td><td>ערימה עמוקה של פילטרים <span class="ltr">3×3</span> משפרת את <span class="gt" tabindex="0" data-tip="הדרך שבה הופכים את הבעיה למספרים: מה בדיוק נכנס למודל ומה יוצא ממנו.">הייצוג</span></td></tr>
+<tr><td>2014</td><td><bdi dir="ltr">GoogLeNet</bdi></td><td>22 שכבות</td><td>ענפים בכמה גדלים במקביל. נזקקה למסווגי עזר כדי <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">שהגרדיאנט</span> יגיע להתחלה</td></tr>
+</table></div>
+<p>השאלה של 2015: אם עומק עוזר, למה לא פשוט לערום 50 או 100 שכבות של <bdi dir="ltr">Conv + BN + ReLU</bdi>? היה מספיק דאטה ומספיק <bdi dir="ltr">GPU</bdi>, ובכל זאת רשתות של יותר מ-20 שכבות נכשלו באימון.</p>
+<div class="box lect"><h4>המרצה ב-16.12: מ-<bdi dir="ltr">2 GPU</bdi> ל-5,000</h4><p>על <bdi dir="ltr">AlexNet</bdi>: ״הם השתמשו בשני מחשבים, על כל אחד שמו <bdi dir="ltr">GPU</bdi>... וזה היה מהפכה באותם זמנים״. היום מדברים על אלפי <bdi dir="ltr">GPU</bdi> שעובדים יחד. השאלה הגדולה ב-2015 הייתה ״למה לא להמשיך לחמישים ומאה שכבות?״</p></div>
+
+<h3 id="phenomenon">התופעה: עמוק יותר, גרוע יותר</h3>
+<p>בניסוי של <bdi dir="ltr">He et al.</bdi> על <bdi dir="ltr">CIFAR-10</bdi> אימנו רשתות רגילות (בלי קישורי דילוג) בעומק 20, 32, 44 ו-56 שכבות. ככל שהעומק גדל, <strong>גם שגיאת האימון וגם שגיאת הבדיקה עלו</strong>. רשת של 56 שכבות הגיעה לשגיאת אימון גבוהה פי 2 מרשת של 20.</p>
+<p>למה זה מפתיע? לרשת של 56 שכבות יש הרבה יותר פרמטרים. אם בכלל, היינו מצפים שהיא תשנן את סט האימון ותגיע שם לשגיאה <strong>נמוכה יותר</strong>.</p>
+
+<h3 id="vs-overfit">התדרדרות מול <bdi dir="ltr">overfitting</bdi> (שקף 16)</h3>
+<div class="tbl"><table>
+<tr><th>מאפיין</th><th>בעיית התדרדרות</th><th>Overfitting</th></tr>
+<tr><td>שגיאת אימון</td><td>גבוהה. גרועה יותר מרשת רדודה</td><td>נמוכה מאוד. המודל משנן</td></tr>
+<tr><td>שגיאת בדיקה</td><td>גבוהה, יחד עם שגיאת האימון</td><td>גבוהה. פער גדול מהאימון</td></tr>
+<tr><td>הסיבה</td><td>קושי <span class="gt" tabindex="0" data-tip="חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.">באופטימיזציה</span> ודעיכת גרדיאנטים</td><td>יותר מדי קיבולת ביחס לדאטה</td></tr>
+<tr><td>הפתרון</td><td>שינוי <span class="gt" tabindex="0" data-tip="צורת החיבור של הנוירונים והשכבות ברשת.">בארכיטקטורה</span>: קישורי דילוג (<span class="gt" tabindex="0" data-tip="רשת קונבולוציה של 18 שכבות שאומנה מראש על ImageNet.">ResNet</span>)</td><td><bdi dir="ltr">Dropout, Weight Decay, Augmentation</bdi></td></tr>
+</table></div>
+<div class="box rule"><h4>איך מבחינים ביניהן</h4><p>מסתכלים על <strong>שגיאת האימון</strong>. אם היא נמוכה והבדיקה גבוהה, זה <span class="gt" tabindex="0" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.">overfitting</span>. אם גם האימון גבוה, וגבוה יותר מרשת רדודה, זו התדרדרות. לפי השקף, זו ״שאלה <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">קלאסית</span> בראיונות עבודה ובמבחנים״.</p></div>
+<div class="box lect"><h4>המרצה ב-16.12: ״זה לא <bdi dir="ltr">overfitting</bdi>״</h4><p>״מישהו יכול להגיד... אולי אתה עושה <bdi dir="ltr">overfitting</bdi>. אבל לא... כי מה שאני מציג פה זה על ה-<bdi dir="ltr">training</bdi>.״ ובהמשך: כשמוסיפים שכבות הרשת חזקה יותר, ועם אותו דאטה היא אמורה להצליח ״לזכור בעל פה מה שראית ולתת מאה אחוז על <bdi dir="ltr">training</bdi>״. כאן הבעיה היא על האימון עצמו, ולכן זה לא <bdi dir="ltr">overfitting</bdi>.</p></div>
+
+<div class="ex"><div class="q"><b>אבחנה מעקומות</b>אימנו שתי רשתות עמוקות על אותו מאגר. אחרי 100 <span class="gt" tabindex="0" data-tip="מעבר אחד על כל הדאטה בלולאת האימון.">אפוקים</span>:
+<div class="tbl"><table>
+<tr><th>רשת</th><th>שגיאת אימון</th><th>שגיאת בדיקה</th></tr>
+<tr><td><bdi dir="ltr">A, 20</bdi> שכבות</td><td><bdi dir="ltr">6%</bdi></td><td><bdi dir="ltr">9%</bdi></td></tr>
+<tr><td><bdi dir="ltr">B, 56</bdi> שכבות</td><td><bdi dir="ltr">13%</bdi></td><td><bdi dir="ltr">15%</bdi></td></tr>
+<tr><td><bdi dir="ltr">C, 56</bdi> שכבות, דאטה קטן פי 10</td><td><bdi dir="ltr">0.5%</bdi></td><td><bdi dir="ltr">24%</bdi></td></tr>
+</table></div>
+מה הבעיה של רשת <bdi dir="ltr">B</bdi>, ומה הבעיה של רשת <bdi dir="ltr">C</bdi>? מה הייתם עושים בכל מקרה?</div>
+<details class="sol"><summary>פתרון מלא</summary><div class="ans">
+<p><strong>רשת <bdi dir="ltr">B</bdi>:</strong> שגיאת האימון שלה (<bdi dir="ltr">13%</bdi>) גבוהה יותר משל רשת <bdi dir="ltr">A</bdi> (<bdi dir="ltr">6%</bdi>), למרות שיש לה יותר שכבות ויותר פרמטרים. הפער בין אימון לבדיקה קטן:</p>
+<div class="fx math" data-k="0"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>15</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>13</mn><mi mathvariant="normal">%</mi><mo>=</mo><mn>2</mn><mi mathvariant="normal">%</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 15\% - 13\% = 2\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord"><bdi dir="ltr">15%</bdi></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><bdi dir="ltr">13%</bdi></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><bdi dir="ltr">2%</bdi></span></span></span></span></div>
+<p>כלומר היא לא משננת. היא פשוט לא מצליחה ללמוד. זו בעיית התדרדרות. הפתרון: קישורי דילוג (<bdi dir="ltr">ResNet</bdi>). <span class="gt" tabindex="0" data-tip="באימון מאפס באקראי חלק מהנוירונים, כדי שהרשת לא תסתמך על נוירון אחד. עוזר נגד overfitting.">Dropout</span> לא יעזור, כי הוא מקשה עוד יותר על האימון.</p>
+<p><strong>רשת <bdi dir="ltr">C</bdi>:</strong> שגיאת האימון כמעט אפס, ושגיאת הבדיקה גבוהה מאוד. הפער:</p>
+<div class="fx math" data-k="1"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>24</mn><mi mathvariant="normal">%</mi><mo>−</mo><mn>0.5</mn><mi mathvariant="normal">%</mi><mo>=</mo><mn>23.5</mn><mi mathvariant="normal">%</mi></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 24\% - 0.5\% = 23.5\%</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.0833em;"></span><span class="mord"><bdi dir="ltr">24%</bdi></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><bdi dir="ltr">0.5%</bdi></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8056em;vertical-align:-0.0556em;"></span><span class="mord"><bdi dir="ltr">23.5%</bdi></span></span></span></span></div>
+<p>זה <bdi dir="ltr">overfitting</bdi>: המודל שינן את הדאטה הקטן. הפתרון: יותר דאטה או <bdi dir="ltr">augmentation</bdi>, <bdi dir="ltr">Dropout</bdi> ו-<bdi dir="ltr">Weight Decay</bdi> (ראו <a href="train-reg.html">15.1</a>).</p>
+</div></details></div>
+
+<h3 id="identity-paradox">ניסוי המחשבה: פרדוקס הזהות (שקף 17)</h3>
+<p>הוכחה שרשת עמוקה <strong>יכולה</strong> להיות טובה לפחות כמו רדודה:</p>
+<ol>
+<li>לוקחים רשת מאומנת של 20 שכבות. השגיאה שלה <bdi dir="ltr">8.2%</bdi>.</li>
+<li>מוסיפים מעליה 36 שכבות שכל אחת מהן היא זהות, <span class="ltr">H(z) = z</span>. מקבלים רשת של 56 שכבות.</li>
+<li>הרשת החדשה מוציאה בדיוק את מה שהרשת המקורית הוציאה. השגיאה שלה <bdi dir="ltr">8.2%</bdi>.</li>
+</ol>
+<div class="fx math" data-k="2"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle scriptlevel="0" displaystyle="true"><mn>20</mn><mo>+</mo><mn>36</mn><mo>=</mo><mn>56</mn></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle 20 + 36 = 56</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">36</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">56</span></span></span></span></div>
+<p>כלומר <strong>קיים</strong> פתרון של רשת 56 השכבות עם שגיאה של <bdi dir="ltr">8.2%</bdi>. ובכל זאת, כשמאמנים רשת של 56 שכבות עם <span class="gt" tabindex="0" data-tip="Stochastic Gradient Descent: צעד gradient descent לפי דוגמה אחת או אצווה קטנה, ולא לפי כל הדאטה.">SGD</span>, היא נתקעת על <bdi dir="ltr">15.2%</bdi>. אז הבעיה היא לא שהרשת לא <strong>מסוגלת</strong> לייצג פתרון טוב (כושר ביטוי), אלא שהאופטימיזציה לא <strong>מוצאת</strong> אותו.</p>
+<div class="box lect"><h4>המרצה ב-16.12: הניסוי</h4><p>המרצה תיאר את הניסוי כך: לרשת של 20 שכבות ״הוספנו... 32 אקסטרה <bdi dir="ltr">layers</bdi> שבהם... ממש ה-<bdi dir="ltr">identity</bdi>״, השגיאה הייתה 8, ובעומק 56 היא ״עלתה אפילו ל-15.2״. בשקף המספרים הם 20 ועוד <strong>36</strong> שכבות, כי <span class="ltr">20 + 36 = 56</span>, ושגיאה התחלתית של <bdi dir="ltr">8.2%</bdi>.</p><p>הוא גם הדגיש שהזהות היא ״הכי קל ללמוד... ובכל זאת היה לו קשה כשאתה העמקת״.</p></div>
+
+<h3 id="why-sgd-fails">למה <bdi dir="ltr">SGD</bdi> לא מצליח ללמוד זהות (שקף 18)</h3>
+<ul>
+<li><strong>הרכבה של טרנספורמציות לא-ליניאריות.</strong> כל שכבה מחשבת <span class="ltr">ReLU(BN(W·x + b))</span>. כדי לקבל בדיוק <bdi dir="ltr">x</bdi> בחזרה, צריך שילוב מדויק ומתואם של <bdi dir="ltr">W, b</bdi> ופרמטרי ה-<bdi dir="ltr">BN</bdi>.</li>
+<li><strong><span class="gt" tabindex="0" data-tip="הפונקציה max(0, z): מאפסת ערכים שליליים ומשאירה חיוביים כמו שהם.">ReLU</span> מאבד מידע.</strong> בכל שכבה בערך חצי מהאקטיבציות מתאפסות. אחרי 30 חיתוכים כאלה כמעט בלתי אפשרי לשחזר את הווקטור המקורי.</li>
+<li><strong>תלות בין השכבות.</strong> כדי ששכבה 50 תלמד זהות, צריך ששכבות 1 עד 49 לא עיוותו את הייצוג בדרך.</li>
+</ul>
+<div class="box lect"><h4>המרצה ב-16.12: שתי סיבות</h4><p>המרצה שאל את הכיתה למה זה קורה, ונתן שתי סיבות:</p>
+<ol>
+<li><strong>דעיכת הגרדיאנט.</strong> ״<span class="gt" tabindex="0" data-tip="הנגזרת של הרכבת פונקציות היא מכפלת הנגזרות שלהן.">הכלל השרשרת</span> זה להכפיל, להכפיל... במספרים מאוד קטנים זה ילך ויהיה אפס״. גרדיאנט מתפוצץ הוא ״באמת אותה בעיה״ בכיוון ההפוך.</li>
+<li><strong><span class="gt" tabindex="0" data-tip="סטייה אקראית בדאטה שאינה חלק מהתבנית שרוצים ללמוד.">רעש</span> באמצע.</strong> השכבות שנוספו מתחילות ממשקלים אקראיים, ולכן ״יש לך באמצע הרבה הרבה רעש... וזה תופס את מרבית הלמידה... ואתה הולך לאיבוד שם״.</li>
+</ol>
+<p>הוא הזכיר גם את <bdi dir="ltr">ReLU</bdi>: אם האות שצריך לשחזר הוא סינוס, החלק השלילי שלו נמחק, ״ולכן הוא מקלקל״.</p></div>
+<p>התובנה של <bdi dir="ltr">Kaiming He</bdi>: אם הזהות היא נקודת המוצא הטבעית, בואו ניתן אותה לרשת בחינם, כחיבור קבוע <span class="ltr">+ x</span>, ונאמן רק את מה שצריך להוסיף לה. השקף משווה את זה לצינור: במקום לבקש מהרשת לבנות צינור מים מאפס בלי שידלוף, שמים צינור ראשי פתוח ונותנים לשכבות ״להוסיף תבלינים בדרך״.</p>
+<div class="box tip"><h4>ו-<bdi dir="ltr">BatchNorm</bdi> לא פתר את זה?</h4><p>לפי שקף 4, עד 2015 חשבו ש-<bdi dir="ltr">BatchNorm</bdi> פתר את בעיית הרשתות העמוקות. הוא באמת מייצב את ההתפלגויות ומאפשר קצב למידה גבוה יותר (ראו <a href="train-norm.html">15.2</a>), וזה עזר לרשתות של <span class="ltr">15–20</span> שכבות. אבל הניסוי למעלה נעשה <strong>עם</strong> <bdi dir="ltr">BN</bdi>, והתדרדרות עדיין הופיעה. המרצה: ״מה שפתר את זה סופית זה ה-<bdi dir="ltr">ResNet</bdi>״.</p></div>
+</section>
+
+<div class="box summary"><h4>סיכום החלק</h4><ul>
+<li>ברשת רגילה, מעבר ל-20 שכבות בערך, גם שגיאת האימון עולה עם העומק. זו בעיית ההתדרדרות.</li>
+<li>זה לא <span class="gt" tabindex="0" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות.">overfitting</span>, כי הבעיה מופיעה כבר על סט האימון. מבחינים לפי שגיאת האימון.</li>
+<li>ניסוי הזהות: 20 שכבות מאומנות ועוד 36 שכבות זהות נותנות <bdi dir="ltr">8.2%</bdi>, אבל <span class="gt" tabindex="0" data-tip="Stochastic Gradient Descent: צעד gradient descent לפי דוגמה אחת או אצווה קטנה, ולא לפי כל הדאטה.">SGD</span> על 56 שכבות נעצר ב-<bdi dir="ltr">15.2%</bdi>. הפתרון קיים, <span class="gt" tabindex="0" data-tip="חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.">והאופטימיזציה</span> לא מוצאת אותו.</li>
+<li>הסיבות: דעיכת <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">גרדיאנטים</span>, <span class="gt" tabindex="0" data-tip="הפונקציה max(0, z): מאפסת ערכים שליליים ומשאירה חיוביים כמו שהם.">ReLU</span> שמוחק מידע ותלות בין השכבות. הפתרון: לתת לרשת את הזהות בחינם, דרך חיבור <span class="ltr">+ x</span>.</li>
+</ul></div>
+
+<div class="pager"><a class="prev" href="rn-sr.html"><span>הקודם</span>16.1 · <bdi dir="ltr">Super-Resolution</bdi> ולמידת שארית</a><a class="next" href="rn-block.html"><span>הבא</span>16.3 · בלוק ה-<bdi dir="ltr">Residual</bdi></a></div>
+</div>
+</main>
+</div>
+<script src="guide.js?v=2c214241"></script>
+</body>
+</html>
