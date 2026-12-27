@@ -42,31 +42,25 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <main>
 <header class="chap"><div class="chapmid"><div class="chapnum">סיכום יחידה · פרקים 1–5</div><div class="chaptitle">מה היה לנו: יסודות הלמידה</div></div></header>
 <div class="wrap">
-<p class="hook">כל פרקי היסודות בעמוד אחד: שורה תחתונה לכל פרק, הכללים שחייבים לזכור, ומילון של כל ההגדרות.</p>
-
+<p class="hook">משפט אחד על כל פרק, הכללים שחייבים לזכור, ומילון של כל המושגים ביחידה.</p>
 <section id="unit">
 <h2 id="map">🗺️ מפת היחידה</h2>
 <div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
-<tr><td><a href="basics.html">1.1 · ארבעת הרכיבים ומושגים</a></td><td>כל תרגיל בנוי מדאטהסט, משפחת היפותזות, פונקציית טעות ואופטימיזציה.</td></tr>
-<tr><td><a href="method.html">1.2 · ארבע תצוגות ושיטת 7 הצעדים</a></td><td>ארבע תצוגות של אותו מודל, ושבעה צעדים קבועים מהייצוג ועד ההערכה.</td></tr>
-<tr><td><a href="neuron.html">2.1 · הפרספטרון</a></td><td>נוירון הוא סכום משוקלל ועוד הטיה, דרך פונקציית הפעלה. פרספטרון משתמש ב-<bdi dir="ltr">sign</bdi>.</td></tr>
-<tr><td><a href="network.html">2.2 · מרגרסיה לוגיסטית לרשת</a></td><td>סיגמואיד נותן הסתברות. כמה נוירונים מפרידים אזורים מורכבים, ובלי אקטיבציה הם קורסים לשכבה לינארית אחת.</td></tr>
-<tr><td><a href="data.html">3.1 · הכללה ורגולריזציה</a></td><td>מודלים פשוטים מדי לא לומדים, מסובכים מדי משננים. רגולריזציה ו-<bdi dir="ltr">validation</bdi> עוזרים לבחור.</td></tr>
-<tr><td><a href="representation.html">3.2 · ייצוג</a></td><td>טקסט ← טוקנים ← <bdi dir="ltr">embeddings</bdi>. הייצוג קובע מה המודל יכול ללמוד.</td></tr>
-<tr><td><a href="fastai.html">4.1 · צינור <bdi dir="ltr">fastai</bdi> מלא</a></td><td>בטבלה בודקים <bdi dir="ltr">train_loss, valid_loss</bdi> ו-<bdi dir="ltr">error_rate</bdi>. הסדר:<span class="fline mathl">DataBlock → Learner → fine_tune</span></td></tr>
-<tr><td><a href="datablock.html">4.2 · <bdi dir="ltr">DataBlock, Learners</bdi> ותרגיל 1</a></td><td><bdi dir="ltr">DataBlock</bdi> מגדיר קלט, תגית ופיצול. אפשר להחליף ארכיטקטורה, ויצירתיות בייצוג פותרת בעיות.</td></tr>
-<tr><td><a href="scratch.html">5.1 · רגרסיה ממאפס</a></td><td>נוירון לינארי, <bdi dir="ltr">MSE</bdi> ו-<bdi dir="ltr">gradient descent</bdi>. בלי נרמול צריך <bdi dir="ltr">lr</bdi> זעיר, וגרף ה-<bdi dir="ltr">Loss</bdi> מאבחן את <bdi dir="ltr">lr</bdi>.</td></tr>
-<tr><td><a href="cls.html">5.2 · סיווג בינארי</a></td><td>סיגמואיד נותן הסתברות. בודקים <bdi dir="ltr">accuracy</bdi> ומטריצת בלבול, ומאמתים גזירה מול <bdi dir="ltr">autograd</bdi>.</td></tr>
-<tr><td><a href="vectorize.html">5.3 · וקטוריזציה ו-<bdi dir="ltr">broadcasting</bdi></a></td><td>פעולות על מערך שלם במקום לולאות. <bdi dir="ltr">broadcasting</bdi> מיישר מימין, ונמנעים מווקטור בלי ממד שני.</td></tr>
+<tr><td><a href="basics.html">1.1 · ארבעת הרכיבים ומושגים</a></td><td>בכל תרגיל יש ארבעה רכיבים: נתונים, משפחת היפותזות, פונקציית טעות ואופטימיזציה.</td></tr>
+<tr><td><a href="method.html">1.2 · ארבע תצוגות ושיטת 7 הצעדים</a></td><td>אפשר לתאר כל מודל בארבע דרכים, ולפתור כל תרגיל באותם שבעה צעדים, מהייצוג ועד ההערכה.</td></tr>
+<tr><td><a href="neuron.html">2.1 · הפרספטרון</a></td><td>נוירון מחשב סכום משוקלל, מוסיף הטיה, ומעביר את התוצאה בפונקציית הפעלה. בפרספטרון זו <bdi dir="ltr">sign</bdi>.</td></tr>
+<tr><td><a href="network.html">2.2 · מרגרסיה לוגיסטית לרשת</a></td><td>סיגמואיד נותן הסתברות. כמה נוירונים יחד מפרידים אזורים מורכבים, אבל רק אם יש ביניהם פונקציית הפעלה.</td></tr>
+<tr><td><a href="data.html">3.1 · הכללה ורגולריזציה</a></td><td>מודל פשוט מדי לא לומד, ומודל גמיש מדי משנן. רגולריזציה ונתוני אימות עוזרים למצוא את האמצע.</td></tr>
+<tr><td><a href="representation.html">3.2 · ייצוג</a></td><td>מודל שפה מפרק טקסט לטוקנים, והופך כל טוקן לווקטור. הייצוג קובע מה המודל יכול ללמוד.</td></tr>
+<tr><td><a href="fastai.html">4.1 · צינור <bdi dir="ltr">fastai</bdi> מלא</a></td><td>ב-<bdi dir="ltr">fastai</bdi> מאמנים בשלושה צעדים: <span class="ltr" style="white-space:nowrap">DataBlock</span>, <span class="ltr" style="white-space:nowrap">Learner</span> ו-<span class="ltr" style="white-space:nowrap">fine_tune</span>. אחר כך משווים בין ההפסד באימון להפסד באימות.</td></tr>
+<tr><td><a href="datablock.html">4.2 · <bdi dir="ltr">DataBlock, Learners</bdi> ותרגיל 1</a></td><td><bdi dir="ltr">DataBlock</bdi> מגדיר מה הקלט, מה התווית ואיך מפצלים. אפשר להחליף מודל בלי לשנות את הנתונים.</td></tr>
+<tr><td><a href="scratch.html">5.1 · רגרסיה ממאפס</a></td><td>נוירון אחד לומד רגרסיה עם <bdi dir="ltr">MSE</bdi> ו-<bdi dir="ltr">gradient descent</bdi>. בלי נרמול צריך קצב למידה קטן מאוד.</td></tr>
+<tr><td><a href="cls.html">5.2 · סיווג בינארי</a></td><td>בסיווג לשתי מחלקות מוסיפים סיגמואיד. בודקים עם <bdi dir="ltr">accuracy</bdi> ומטריצת בלבול.</td></tr>
+<tr><td><a href="vectorize.html">5.3 · וקטוריזציה ו-<bdi dir="ltr">broadcasting</bdi></a></td><td>פעולה על מערך שלם מהירה מלולאה. ב-<bdi dir="ltr">broadcasting</bdi> משווים את הצורות מהסוף להתחלה.</td></tr>
 </table></div>
 <h2 id="rules">מה חייבים לזכור</h2>
-<div class="box summary"><h4>הכללים של היחידה</h4><ul>
-<li>כל תרגיל: דאטהסט, <span class="gt" tabindex="0" data-tip="כל הפונקציות שהמודל יכול לייצג: אותה נוסחה עם כל ערכי המשקולות האפשריים. האימון בוחר מתוכן פונקציה אחת.">משפחת היפותזות</span>, פונקציית טעות ואופטימיזציה.</li>
-<li>נוירון = סכום משוקלל ועוד הטיה, דרך <span class="gt" tabindex="0" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU.">פונקציית הפעלה</span>. בלי אקטיבציה, שכבות קורסות לשכבה לינארית אחת.</li>
-<li>צעד עדכון:<span class="fline mathl">w ← w − lr · ∂<span class="gt" tabindex="0" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין.">Loss</span>/∂<bdi dir="ltr">w</bdi></span></li>
-<li><bdi dir="ltr">Loss</bdi> מתפוצץ: <span class="gt" tabindex="0" data-tip="גודל הצעד בכל עדכון של המשקולות."><bdi dir="ltr">lr</bdi></span> גדול מדי. תכונות בסדרי גודל שונים: לנרמל.</li>
-<li>אימון על <bdi dir="ltr">train</bdi>, בחירה על <span class="gt" tabindex="0" data-tip="חלק מהדאטה שלא מאמנים עליו. בודקים עליו את המודל בזמן הפיתוח."><bdi dir="ltr">validation</bdi></span>, ובדיקה אחת על <bdi dir="ltr">test</bdi>.</li>
-</ul></div>
+<div class="kbox summary"><div class="kbox-h"><span>הכללים של היחידה</span></div><div class="kbox-b"><ul><li><strong>ארבעה רכיבים</strong> יש בכל תרגיל: נתונים, משפחת היפותזות, פונקציית טעות ואופטימיזציה.</li><li><strong>נוירון</strong> מחשב סכום משוקלל ועוד הטיה, ומעביר אותו בפונקציית הפעלה. בלי פונקציית הפעלה, כמה שכבות שקולות לשכבה אחת.</li><li><strong>בכל צעד</strong> מזיזים כל משקולת נגד הנגזרת שלה, כאן <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi></mrow><annotation encoding="application/x-tex">\eta</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span></span></span></span></span> הוא קצב הלמידה:<div class="fx math"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="true" scriptlevel="0"><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>η</mi><mtext> </mtext><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>w</mi></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">\displaystyle w \leftarrow w - \eta\,\frac{\partial L}{\partial w}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal" style="margin-right:0.0269em;">w</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.0556em;">∂</span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></div></li><li><strong>אם ההפסד מתפוצץ,</strong> קצב הלמידה גדול מדי. אם התכונות בסדרי גודל שונים, מנרמלים אותן.</li><li><strong>מאמנים</strong> על נתוני האימון, <strong>בוחרים מודל</strong> לפי נתוני האימות, ובודקים <strong>פעם אחת</strong> על נתוני הבדיקה.</li></ul></div></div>
+
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
 <div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
 <dt><a href="basics.html">למידת מכונה</a></dt><dd>המחשב לומד חוקיות מתוך דוגמאות, במקום שאדם יכתוב לו את החוקים.</dd>
@@ -125,7 +119,6 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="vectorize.html"><bdi dir="ltr">SIMD</bdi></a></dt><dd>הוראת מעבד שמבצעת אותה פעולה על כמה מספרים במקביל.</dd>
 </dl></div>
 </section>
-
 <div class="pager"><a class="prev" href="vectorize.html"><span>הקודם</span>5.3 · וקטוריזציה ו-broadcasting</a><a class="next" href="pytorch.html"><span>הבא</span>6.1 · טנזורים</a></div>
 </div>
 </main>
