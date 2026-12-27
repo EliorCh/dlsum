@@ -41,10 +41,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="layout">
 <script>(function(){var M={"cnn-arch-design-top": "cnn-arch-design", "structure": "cnn-arch-design", "cifar-cnn": "cnn-arch-design", "macs": "cnn-arch-design", "design": "cnn-arch-design"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 11 · שכבות וארכיטקטורה · חלק 1 מתוך 3</div><div class="chaptitle">אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chaprow"><div class="chapnum">פרק 11 · שכבות וארכיטקטורה · חלק 1 מתוך 3</div><p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-9.12 וב-16.12</p></div><div class="chaptitle">אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</div></div></header>
 <div class="wrap">
 <p class="hook">מה יש ברשת קונבולוציה חוץ מקונבולוציות, ואיך היא מגיעה מהמפות להחלטה.</p>
-<p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-9.12 וב-16.12</p>
 <p class="klead">קונבולוציה לבדה לא מספיקה. אחריה באות <strong>פונקציית הפעלה</strong> שמוסיפה אי-ליניאריות, <strong><bdi dir="ltr">Pooling</bdi></strong> שמקטין את המפות, ו-<strong><bdi dir="ltr">BatchNorm</bdi></strong> שמייצב את האימון. בסוף, <strong>ראש הסיווג</strong> הופך את המפות להסתברות לכל מחלקה.</p>
 <div class="kflow"><span class="kst"><b class="">Conv</b><small dir="rtl">מחפש תבניות</small></span><i>→</i><span class="kst"><b class="c1">BatchNorm</b><small dir="rtl">מייצב</small></span><i>→</i><span class="kst"><b class="c2">ReLU</b><small dir="rtl">אי-ליניאריות</small></span><i>→</i><span class="kst"><b class="c3">Pooling</b><small dir="rtl">מקטין</small></span><i>→</i><span class="kst"><b class="c4">Flatten</b><small dir="rtl">משטיח לווקטור</small></span><i>→</i><span class="kst"><b class="c4">FC</b><small dir="rtl">שכבה מלאה</small></span><i>→</i><span class="kst"><b class="c4">Softmax</b><small dir="rtl">הסתברויות</small></span></div><p class="kcap">ארבעת השלבים הראשונים חוזרים כמה פעמים. שלושת האחרונים הם ראש הסיווג.</p>
 <section id="cnn-layers">

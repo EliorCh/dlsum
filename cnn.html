@@ -41,10 +41,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <div class="layout">
 <script>(function(){var M={"cnn-size-top": "cnn-size", "s5": "cnn-size", "s6": "cnn-size", "convcalc": "cnn-size", "s7": "cnn-size", "ccPre": "cnn-size", "ccN": "cnn-size", "ccC": "cnn-size", "ccF": "cnn-size", "ccP": "cnn-size", "ccS": "cnn-size", "ccK": "cnn-size", "ccOut": "cnn-size", "s8": "cnn-size", "s9": "cnn-size", "cnn-pool-top": "cnn-pool", "s10": "cnn-pool", "s11": "cnn-pool", "s12": "cnn-pool", "s13": "cnn-pool", "s14": "cnn-pool"};var h=decodeURIComponent(location.hash.slice(1));if(M[h])location.replace(M[h]+".html#"+h);})();</script>
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 9 · יסודות <bdi dir="ltr">CNN</bdi> · חלק 1 מתוך 3</div><div class="chaptitle">פילטר וקונבולוציה</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chaprow"><div class="chapnum">פרק 9 · יסודות <bdi dir="ltr">CNN</bdi> · חלק 1 מתוך 3</div><p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-2.12 וב-9.12</p></div><div class="chaptitle">פילטר וקונבולוציה</div></div></header>
 <div class="wrap">
 <p class="hook">למה רשת רגילה לא מתאימה לתמונות, ואיך פילטר קטן שמחליק על התמונה פותר את זה.</p>
-<p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-2.12 וב-9.12</p>
 <p class="klead"><strong>רשת קונבולוציה</strong> (<span class="gt" data-tip="רשת קונבולוציה: סורקת את התמונה עם מסננים קטנים. מתאימה לתמונות." tabindex="0"><bdi dir="ltr">CNN</bdi></span>) סורקת את התמונה עם <strong>פילטרים</strong> קטנים. כל פילטר מחפש תבנית אחת, למשל קצה, בכל מקום בתמונה. את הפילטרים הרשת לומדת מהדוגמאות. כך היא מגיעה ב-<bdi dir="ltr">MNIST</bdi> ל-98.7% דיוק אחרי שלושה <span class="gt" data-tip="מעבר אחד על כל הדאטה בלולאת האימון." tabindex="0">אפוקים</span>, ורשת רגילה של שכבות מלאות (<bdi dir="ltr">MLP</bdi>) נתקעת בסביבות 97% (<a href="pytorch-nn.html#pytorch-nn">פרק 7</a>).</p>
 <div class="kflow"><span class="kst"><b class="">Image</b><small dir="rtl">התמונה</small></span><i>→</i><span class="kst"><b class="c1">Filter</b><small dir="rtl">מחפש תבנית אחת</small></span><i>→</i><span class="kst"><b class="c3">Feature map</b><small dir="rtl">איפה היא נמצאה</small></span></div><p class="kcap">הפילטר עובר על כל התמונה, ובכל מקום רושם במפה כמה התבנית שלו מתאימה שם.</p>
 <section id="cnn">

@@ -40,10 +40,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <body class="chapter pg-cnn">
 <div class="layout">
 <main>
-<header class="chap"><div class="chapmid"><div class="chapnum">פרק 9 · יסודות <bdi dir="ltr">CNN</bdi> · חלק 2 מתוך 3</div><div class="chaptitle">גודל שכבה, <bdi dir="ltr">stride, padding</bdi> וערוצים</div></div></header>
+<header class="chap"><div class="chapmid"><div class="chaprow"><div class="chapnum">פרק 9 · יסודות <bdi dir="ltr">CNN</bdi> · חלק 2 מתוך 3</div><p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-2.12 וב-9.12</p></div><div class="chaptitle">גודל שכבה, <bdi dir="ltr">stride, padding</bdi> וערוצים</div></div></header>
 <div class="wrap">
 <p class="hook">איזה גודל יש למפה שיוצאת משכבת קונבולוציה, וכמה פרמטרים השכבה צריכה ללמוד.</p>
-<p class="src">מצגת <bdi dir="ltr">CNN</bdi> · נלמד ב-2.12 וב-9.12</p>
 <p class="klead">שכבת קונבולוציה מעבירה פילטרים על תמונה, וכל פילטר מוציא מפה אחת (<a href="cnn.html#s3">9.1</a>). לכל שכבה כזו צריך לדעת לחשב שני דברים: את <strong>גודל המפות</strong> שיוצאות ממנה ואת <strong>מספר הפרמטרים</strong> שלה. זה חשוב גם לבחינה וגם כדי למנוע באגים בקוד. את גודל המפה קובעים שלושה דברים: גודל הפילטר, ה-<strong><bdi dir="ltr">stride</bdi></strong> (בכמה פיקסלים הוא קופץ בכל צעד) וה-<strong><bdi dir="ltr">padding</bdi></strong> (ריפוד סביב התמונה).</p>
 <section id="cnn-size-top">
 <h2 id="s5">גודל המפה ו-<bdi dir="ltr">Stride</bdi></h2>
