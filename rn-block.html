@@ -151,7 +151,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <li><strong>בלוקים קטנים עם <span class="gt" tabindex="0" data-tip="ריפוד באפסים סביב התמונה, כדי שהקונבולוציה לא תקטין אותה.">padding</span>.</strong> ״לא שווה לעשות <bdi dir="ltr">skip connections</bdi> כל כך גדולים. תעשה אותם קטנים״. קונבולוציה <span class="ltr">3×3</span> עם <span class="ltr">padding = 1</span> לא משנה את הגודל, ולכן אפשר לחבר.</li>
 <li><strong>ריפוד באפסים</strong> של <bdi dir="ltr">x</bdi>. עובד ולא עולה פרמטרים, אבל ״זה בזבוז משאבים, כי אתה צריך לעשות חישובים על כל מיני אפסים״.</li>
 <li><strong><span class="gt" tabindex="0" data-tip="בכמה פיקסלים זז החלון בכל צעד.">stride</span> במקום <bdi dir="ltr">pooling</bdi>.</strong></li>
-<li><strong>קונבולוציה <span class="ltr">1×1</span></strong> על מסלול הדילוג, שמשנה את מספר הערוצים (ראו <a href="cnn-dilation.html#conv1x1">10.2</a>).</li>
+<li><strong>קונבולוציה <span class="ltr">1×1</span></strong> על מסלול הדילוג, שמשנה את מספר הערוצים (ראו <a href="cnn-special.html#conv1x1">10.3</a>).</li>
 </ul>
 <p>הוא גם הזכיר שבהתחלה ניסו קישור דילוג אחד מהקלט ועד סוף הרשת, ״רק שזה לא עבד כל כך טוב, כי אם דילגת כל כך הרבה, עדיין איבדת את <span class="gt" tabindex="0" data-tip="וקטור הנגזרות החלקיות של ה-Loss לפי כל פרמטר. מראה לאן ה-Loss עולה הכי מהר.">הגרדיאנט</span> בדרך״. לכן עושים קישורים קצרים, כל שתיים-שלוש שכבות.</p></div>
 <p>את הפתרון הסטנדרטי (<bdi dir="ltr">Projection Shortcut</bdi>) וההשוואה בין שלוש האפשרויות נראה ב<a href="rn-arch.html#shortcut">16.5</a>.</p>

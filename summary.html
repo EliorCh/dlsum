@@ -62,7 +62,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3>8.3 · הטיות, רגולריזציה ו-<bdi dir="ltr">nn.Embedding</bdi></h3><p style="margin:8px 0 0">הניבוי:</p><span class="fline mathl">r̂_ui = μ + b_u + b_i + p_u · q_i</span>
 <h3>9.2 · גודל שכבה, <bdi dir="ltr">padding</bdi> וערוצים</h3><p style="margin:8px 0 0">גודל הפלט:</p><span class="fline mathl">out = ⌊(N + 2P − F) / S⌋ + 1</span><p style="margin:8px 0 0">פרמטרים בשכבה:</p><span class="fline mathl">C_out × (F · F · C_in + 1)</span>
 <h3>10.1 · <bdi dir="ltr">Stride</bdi> ו-<bdi dir="ltr">padding</bdi> לעומק</h3><p style="margin:8px 0 0">גודל הפלט:</p><span class="fline mathl">out = ⌊(N + 2P − F) / S⌋ + 1</span>
-<h3>10.3 · ספירת פרמטרים ושאלות</h3><p style="margin:8px 0 0">שכבת קונבולוציה:</p><span class="fline mathl">params = C_out × (F · F · C_in + 1)</span><p style="margin:8px 0 0">שכבה מלאה:</p><span class="fline mathl">params = n_in × n_out + n_out</span>
+<h3>10.4 · ספירת פרמטרים ושאלות</h3><p style="margin:8px 0 0">שכבת קונבולוציה:</p><span class="fline mathl">params = C_out × (F · F · C_in + 1)</span><p style="margin:8px 0 0">שכבה מלאה:</p><span class="fline mathl">params = n_in × n_out + n_out</span>
 <h3>11.1 · אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</h3><p style="margin:8px 0 0">נרמול באצווה:</p><span class="fline mathl">x̂ = (x − μ_B) / √(σ²_B + ε)</span><p style="margin:8px 0 0"><bdi dir="ltr">Softmax</bdi>:</p><span class="fline mathl">softmax(z)_i = e^(z_i) / Σ_j e^(z_j)</span>
 <h3>11.2 · מבנה כללי ועלות חישובית</h3><p style="margin:8px 0 0">עלות שכבת קונבולוציה:</p><span class="fline mathl">MACs = K · K · C_in · C_out · H′ · W′</span><span class="fline mathl">FLOPs ≈ 2 × MACs</span>
 <h3>12.1 · <bdi dir="ltr">Cross-entropy</bdi> ו-<bdi dir="ltr">backprop</bdi></h3><p style="margin:8px 0 0">ההפסד:</p><span class="fline mathl">L = −log p_y</span><p style="margin:8px 0 0">גרדיאנט לפי משקל בפילטר:</p><span class="fline mathl">∂L/∂w[m,n] = Σ_ij ∂L/∂y[i,j] · x[i+m, j+n]</span>
@@ -133,8 +133,8 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="network.html">קו ההפרדה</a></dt><dd>הקו שבו הצירוף הלינארי שווה 0. מצד אחד שלו ההסתברות גדולה מחצי, ומהצד השני קטנה.</dd>
 <dt><a href="cnn.html">קונבולוציה</a></dt><dd>מזיזים את הפילטר על התמונה, ובכל מקום מכפילים איבר-איבר וסוכמים למספר אחד.</dd>
 <dt><a href="cnn-hyper.html">קונבולוציה חד-ממדית</a></dt><dd>אותו רעיון על וקטור: פילטר באורך קטן זז לאורך <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">הקלט</span>.</dd>
-<dt><a href="cnn-dilation.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת <span class="gt" tabindex="0" data-tip="סיווג של כל פיקסל בתמונה, במקום תגית אחת לכל התמונה.">בסגמנטציה</span> ובמחוללים.</dd>
-<dt><a href="cnn-dilation.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
+<dt><a href="cnn-special.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת <span class="gt" tabindex="0" data-tip="סיווג של כל פיקסל בתמונה, במקום תגית אחת לכל התמונה.">בסגמנטציה</span> ובמחוללים.</dd>
+<dt><a href="cnn-special.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
 <dt><a href="rn-block.html">קישור דילוג (<bdi dir="ltr">Skip Connection</bdi>)</a></dt><dd>המסלול שבו <bdi dir="ltr">x</bdi> ״מדלג״ מעל השכבות ומגיע ישר לחיבור. נקרא גם <bdi dir="ltr">Identity Shortcut</bdi>.</dd>
 <dt><a href="cnn.html">קישוריות מקומית</a></dt><dd>כל <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירון</span> בשכבת קונבולוציה מחובר רק לחלון קטן של הקלט, ולא לכל הפיקסלים.</dd>
 <dt><a href="rn-variants.html">קשב ערוצים (<bdi dir="ltr">Channel Attention</bdi>)</a></dt><dd>משקל נלמד בין 0 ל-1 לכל ערוץ, שמחושב מכל התמונה ומדגיש את הערוצים החשובים.</dd>
@@ -181,7 +181,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="training.html"><bdi dir="ltr">DataLoader</bdi></a></dt><dd>מגיש למודל <span class="gt" tabindex="0" data-tip="קבוצת דוגמאות שמעובדות יחד בצעד אימון אחד.">אצוות</span> (<bdi dir="ltr">mini-batches</bdi>), ומערבב את הסדר בכל <span class="gt" tabindex="0" data-tip="מעבר אחד על כל הדאטה בלולאת האימון.">אפוק</span>.</dd>
 <dt><a href="datablock.html"><bdi dir="ltr">DataLoaders</bdi></a></dt><dd>עוטף את הדאטה ומגיש אותו למודל ב<span class="gt" tabindex="0" data-tip="קבוצת דוגמאות שמעובדות יחד בצעד אימון אחד.">אצוות</span>.</dd>
 <dt><a href="datablock.html"><bdi dir="ltr">Datasets</bdi></a></dt><dd>אוסף זוגות של קלט <span class="gt" tabindex="0" data-tip="התשובה הנכונה שמצורפת לכל דוגמה בדאטה.">ותגית</span>, אחרי הטרנספורמציות.</dd>
-<dt><a href="cnn-dilation.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
+<dt><a href="cnn-special.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
 <dt><a href="cnn-dilation.html"><bdi dir="ltr">Dilation</bdi></a></dt><dd>פילטר עם רווחים בין התאים שלו, שרואה אזור גדול יותר באותו מספר <span class="gt" tabindex="0" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו.">משקלים</span>.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">Dropout</bdi></a></dt><dd>באימון מאפס באקראי חלק מהערכים, כדי שהרשת לא תסתמך על <span class="gt" tabindex="0" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה.">נוירון</span> אחד.</dd>
 <dt><a href="train-norm.html"><bdi dir="ltr">DropPath</bdi></a></dt><dd>משמיטים בלוק <bdi dir="ltr">residual</bdi> שלם, באקראי, לכל דוגמה בבאצ׳.</dd>

@@ -51,8 +51,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <tr><td><a href="cnn-size.html">9.2 · גודל שכבה, <bdi dir="ltr">padding</bdi> וערוצים</a></td><td>נוסחת הגודל קובעת את מפת הפלט. עומק הפילטר שווה למספר ערוצי הקלט, ומספר הפילטרים למספר ערוצי הפלט.</td></tr>
 <tr><td><a href="cnn-pool.html">9.3 · <bdi dir="ltr">Pooling</bdi>, שיתוף משקלים ו-<bdi dir="ltr">LeNet-5</bdi></a></td><td><bdi dir="ltr">Pooling</bdi> מקטין בלי פרמטרים, שיתוף משקלים חוסך פרמטרים, ו-<bdi dir="ltr">LeNet-5</bdi> מחבר הכל.</td></tr>
 <tr><td><a href="cnn-hyper.html">10.1 · <bdi dir="ltr">Stride</bdi> ו-<bdi dir="ltr">padding</bdi> לעומק</a></td><td><bdi dir="ltr">stride</bdi> גדול מקטין, <bdi dir="ltr">padding</bdi> שומר גודל, ומעגלים למטה בנוסחה.</td></tr>
-<tr><td><a href="cnn-dilation.html">10.2 · <bdi dir="ltr">Dilation</bdi>, שדה קליטה וקונבולוציות מיוחדות</a></td><td><bdi dir="ltr">dilation</bdi> מרחיב בלי משקלים, 1×1 משנה ערוצים, <bdi dir="ltr">depthwise</bdi> חוסך, ומשוחלפת מגדילה.</td></tr>
-<tr><td><a href="cnn-params.html">10.3 · ספירת פרמטרים ושאלות</a></td><td>מספר הפרמטרים תלוי רק בגודל הפילטר ובמספר הערוצים. <bdi dir="ltr">stride</bdi> ו-<bdi dir="ltr">padding</bdi> לא משנים אותו.</td></tr>
+<tr><td><a href="cnn-dilation.html">10.2 · <bdi dir="ltr">Dilation</bdi> ושדה קליטה</a></td><td><bdi dir="ltr">dilation</bdi> פורש את הפילטר על אזור גדול יותר בלי עוד משקלים. שדה הקליטה הוא האזור בתמונה שמשפיע על נוירון אחד, והוא גדל עם כל שכבה.</td></tr>
+<tr><td><a href="cnn-special.html">10.3 · קונבולוציות מיוחדות</a></td><td>קונבולוציית <span class="ltr">1×1</span> משנה את מספר הערוצים, <bdi dir="ltr">depthwise separable</bdi> חוסכת משקלים, וקונבולוציה משוחלפת מגדילה את המפה.</td></tr>
+<tr><td><a href="cnn-params.html">10.4 · ספירת פרמטרים ושאלות</a></td><td>מספר הפרמטרים תלוי רק בגודל הפילטר ובמספר הערוצים. <bdi dir="ltr">stride</bdi> ו-<bdi dir="ltr">padding</bdi> לא משנים אותו.</td></tr>
 <tr><td><a href="cnn-layers.html">11.1 · אקטיבציה, <bdi dir="ltr">BatchNorm</bdi> וראש הסיווג</a></td><td><bdi dir="ltr">ReLU</bdi> לאי-ליניאריות, <bdi dir="ltr">BatchNorm</bdi> לייצוב, ובסוף <bdi dir="ltr">Flatten</bdi> או <bdi dir="ltr">GAP</bdi>, שכבות מלאות ו-<bdi dir="ltr">Softmax</bdi>.</td></tr>
 <tr><td><a href="cnn-arch-design.html">11.2 · מבנה כללי ועלות חישובית</a></td><td>בלוקים של <bdi dir="ltr">conv-ReLU-pool</bdi>, ערוצים גדלים ומפות קטנות. פרמטרים בסוף, חישובים בהתחלה.</td></tr>
 <tr><td><a href="cnn-cost.html">11.3 · <bdi dir="ltr">K²</bdi> מול <bdi dir="ltr">W²</bdi>: חשבון העלויות</a></td><td>גודל פילטר מגדיל פרמטרים וחישוב, גודל תמונה מגדיל חישוב וזיכרון. 3×3 ל-5×5 עולה פי 2.78, הכפלת צלע התמונה עולה פי 4.</td></tr>
@@ -95,9 +96,9 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="cnn-hyper.html"><bdi dir="ltr">Same padding</bdi></a></dt><dd>ריפוד שגורם לפלט להיות באותו גודל כמו הקלט כש-<bdi dir="ltr">stride</bdi> הוא 1.</dd>
 <dt><a href="cnn-hyper.html"><bdi dir="ltr">Valid padding</bdi></a></dt><dd>בלי ריפוד. הפילטר רק במקומות שהוא נכנס בהם במלואו.</dd>
 <dt><a href="cnn-dilation.html"><bdi dir="ltr">Dilation</bdi></a></dt><dd>פילטר עם רווחים בין התאים שלו, שרואה אזור גדול יותר באותו מספר משקלים.</dd>
-<dt><a href="cnn-dilation.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
-<dt><a href="cnn-dilation.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
-<dt><a href="cnn-dilation.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת בסגמנטציה ובמחוללים.</dd>
+<dt><a href="cnn-special.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
+<dt><a href="cnn-special.html"><bdi dir="ltr">Depthwise</bdi></a></dt><dd>לכל ערוץ קלט פילטר נפרד משלו, בלי ערבוב בין ערוצים.</dd>
+<dt><a href="cnn-special.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת בסגמנטציה ובמחוללים.</dd>
 <dt><a href="cnn-params.html">פרמטר</a></dt><dd>מספר שהרשת לומדת: משקל או הטיה.</dd>
 <dt><a href="cnn-params.html">היפר-פרמטר</a></dt><dd>מספר שבוחרים לפני האימון, כמו גודל פילטר, <bdi dir="ltr">stride</bdi> או מספר פילטרים.</dd>
 <dt><a href="cnn-layers.html"><bdi dir="ltr">ReLU</bdi></a></dt><dd><bdi dir="ltr">max</bdi>(0, <bdi dir="ltr">x</bdi>): מאפסת שליליים ומשאירה חיוביים. הנגזרת 1 לחיוביים ו-0 לשליליים.</dd>

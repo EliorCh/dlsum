@@ -94,7 +94,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="googlenet">GoogLeNet / Inception (2014)</h3>
 <div class="cards">
 <div class="cd"><h4>מודול <bdi dir="ltr">Inception</bdi></h4><p>כמה ענפים במקביל: <span class="ltr">1×1</span>, <span class="ltr">3×3</span>, <span class="ltr">5×5</span> ו-<bdi dir="ltr">max-pool</bdi>. הפלטים שלהם מחוברים לאורך ציר הערוצים (<bdi dir="ltr">concat</bdi>). הרשת בוחרת בעצמה את קנה המידה המתאים.</p></div>
-<div class="cd"><h4>צוואר בקבוק <span class="ltr">1×1</span></h4><p>לפני ה-<span class="ltr">3×3</span> וה-<span class="ltr">5×5</span> מקטינים את מספר הערוצים בעזרת <span class="ltr">1×1</span>, וחוסכים חישוב ופרמטרים, כמו ב<a href="cnn-dilation.html#conv1x1">חלק 2</a>.</p></div>
+<div class="cd"><h4>צוואר בקבוק <span class="ltr">1×1</span></h4><p>לפני ה-<span class="ltr">3×3</span> וה-<span class="ltr">5×5</span> מקטינים את מספר הערוצים בעזרת <span class="ltr">1×1</span>, וחוסכים חישוב ופרמטרים, כמו ב<a href="cnn-special.html#conv1x1">חלק 2</a>.</p></div>
 <div class="cd"><h4><bdi dir="ltr">GAP</bdi> במקום <bdi dir="ltr">FC</bdi></h4><p>בסוף יש <span class="gt" tabindex="0" data-tip="ממוצע של כל מפה שלמה למספר אחד, כך שנפח H×W×C הופך לווקטור באורך C.">Global Average Pooling</span>. בסך הכול כ-6.6 מיליון פרמטרים, פי 20 פחות מ-<bdi dir="ltr">VGG-16</bdi>, ובעומק גדול יותר.</p></div>
 </div>
 
@@ -128,7 +128,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <h3 id="efficient">ארכיטקטורות יעילות</h3>
 <div class="cards">
 <div class="cd"><h4>DenseNet</h4><p>כל שכבה מקבלת את הפלטים של כל השכבות הקודמות (<bdi dir="ltr">concat</bdi>). שימוש חוזר במאפיינים, ומעט פרמטרים.</p></div>
-<div class="cd"><h4>MobileNet</h4><p><span class="gt" tabindex="0" data-tip="קונבולוציה שבה לכל ערוץ קלט יש פילטר נפרד משלו, בלי ערבוב בין ערוצים (groups = C_in).">depthwise</span> <bdi dir="ltr">separable conv</bdi> מ<a href="cnn-dilation.html#groups">חלק 2</a>. מותאם למכשירים ניידים: פי <span class="ltr">8–9</span> פחות חישוב מקונבולוציה רגילה.</p></div>
+<div class="cd"><h4>MobileNet</h4><p><span class="gt" tabindex="0" data-tip="קונבולוציה שבה לכל ערוץ קלט יש פילטר נפרד משלו, בלי ערבוב בין ערוצים (groups = C_in).">depthwise</span> <bdi dir="ltr">separable conv</bdi> מ<a href="cnn-special.html#groups">חלק 2</a>. מותאם למכשירים ניידים: פי <span class="ltr">8–9</span> פחות חישוב מקונבולוציה רגילה.</p></div>
 <div class="cd"><h4>EfficientNet</h4><p>מגדילים עומק, רוחב ורזולוציה ביחד, לפי מקדם אחד (<bdi dir="ltr">compound scaling</bdi>).</p></div>
 <div class="cd"><h4>ConvNeXt</h4><p><bdi dir="ltr">CNN</bdi> ״מודרנית״: גרעין <span class="ltr">7×7</span>, <bdi dir="ltr">depthwise, LayerNorm</bdi> ו-<span class="gt" tabindex="0" data-tip="גרסה חלקה של ReLU, נפוצה במודלי שפה.">GELU</span>, בלוק הפוך. מתחרה ב-<bdi dir="ltr">Transformers</bdi>.</p></div>
 </div>
