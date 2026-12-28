@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>📌 סיכום: אימון רשתות — סיכום למידה עמוקה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=c6ea4edd">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=c6ea4edd" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="dl" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -81,9 +82,9 @@ s-87.3,378.7,-272.6,1166c-185.3,787.3,-279.3,1182.3,-282,1185
 c-2,6,-10,9,-24,9
 c-8,0,-12,-0.7,-12,-2z M1001 80
 h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8634em;"><span></span></span></span></span></span></span></span></span></div></li><li><strong>ההפסד ההתחלתי</strong> בסיווג ל-<span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi></mrow><annotation encoding="application/x-tex">K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span> מחלקות צריך להיות בערך <span class="ltr"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ln</mi><mo>⁡</mo><mi>K</mi></mrow><annotation encoding="application/x-tex">\ln K</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.0715em;">K</span></span></span></span></span>.</li></ul></div></div>
-
 <h2 id="gloss">📚 מילון המושגים של היחידה</h2>
-<div class="box def"><h4>כל ההגדרות, לפי סדר הפרקים</h4><dl class="defs">
+<div class="kbox theory"><div class="kbox-h"><span>כל ההגדרות, לפי סדר הפרקים</span></div>
+<div class="kbox-b"><dl class="defs">
 <dt><a href="train-reg.html">הכללה</a></dt><dd>כמה טוב המודל עובד על דאטה חדש, שלא ראה באימון.</dd>
 <dt><a href="train-reg.html"><span data-nogloss=""><bdi dir="ltr">Bias</bdi> (הטיה)</span></a></dt><dd>טעות שנובעת ממודל פשוט מדי. גבוהה ב-<span class="gt" data-tip="המודל פשוט מדי, ולא מצליח ללמוד את התבנית אפילו על דאטה האימון." tabindex="0">underfitting</span>.</dd>
 <dt><a href="train-reg.html"><bdi dir="ltr">Variance</bdi> (שונות)</a></dt><dd>טעות שנובעת מרגישות יתר לדאטה הספציפי. גבוהה ב-<span class="gt" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות." tabindex="0">overfitting</span>.</dd>
@@ -114,7 +115,7 @@ h400000v40h-400000z"></path></svg></span></span></span><span class="vlist-s">​
 <dt><a href="train-debug.html">Overfit a single batch</a></dt><dd>מאמנים על באצ׳ קטן אחד בלי <span class="gt" data-tip="עונש ב-Loss על פרמטרים גדולים, כדי למנוע התאמת יתר." tabindex="0">רגולריזציה</span>, ומוודאים שהמודל מגיע ל-<bdi dir="ltr">loss</bdi> של בערך 0.</dd>
 <dt><a href="train-debug.html">Ablation</a></dt><dd>ניסוי שבו משנים דבר אחד בלבד, כדי לדעת מה ההשפעה שלו.</dd>
 <dt><a href="train-debug.html">Seed</a></dt><dd>ערך התחלתי של מחולל המספרים האקראיים. אותו <span class="gt" data-tip="קובע את נקודת ההתחלה של המספרים האקראיים, כדי שכל הרצה תיתן אותן תוצאות." tabindex="0">seed</span> נותן את אותם מספרים.</dd>
-</dl></div>
+</dl></div></div>
 </section>
 <div class="pager"><a class="prev" href="train-debug.html"><span>הקודם</span>15.6 · דיבאגינג, שחזוריות וצ׳קליסט</a><a class="next" href="rn-sr.html"><span>הבא</span>16.1 · <bdi dir="ltr">Super-Resolution</bdi> ולמידת שארית</a></div>
 </div>
