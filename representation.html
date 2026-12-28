@@ -1,17 +1,18 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+
+<html dir="rtl" lang="he">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
 <title>ייצוג: מה קורה לטקסט בתוך LLM · למידה עמוקה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="katex/katex.min.css">
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&amp;family=Suez+One&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="katex/katex.min.css" rel="stylesheet"/>
 <style>.katex{direction: ltr !important}</style>
-<link rel="stylesheet" href="guide.css?v=c6ea4edd">
-<script data-goatcounter="https://eliorch.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<!-- mta-theme --><link rel="stylesheet" href="../main/site-theme.css"><script src="../main/site-theme.js" data-course="dl" data-fam="db" data-footer="body"></script><!-- /mta-theme -->
+<link href="guide.css?v=c6ea4edd" rel="stylesheet"/>
+<script async="" data-goatcounter="https://eliorch.goatcounter.com/count" src="//gc.zgo.at/count.js"></script>
+<!-- mta-theme --><link href="../main/site-theme.css" rel="stylesheet"/><script data-course="dl" data-fam="db" data-footer="body" src="../main/site-theme.js"></script><!-- /mta-theme -->
 <style id="learn-template">:root{--defc:var(--hyp)}
 .hook{font-size:1.12rem;color:var(--muted);margin:6px 0 14px}
 .box.def{border-inline-start-color:var(--hyp)}
@@ -65,7 +66,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <ul><li><strong>תמונה:</strong> מספר לכל פיקסל, לפי עוצמת האור.</li><li><strong>מילה ב-<span class="gt" data-tip="וקטור של אפסים עם 1 יחיד במקום שמתאים למילה." tabindex="0"><bdi dir="ltr">one-hot</bdi></span>:</strong> וקטור שכולו 0, עם 1 במקום אחד שמתאים למילה.</li></ul><figure class="fig"><div data-spec="repr"></div><figcaption><span class="gt" data-tip="הדרך שבה הופכים את הבעיה למספרים: מה בדיוק נכנס למודל ומה יוצא ממנו." tabindex="0">ייצוג</span> של תמונה ושל טקסט: עוצמות פיקסלים בגווני אפור, ו-<span class="gt" data-tip="וקטור של אפסים עם 1 יחיד במקום שמתאים למילה." tabindex="0">one-hot</span> שבו כל מילה היא וקטור עם 1 יחיד.</figcaption></figure>
 <div class="kbox theory"><div class="kbox-h"><span>מה קשה בבחירת ייצוג?</span></div><div class="kbox-b"><p>להפוך אותיות למספרים קל: <bdi dir="ltr">A</bdi> היא 1, <bdi dir="ltr">B</bdi> היא 2. הקושי הוא <strong>לשמור על המידע החשוב</strong>. בטקסט אלה המשמעות של המילים והקשר ביניהן. ב-<bdi dir="ltr">one-hot</bdi> כל שתי מילים רחוקות באותה מידה, גם אם המשמעות שלהן דומה. וקטור <bdi dir="ltr">embedding</bdi> שנלמד באימון פותר את זה: מילים דומות מקבלות וקטורים קרובים.</p></div></div>
 <h2>רשתות לומדות ייצוג בעצמן</h2>
-<ul><li><strong>בתמונות</strong> השכבה הראשונה לומדת קצוות וצבעים, השנייה מרקמים, והשלישית חלקים של עצמים. את זה היה קשה מאוד לתכנן ביד.</li><li><strong>במחקר על סרטן שד</strong> (<bdi dir="ltr">C-Path</bdi>) פירקו תמונות מיקרוסקופ לאלפי מאפיינים. המודל גילה שגם הרקמה שמסביב לגידול עוזרת לחזות הישרדות, דבר שרופאים לא התמקדו בו.</li></ul></section>
+<ul><li><strong>בתמונות</strong> השכבה הראשונה לומדת קצוות וצבעים, השנייה מרקמים, והשלישית חלקים של עצמים. את זה היה קשה מאוד לתכנן ביד.</li><li><strong>במחקר על סרטן שד</strong> (<bdi dir="ltr"><span class="gt" data-tip="מחקר שבו מחשב ניתח תמונות של סרטן שד וגילה מאפיינים חדשים בסטרומה שחוזים הישרדות." tabindex="0">C-Path</span></bdi>) פירקו תמונות מיקרוסקופ לאלפי מאפיינים. המודל גילה שגם הרקמה שמסביב לגידול עוזרת לחזות הישרדות, דבר שרופאים לא התמקדו בו.</li></ul></section>
 <div class="kbox summary"><div class="kbox-h"><span>סיכום החלק</span></div><div class="kbox-b"><ul><li><strong>טקסט</strong> נכנס למודל שפה כרצף של טוקנים. כל טוקן הופך למספר, והמספר לווקטור.</li><li><strong>הפלט</strong> של מודל שפה הוא הסתברות לכל טוקן אפשרי להיות הבא בתור.</li><li><strong>ייצוג טוב</strong> שומר על המידע החשוב, למשל שמילים דומות יקבלו וקטורים קרובים.</li><li><strong>רשתות נוירונים</strong> לומדות ייצוג טוב בעצמן, במקום שאדם יתכנן אותו.</li></ul></div></div>
 <div class="pager"><a class="prev" href="data.html"><span>הקודם</span>3.1 · הכללה ורגולריזציה</a><a class="next" href="fastai.html"><span>הבא</span>4.1 · צינור fastai מלא</a></div>
 </div>

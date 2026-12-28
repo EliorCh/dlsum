@@ -47,10 +47,10 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <section id="unit">
 <h2 id="map">🗺️ מפת היחידה</h2>
 <div class="tbl"><table class="unit"><tr><th>פרק</th><th>השורה התחתונה</th></tr>
-<tr><td><a href="basics.html">1.1 · ארבעת הרכיבים ומושגים</a></td><td>בכל תרגיל יש ארבעה רכיבים: נתונים, משפחת היפותזות, פונקציית טעות ואופטימיזציה.</td></tr>
+<tr><td><a href="basics.html">1.1 · ארבעת הרכיבים ומושגים</a></td><td>בכל תרגיל יש ארבעה רכיבים: נתונים, <span class="gt" data-tip="כל הפונקציות שהמודל יכול לייצג: אותה נוסחה עם כל ערכי המשקולות האפשריים. האימון בוחר מתוכן פונקציה אחת." tabindex="0">משפחת היפותזות</span>, פונקציית טעות ואופטימיזציה.</td></tr>
 <tr><td><a href="method.html">1.2 · ארבע תצוגות ושיטת 7 הצעדים</a></td><td>אפשר לתאר כל מודל בארבע דרכים, ולפתור כל תרגיל באותם שבעה צעדים, מהייצוג ועד ההערכה.</td></tr>
 <tr><td><a href="neuron.html">2.1 · הפרספטרון</a></td><td>נוירון מחשב סכום משוקלל, מוסיף הטיה, ומעביר את התוצאה בפונקציית הפעלה. בפרספטרון זו <bdi dir="ltr">sign</bdi>.</td></tr>
-<tr><td><a href="network.html">2.2 · מרגרסיה לוגיסטית לרשת</a></td><td>סיגמואיד נותן הסתברות. כמה נוירונים יחד מפרידים אזורים מורכבים, אבל רק אם יש ביניהם פונקציית הפעלה.</td></tr>
+<tr><td><a href="network.html">2.2 · מרגרסיה לוגיסטית לרשת</a></td><td>סיגמואיד נותן הסתברות. כמה נוירונים יחד מפרידים אזורים מורכבים, אבל רק אם יש ביניהם <span class="gt" data-tip="הפונקציה שהנוירון מפעיל על הסכום המשוקלל, למשל sign, סיגמואיד או ReLU." tabindex="0">פונקציית הפעלה</span>.</td></tr>
 <tr><td><a href="data.html">3.1 · הכללה ורגולריזציה</a></td><td>מודל פשוט מדי לא לומד, ומודל גמיש מדי משנן. רגולריזציה ונתוני אימות עוזרים למצוא את האמצע.</td></tr>
 <tr><td><a href="representation.html">3.2 · ייצוג</a></td><td>מודל שפה מפרק טקסט לטוקנים, והופך כל טוקן לווקטור. הייצוג קובע מה המודל יכול ללמוד.</td></tr>
 <tr><td><a href="fastai.html">4.1 · צינור <bdi dir="ltr">fastai</bdi> מלא</a></td><td>ב-<bdi dir="ltr">fastai</bdi> מאמנים בשלושה צעדים: <span class="ltr" style="white-space:nowrap">DataBlock</span>, <span class="ltr" style="white-space:nowrap">Learner</span> ו-<span class="ltr" style="white-space:nowrap">fine_tune</span>. אחר כך משווים בין ההפסד באימון להפסד באימות.</td></tr>
@@ -67,7 +67,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="basics.html">למידת מכונה</a></dt><dd>המחשב לומד חוקיות מתוך דוגמאות, במקום שאדם יכתוב לו את החוקים.</dd>
 <dt><a href="basics.html">דאטהסט</a></dt><dd>אוסף הדוגמאות שעליהן מאמנים ובודקים את המודל. לכל דוגמה קלט ותגית.</dd>
 <dt><a href="basics.html">משפחת היפותזות</a></dt><dd>כל הפונקציות שהמודל יכול לייצג: אותה נוסחה עם כל ערכי המשקולות האפשריים. האימון בוחר מתוכן אחת.</dd>
-<dt><a href="basics.html">פונקציית טעות</a></dt><dd>(<bdi dir="ltr">Loss</bdi>) מספר שמודד כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מקטין אותו.</dd>
+<dt><a href="basics.html">פונקציית טעות</a></dt><dd>(<bdi dir="ltr"><span class="gt" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין." tabindex="0">Loss</span></bdi>) מספר שמודד כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מקטין אותו.</dd>
 <dt><a href="basics.html">אופטימיזציה</a></dt><dd>חיפוש ערכי הפרמטרים שנותנים את הטעות הכי קטנה.</dd>
 <dt><a href="method.html">ייצוג</a></dt><dd>הדרך שבה הופכים את הבעיה למספרים: מה בדיוק נכנס למודל ומה יוצא ממנו.</dd>
 <dt><a href="method.html"><bdi dir="ltr">shape</bdi></a></dt><dd>הממדים של מערך. למשל <bdi dir="ltr">(20640, 8)</bdi> הוא 20,640 שורות ו-8 עמודות.</dd>
@@ -108,7 +108,7 @@ table.unit td:first-child{white-space:nowrap;font-weight:700}
 <dt><a href="scratch.html">רגרסיה</a></dt><dd>בעיה שבה הפלט הוא מספר ממשי, למשל מחיר.</dd>
 <dt><a href="scratch.html"><bdi dir="ltr">MSE</bdi></a></dt><dd>ממוצע ריבועי ההפרשים בין הניבוי לתשובה הנכונה.</dd>
 <dt><a href="scratch.html">נגזרת</a></dt><dd>כמה ה-<bdi dir="ltr">Loss</bdi> משתנה כשמזיזים פרמטר אחד מעט.</dd>
-<dt><a href="scratch.html">נרמול</a></dt><dd>הבאת כל התכונות לסדר גודל דומה, כדי שאותו <bdi dir="ltr">learning rate</bdi> יתאים לכולן.</dd>
+<dt><a href="scratch.html">נרמול</a></dt><dd>הבאת כל התכונות לסדר גודל דומה, כדי שאותו <bdi dir="ltr"><span class="gt" data-tip="גודל הצעד בכל עדכון של המשקולות." tabindex="0">learning rate</span></bdi> יתאים לכולן.</dd>
 <dt><a href="cls.html">סיווג בינארי</a></dt><dd>סיווג לשתי מחלקות בלבד, למשל 0 או 1.</dd>
 <dt><a href="cls.html"><bdi dir="ltr">Accuracy</bdi></a></dt><dd>אחוז הדוגמאות שהמודל סיווג נכון.</dd>
 <dt><a href="cls.html">מטריצת בלבול</a></dt><dd>טבלה שסופרת, לכל מחלקה אמיתית, כמה דוגמאות המודל סיווג לכל מחלקה.</dd>

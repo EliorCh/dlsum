@@ -161,12 +161,12 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <dt><a href="network.html">סיגמואיד</a></dt><dd>פונקציה שדוחסת כל מספר לטווח שבין 0 ל-1.</dd>
 <dt><a href="cls.html">סיווג בינארי</a></dt><dd>סיווג לשתי מחלקות בלבד, למשל 0 או 1.</dd>
 <dt><a href="cf.html">סינון שיתופי</a></dt><dd>המלצה לפי התנהגות של משתמשים אחרים: מי שהסכים איתך בעבר כנראה יסכים גם בעתיד.</dd>
-<dt><a href="cnn-size.html">ערוץ</a></dt><dd>שכבה אחת של <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span>, למשל אדום, ירוק או כחול בתמונה צבעונית.</dd>
+<dt><a href="cnn-size.html">ערוץ</a></dt><dd>שכבה אחת של הקלט, למשל אדום, ירוק או כחול בתמונה צבעונית.</dd>
 <dt><a href="neuron.html">פונקציית הפעלה</a></dt><dd>הפונקציה <span class="gt" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה." tabindex="0">שהנוירון</span> מפעיל על הסכום, למשל <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמחזירה +1 למספר חיובי ו-−1 לשלילי." tabindex="0"><bdi dir="ltr">sign</bdi></span></bdi>, <span class="gt" data-tip="הפונקציה σ(z) = 1/(1+e⁻ᶻ). דוחסת כל מספר לטווח שבין 0 ל-1." tabindex="0">סיגמואיד</span> או <bdi dir="ltr"><span class="gt" data-tip="הפונקציה max(0, z): מאפסת ערכים שליליים ומשאירה חיוביים כמו שהם." tabindex="0"><bdi dir="ltr">ReLU</bdi></span></bdi>.</dd>
 <dt><a href="rn-block.html">פונקציית השארית <span class="ltr">F(x)</span></a></dt><dd>מה שהשכבות בתוך הבלוק מחשבות: ההפרש בין הפלט הרצוי לקלט.</dd>
 <dt><a href="basics.html">פונקציית טעות</a></dt><dd>(<bdi dir="ltr"><span class="gt" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין." tabindex="0"><bdi dir="ltr">Loss</bdi></span></bdi>) מספר שמודד כמה הפלט של המודל רחוק מהתשובה הנכונה. האימון מקטין אותו.</dd>
 <dt><a href="cnn.html">פילטר (<bdi dir="ltr">kernel</bdi>)</a></dt><dd>מטריצה קטנה של <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">משקלים</span> שמחפשת תבנית בכל מקום בתמונה.</dd>
-<dt><a href="cnn-size.html">פילטר תלת-ממדי</a></dt><dd>פילטר שהעומק שלו שווה למספר ערוצי <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span>. הוא נותן מפה אחת.</dd>
+<dt><a href="cnn-size.html">פילטר תלת-ממדי</a></dt><dd>פילטר שהעומק שלו שווה למספר ערוצי הקלט. הוא נותן מפה אחת.</dd>
 <dt><a href="mf.html">פירוק מטריצה</a></dt><dd>כתיבת מטריצה גדולה כמכפלה של שתי מטריצות צרות: שורה לכל משתמש ושורה לכל פריט.</dd>
 <dt><a href="train-reg.html">פער ההכללה</a></dt><dd>ההפרש בין ה-<bdi dir="ltr">loss</bdi> על ה-<bdi dir="ltr">validation</bdi> לבין ה-<bdi dir="ltr">loss</bdi> על האימון.</dd>
 <dt><a href="mf.html">פקטורים חבויים</a></dt><dd>מספרים שהמודל לומד לכל משתמש ולכל פריט. הם מסבירים את הדירוגים, גם אם אין להם שם.</dd>
@@ -176,7 +176,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <dt><a href="neuron.html">פרספטרון</a></dt><dd><span class="gt" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה." tabindex="0">נוירון</span> יחיד עם פונקציית <bdi dir="ltr"><span class="gt" data-tip="פונקציה שמחזירה +1 למספר חיובי ו-−1 לשלילי." tabindex="0"><bdi dir="ltr">sign</bdi></span></bdi>, שמחזיר <bdi dir="ltr">+1</bdi> או <bdi dir="ltr">−1</bdi>. המודל של רוזנבלט מ-1957.</dd>
 <dt><a href="network.html">קו ההפרדה</a></dt><dd>הקו שבו הצירוף הלינארי שווה 0. מצד אחד שלו ההסתברות גדולה מחצי, ומהצד השני קטנה.</dd>
 <dt><a href="cnn.html">קונבולוציה</a></dt><dd>מזיזים את הפילטר על התמונה, ובכל מקום מכפילים איבר-איבר וסוכמים למספר אחד.</dd>
-<dt><a href="cnn-hyper.html">קונבולוציה חד-ממדית</a></dt><dd>אותו רעיון על וקטור: פילטר באורך קטן זז לאורך <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span>.</dd>
+<dt><a href="cnn-hyper.html">קונבולוציה חד-ממדית</a></dt><dd>אותו רעיון על וקטור: פילטר באורך קטן זז לאורך הקלט.</dd>
 <dt><a href="cnn-special.html">קונבולוציה משוחלפת</a></dt><dd>מגדילה מפה במקום להקטין אותה. משמשת <span class="gt" data-tip="סיווג של כל פיקסל בתמונה, במקום תגית אחת לכל התמונה." tabindex="0">בסגמנטציה</span> ובמחוללים.</dd>
 <dt><a href="cnn-special.html">קונבולוציית 1×1</a></dt><dd>מערבבת בין ערוצים בכל פיקסל, בלי להסתכל על שכנים. משמשת לשינוי מספר הערוצים.</dd>
 <dt><a href="rn-block.html">קישור דילוג (<bdi dir="ltr">Skip Connection</bdi>)</a></dt><dd>המסלול שבו <bdi dir="ltr">x</bdi> ״מדלג״ מעל השכבות ומגיע ישר לחיבור. נקרא גם <bdi dir="ltr">Identity Shortcut</bdi>.</dd>
@@ -185,11 +185,11 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <dt><a href="data.html">רגולריזציה</a></dt><dd>עונש ב-<bdi dir="ltr"><span class="gt" data-tip="פונקציית הטעות: מספר שמודד כמה המודל טועה. את המספר הזה האימון מקטין." tabindex="0"><bdi dir="ltr">Loss</bdi></span></bdi> על פרמטרים גדולים, כדי למנוע <bdi dir="ltr"><span class="gt" data-tip="המודל משנן את דוגמאות האימון, כולל הרעש, ונכשל על דוגמאות חדשות." tabindex="0"><bdi dir="ltr">overfitting</bdi></span></bdi>.</dd>
 <dt><a href="scratch.html">רגרסיה</a></dt><dd>בעיה שבה הפלט הוא מספר ממשי, למשל מחיר.</dd>
 <dt><a href="network.html">רגרסיה לוגיסטית</a></dt><dd>צירוף לינארי שעובר דרך <span class="gt" data-tip="הפונקציה σ(z) = 1/(1+e⁻ᶻ). דוחסת כל מספר לטווח שבין 0 ל-1." tabindex="0">סיגמואיד</span> ומחזיר הסתברות בין 0 ל-1.</dd>
-<dt><a href="network.html">רשת נוירונים</a></dt><dd>נוירונים מחוברים בשכבות: הפלט של שכבה אחת הוא <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span> של הבאה.</dd>
+<dt><a href="network.html">רשת נוירונים</a></dt><dd>נוירונים מחוברים בשכבות: הפלט של שכבה אחת הוא הקלט של הבאה.</dd>
 <dt><a href="rn-sr.html">שארית (<bdi dir="ltr">Residual</bdi>)</a></dt><dd>ההפרש בין התמונה החדה לבין הגדלת ה-<bdi dir="ltr">Bicubic</bdi>. כמעט כולה אפס, חוץ מהקצוות והפרטים הקטנים.</dd>
 <dt><a href="cnn-pool.html">שדה קליטה</a></dt><dd>האזור בתמונה המקורית שמשפיע על <span class="gt" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה." tabindex="0">נוירון</span> אחד. בשכבות עמוקות הוא גדל.</dd>
 <dt><a href="cnn-pool.html">שיתוף משקלים</a></dt><dd>כל המיקומים בתמונה משתמשים באותו פילטר, ולכן יש הרבה פחות פרמטרים.</dd>
-<dt><a href="network.html">שכבה נסתרת</a></dt><dd>שכבה בין שכבת <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span> לשכבת הפלט.</dd>
+<dt><a href="network.html">שכבה נסתרת</a></dt><dd>שכבה בין שכבת הקלט לשכבת הפלט.</dd>
 <dt><a href="train-opt.html">תיקון הטיה</a></dt><dd>ב-<bdi dir="ltr">Adam</bdi>: חלוקה ב-<span class="ltr">(1 − βᵗ)</span>, שמתקנת את ההתחלה מאפס.</dd>
 <dt><a href="train-debug.html"><bdi dir="ltr">Ablation</bdi></a></dt><dd>ניסוי שבו משנים דבר אחד בלבד, כדי לדעת מה ההשפעה שלו.</dd>
 <dt><a href="cls.html"><bdi dir="ltr">Accuracy</bdi></a></dt><dd>אחוז הדוגמאות שהמודל <span class="gt" data-tip="בעיה שבה הפלט הוא קטגוריה מתוך קבוצה סופית, למשל חתול או כלב." tabindex="0">סיווג</span> נכון.</dd>
@@ -277,7 +277,7 @@ M834 80h400000v40h-400000z"></path></svg></span></span></span><span class="vlist
 <dt><a href="cf-more.html"><bdi dir="ltr">NDCG</bdi></a></dt><dd>מדד לאיכות הסדר: פגיעה בראש הרשימה שווה יותר מפגיעה בסופה. בין 0 ל-1.</dd>
 <dt><a href="cf-more.html"><bdi dir="ltr">Negative sampling</bdi></a></dt><dd>בחירה אקראית של פריטים שהמשתמש לא נגע בהם, כדוגמאות שליליות לאימון.</dd>
 <dt><a href="cf-more.html"><bdi dir="ltr">Neural CF</bdi></a></dt><dd><span class="gt" data-tip="המלצה לפי התנהגות של משתמשים אחרים: מי שהסכים איתך בעבר כנראה יסכים גם בעתיד." tabindex="0">סינון שיתופי</span> עם רשת: מסלול של מכפלה ומסלול <bdi dir="ltr">MLP</bdi>, שמתאחדים לניבוי אחד.</dd>
-<dt><a href="cnn-torch.html"><bdi dir="ltr">nn.Conv2d</bdi></a></dt><dd>שכבת קונבולוציה. <span class="gt" data-tip="הפרמטרים שהאימון מכוון. כל קלט מוכפל במשקולת שלו." tabindex="0">הקלט</span> בצורה <bdi dir="ltr">(B, C, H, W)</bdi>.</dd>
+<dt><a href="cnn-torch.html"><bdi dir="ltr">nn.Conv2d</bdi></a></dt><dd>שכבת קונבולוציה. הקלט בצורה <bdi dir="ltr">(B, C, H, W)</bdi>.</dd>
 <dt><a href="biased.html"><bdi dir="ltr">nn.Embedding</bdi></a></dt><dd>טבלה של <bdi dir="ltr">n</bdi> שורות באורך <bdi dir="ltr">k</bdi>: נותנים מספר שורה ומקבלים וקטור.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Linear</bdi></a></dt><dd>שכבה לינארית: הרבה <span class="gt" data-tip="יחידת חישוב: מכפילה כל קלט במשקולת, מחברת, מוסיפה bias ומפעילה פונקציית הפעלה." tabindex="0">נוירונים</span> במקביל, כל אחד עם משקולות והטיה משלו.</dd>
 <dt><a href="pytorch-nn.html"><bdi dir="ltr">nn.Module</bdi></a></dt><dd>מחלקת הבסיס של כל רשת. ב-<bdi dir="ltr">__init__</bdi> מגדירים שכבות, וב-<bdi dir="ltr">forward</bdi> את החישוב.</dd>
